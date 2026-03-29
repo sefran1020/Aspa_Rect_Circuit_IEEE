@@ -1,0 +1,41 @@
+\begin{table}[t]
+\centering
+\caption{Métricas de reproducibilidad ($n=30$ corridas)}
+\label{tab:reproducibility}
+\small
+\begin{tabular}{llrrrrr}
+\toprule
+Circuito & Cat. & $\bar{t}$ (s) & CV (\%) & CI$_{95}$ rel. (\%) & $\frac{max}{min}$ & Clase \\
+\midrule
+Adder_8bit & Adders & 0.3018 & 43.4 & 32.4 & 3.79 & C \\
+Adder_12bit & Adders & 0.2063 & 4.6 & 3.5 & 1.17 & A \\
+\midrule
+GF2^4 & Galois & 0.0038 & 21.2 & 15.8 & 2.64 & B \\
+GF2^8 & Galois & 15.4065 & 2.9 & 2.2 & 1.13 & A \\
+\midrule
+c17$^\dagger$ & ISCAS' & 0.0010 & 31.6 & 23.6 & 2.84 & C \\
+c432 & ISCAS' & 0.0959 & 7.0 & 5.2 & 1.24 & A \\
+\midrule
+c6288 & ISCAS' & 1.6494 & 9.0 & 6.7 & 1.55 & A \\
+c1908 & ISCAS' & 0.0785 & 1.9 & 1.4 & 1.07 & A \\
+c1355 & ISCAS' & 0.0655 & 4.6 & 3.4 & 1.26 & A \\
+c499 & ISCAS' & 0.0750 & 2.9 & 2.1 & 1.16 & A \\
+c880 & ISCAS' & 0.0239 & 3.6 & 2.7 & 1.15 & A \\
+\midrule
+Mult_8x8 & Multip & 0.2797 & 4.7 & 3.5 & 1.18 & A \\
+Mult_16x16 & Multip & 0.9457 & 12.3 & 9.2 & 1.73 & B \\
+Mult_32x32 & Multip & 0.8353 & 3.7 & 2.8 & 1.12 & A \\
+Mult_40x40 & Multip & 0.7410 & 14.9 & 11.1 & 1.93 & B \\
+Mult_48x48 & Multip & 0.8656 & 11.8 & 8.8 & 1.73 & B \\
+Mult_56x56 & Multip & 1.0098 & 10.9 & 8.2 & 1.66 & B \\
+Mult_64x64 & Multip & 1.2195 & 15.9 & 11.9 & 1.71 & B \\
+Mult_80x80 & Multip & 1.5476 & 10.3 & 7.7 & 1.53 & B \\
+Mult_96x96 & Multip & 2.1809 & 8.5 & 6.3 & 1.40 & A \\
+Mult_112x112 & Multip & 2.7915 & 6.1 & 4.6 & 1.28 & A \\
+Mult_128x128 & Multip & 3.4347 & 6.6 & 5.0 & 1.28 & A \\
+Mult_256x256 & Multip & 9.3208 & 4.2 & 3.2 & 1.15 & A \\
+Mult_512x512 & Multip & 22.9008 & 3.6 & 2.7 & 1.14 & A \\
+\bottomrule
+\end{tabular}
+\\[2pt]\footnotesize A: CV$<$10\%, B: 10--30\%, C: $>$30\%. $^\dagger$Cercano a resolución temporal.
+\end{table}

@@ -1,0 +1,40 @@
+\begin{table}[t]
+\centering
+\caption{Descomposición temporal por circuito}
+\label{tab:time_decomposition}
+\small
+\begin{tabular}{llrrrr}
+\toprule
+Circuito & Cat. & Total (s) & Verif. (\%) & Sínt. (\%) & Overhead (\%) \\
+\midrule
+Adder_8bit & Adders & 0.3018 & 98.6 & 1.4 & 0.0 \\
+Adder_12bit & Adders & 0.2063 & 92.5 & 7.5 & 0.0 \\
+\midrule
+GF2^4 & Galois & 0.0038 & 11.6 & 71.2 & 17.2 \\
+GF2^8 & Galois & 15.4065 & 1.7 & 94.5 & 3.8 \\
+\midrule
+c17 & ISCAS' & 0.0010 & 2.4 & 92.3 & 5.4 \\
+c432 & ISCAS' & 0.0959 & 0.3 & 99.2 & 0.5 \\
+\midrule
+c6288 & ISCAS' & 1.6494 & 91.8 & 2.6 & 5.7 \\
+c1908 & ISCAS' & 0.0785 & 85.0 & 15.0 & -0.0 \\
+c1355 & ISCAS' & 0.0655 & 81.1 & 18.9 & 0.0 \\
+c499 & ISCAS' & 0.0750 & 83.2 & 16.8 & 0.0 \\
+c880 & ISCAS' & 0.0239 & 42.3 & 57.7 & -0.0 \\
+\midrule
+Mult_8x8 & Multip & 0.2797 & 97.4 & 2.6 & -0.0 \\
+Mult_16x16 & Multip & 0.9457 & 94.7 & 5.3 & 0.0 \\
+Mult_32x32 & Multip & 0.8353 & 94.2 & 5.8 & 0.0 \\
+Mult_40x40 & Multip & 0.7410 & 99.2 & 0.8 & 0.0 \\
+Mult_48x48 & Multip & 0.8656 & 99.2 & 0.8 & -0.0 \\
+Mult_56x56 & Multip & 1.0098 & 99.3 & 0.7 & -0.0 \\
+Mult_64x64 & Multip & 1.2195 & 99.4 & 0.6 & -0.0 \\
+Mult_80x80 & Multip & 1.5476 & 99.3 & 0.7 & 0.0 \\
+Mult_96x96 & Multip & 2.1809 & 99.5 & 0.5 & -0.0 \\
+Mult_112x112 & Multip & 2.7915 & 99.5 & 0.5 & -0.0 \\
+Mult_128x128 & Multip & 3.4347 & 99.6 & 0.4 & 0.0 \\
+Mult_256x256 & Multip & 9.3208 & 99.5 & 0.5 & -0.0 \\
+Mult_512x512 & Multip & 22.9008 & 100.0 & 0.0 & 0.0 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\caption{Scalability Analysis for Multiplier Circuits}
+\label{tab:scalability_statistical}
+\begin{tabular}{cccccc}
+\toprule
+\textbf{Size} & \textbf{Space} & \textbf{Mean (s)} & \textbf{$\pm$ CI\textsubscript{95}} & \textbf{Factor} & \textbf{N} \\
+\midrule
+Mult_8x8 & $2^{16}$ & 0.344 & $\pm$0.052 & 1.0$\times$ & 3 \\
+Mult_16x16 & $2^{32}$ & 1.111 & $\pm$0.252 & 3.2$\times$ & 3 \\
+Mult_32x32 & $2^{64}$ & 0.973 & $\pm$1.343 & 2.8$\times$ & 3 \\
+Mult_40x40 & $2^{80}$ & 0.720 & $\pm$0.533 & 2.1$\times$ & 3 \\
+Mult_48x48 & $2^{96}$ & 0.918 & $\pm$0.877 & 2.7$\times$ & 3 \\
+Mult_56x56 & $2^{112}$ & 0.954 & $\pm$1.462 & 2.8$\times$ & 3 \\
+Mult_64x64 & $2^{128}$ & 1.237 & $\pm$1.101 & 3.6$\times$ & 3 \\
+\bottomrule
+\multicolumn{6}{l}{\footnotesize Estimated complexity: $O(n^{0.41})$}
+\end{tabular}
+\end{table}

@@ -1,0 +1,248 @@
+{
+  "filename": "Ito et al. - 2021 - An Algebraic Approach to Verifying Galois-Field Arithmetic Circuits with Multiple-Valued Characteris.pdf",
+  "titulo": "An Algebraic Approach to Verifying Galois-Field Arithmetic Circuits with Multiple-Valued Characteris",
+  "autores": [
+    "Ito"
+  ],
+  "año": 2021,
+  "abstract": "",
+  "keywords": [],
+  "introduccion": "Cryptography based on Galois-field (GF) arithmetic has been widely utilized in many secure information sys- tems that require secret communication, authentication, and digital signatures. Cryptographic algorithms are fre- quently implemented in hardware to achieve lower latency and power/energy consumption, particularly in the case of resource-constrained embedded devices, such as smart- cards. Some cryptographic algorithms can be more eﬃciently implemented with multiple-valued logic than with binary logic. For example, some practical elliptic curve cryptogra- phies (ECCs) and pairing-based cryptographies (PBCs) are defined over the GFs with characteristics greater than two (i.e., Fpm, where p is a characteristic and m is the extension degree). In [1]–[4], PBC over a GF with p = 3 exhibits a high level of security with a shorter key and less computa- tional complexity than those defined over binary fields. In addition, it was reported that a hyperelliptic curve cryptogra- Manuscript received August 26, 2020. Manuscript revised February 18, 2021. Manuscript publicized April 28, 2021. †The authors are with Tohoku University, Sendai-shi, 980–",
+  "trabajos_relacionados": "2.1 Gr¨obner Basis-Based Equivalence Checking An algebraic method based on the Gr¨obner basis and poly- nomial reduction is considered as one of the most promising methods to verify GF arithmetic circuits. The method ex- amines the equivalence between the input–output relation of a target circuit (i.e., specification) and a given netlist, both of which are described by a set of GF polynomials. The verification consists of the following two steps: (i) the Gr¨obner basis is derived corresponding to the simultaneous equations that represent the netlist; and (ii) a polynomial re- duction is performed by the Gr¨obner basis. Here, the com- putation of the Gr¨obner basis in step (i) is typically time- consuming. The reduction in step (ii) also requires con- siderable time and memory for the verification of practi- cal circuits. Thus far, we have two approaches to compute the time-consuming steps eﬃciently: hierarchical and non- hierarchical approaches. In this section, we briefly introduce these two approaches. The major hierarchical method is based on the GF arithmetic circuit graph (GF-ACG), which is a hierarchal and mathematical graph that represents a GF arithmetic cir- cuit with a functional assertion given by GF equations and an internal structure. Given an arithmetic circuit descrip- tion in the GF-ACG, we can verify its function using equiv- alence checking between the functional assertion and its internal structure. In [17], [18], polynomial reduction us- ing the Gr¨obner b",
+  "metodologia": "",
+  "resultados": "",
+  "conclusiones": ", the diﬀerence between *BMDs and GFBMDs originates from the normalization factor for the weights; thus, the construction algorithm of GFBMDs is",
+  "definiciones": [],
+  "teoremas": [
+    {
+      "tipo": "Theorem",
+      "numero": "6.1",
+      "enunciado": "], such that the polynomial set G can be regarded as a Gr¨obner basis with RTTO (i.e., the leading term of each polynomial lt(pi) is the output edge wi). Therefore, in step 2, the simultaneous algebraic equations over the prime field Fp that are extracted from the netlist in the HDL format become the Gr¨obner basis G. Step 3 reduces the variables that represent POs wl−v+1, . . . , wl by the Gr¨obner basis, which are denoted by G.",
+      "hipotesis": [],
+      "conclusion": "Therefore, in step 2, the simultaneous algebraic equations over the prime field Fp that are extracted from the netlist in the HDL format become the Gr¨obner basis G.",
+      "prueba": "",
+      "conceptos": [
+        "polynomial",
+        "field"
+      ],
+      "pagina": 0
+    }
+  ],
+  "algoritmos": [
+    {
+      "numero": "1",
+      "nombre": "shows the algorithmic description of the",
+      "descripcion": "proposed reduction, which is considered to be a generaliza-",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "1",
+      "nombre": "Algorithm of the polynomial reduction",
+      "descripcion": "Require: w1, . . . , wl: All edges, pu+1, . . . , pl: All the polynomials of input–output relations Ensure: p′ l−v+1, . . . , p′ l: Canonical representations of all edges connected to the POs 1: for k ←1 to l do 2: z ←wl−v+k 3: while z is not a canonical representation do 4: pi ←GetPoly(z) ▷Get pi ∈G such that lt(pi) | lt(z). 5: z ←Reduce(z, pi) ▷Reduce z by pi. 6: end while 7: p′ l−v+k ←z 8: end for Fig. 1 GF multiplier over F32. tion of the conventional method [26] for the polynomial ring over",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [
+        "for k ←1 to l do 2: z ←wl−v+k 3: while z is not a canonical representation do 4: pi ←GetPoly(z) ▷Get pi ∈G such that lt(pi) | lt(z). 5: z ←Reduce(z, pi) ▷Reduce z by pi. 6: end while 7: p′ l−v+k ←z 8: end for Fig. 1 GF multiplier over F32. tion of the conventional method [26] for the polynomial ring over F2. First, one of the edges connected to the POs is as- signed to the variable z in line 2, and it is then reduced by G in lines 3–6. More precisely, in line 4, we obtain the polynomial pi using “GetPoly,” such that the leading term lt(z) is divisible by lt(pi), where i is an integer among {u + 1, u + 2, . . . , l}. In line 5, we perform a reduction of z by pi, where the leading term lt(pi) = wi is replaced with tail(pi) = −(pi −wi). We repeat the procedure of lines 4–5 until z cannot be reduced. Finally, we assign z to p′ l−v+k in line 7. We can easily confirm that"
+      ],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "1",
+      "nombre": "eventually halts, owing to the definition of",
+      "descripcion": "the Gr¨obner basis. In addition, the computational cost of",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "1",
+      "nombre": "increases in proportion to the number of nodes",
+      "descripcion": "because it depends on the number of polynomial reductions. Step 4 checks the equivalence between the polynomials obtained in step 3 p′ l−v+1, . . . , p′ l with those given in step 1. Finally, we verify the correctness of the circuit functionality by checking whether they are equal. Example 3.1. Figure 1 shows an example of a multiplier over F32 (i.e., p = 3 and m = 2.) In Fig. 1, blocks with + and × indicate the modules for addition and multiplication over F3, respectively. Note that the followi",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [
+        "Finally, we verify the correctness of the circuit functionality by checking whether they are equal. Example 3.1. Figure 1 shows an example of a multiplier over F32 (i.e., p = 3 and m = 2.) In Fig. 1, blocks with + and × indicate the modules for addition and multiplication over F3, respectively. Note that the following procedure is almost the same as the conventional (p = 2) one. Step 1: We first convert the specification Z = AB to the polynomials over F3, where A and B are the input variables, and Z is the output variable defined in F32. According to the PI and PO edges in Fig. 1, A, B, and Z are given as follows A = αw2 + w1, (6) B = αw4 + w3, (7) Z = αw12 + w11, (8) where α is an indeterminate that is determined by an irre- ducible polynomial P(x) = x2 +2x+1 (i.e., α2 +2α+1 = 0). ITO et al.: AN ALGEBRAIC APPROACH TO VERIFYING GALOIS-FIELD ARITHMETIC CIRCUITS WITH MULTIPLE-VALUED CHARACTERISTICS 1087 From (6)–(8), the specification Z = AB is converted to αw12 + w11 = α(w4w2 + w4w1 + w3w2) + 2w4w2 + w3w1. (9) Because α is the indeterminate, we have w12 = w4w2 + w4w1 + w3w2, (10) w11 = 2w4w2 + w3w1. (11) Step 2: According to Fig. 1, we obtain the polynomials over F3 as follows: p5 = w5 −w3w1, p6 = w6 −w3w2, p7 = w7 −w4w1, p8 = w8 −w4w2, p9 = w9 −2w8, p10 = w10 −(w7 + w6), p11 = w11 −(w9 + w5), p12 = w12 −(w10 + w8). Step 3: Using"
+      ],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "1",
+      "nombre": ", we reduce the output variables",
+      "descripcion": "ned in step 1. In this case, we finally confirm the correctness of the circuit shown in Fig. 1. 3.2 Extension of ZDD to GF Arithmetic Circuits with Multiple-Valued Characteristics In this subsection, we introduce an extension of ZDD to the GF arithmetic circuits with multiple-valued characteris- tics called Galois-field binary moment diagrams (GFBMDs) to make the abovementioned method (particularly step 3) faster. The generation of GFBMDs is similar to that of binary moment diagrams (*BMDs), whi",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [
+        "In this case, we finally confirm the correctness of the circuit shown in Fig. 1. 3.2 Extension of ZDD to GF Arithmetic Circuits with Multiple-Valued Characteristics In this subsection, we introduce an extension of ZDD to the GF arithmetic circuits with multiple-valued characteris- tics called Galois-field binary moment diagrams (GFBMDs) to make the abovementioned method (particularly step 3) faster. The generation of GFBMDs is similar to that of binary moment diagrams (*BMDs), which are used to verify inte- ger arithmetic circuits. *BMDs are given by the following expansion: f(x) = c1 f1 + xc2 f2, (15) where c1 and c2 are integer coeﬃcients, and the other vari- ables are the same as those in Eq. (1). Using the expan- sion recursively, we can represent an arbitrary integer coef- ficient polynomial, where the order of each variable is one or lower. In contrast, the introduced GFBMD is given by Eq. (15), where the coeﬃcients c1 and c2 are defined as the Fig. 2 GFBMDs of 2w4w2 + w3w1 (left) and w4w2 + w4w1 + w3w2 (right) shown in Example 3.1. elements over the prime field Fp. Note that a GFBMD can be considered as an extension of a ZDD because Eq. (1) is a special case of Eq. (15). GFBMDs have various applica- tions; however, they cannot represent all polynomials with a degree of more than one. Like *BMDs, GFBMDs are not unique in the case of representing polynomials that consist of two or more vari- ables. In general, for the uniqueness of *BMDs, we normal- ize the coeﬃcients in Eq. (15) by factoring out their great- est common divisor. However, this does not guarantee the uniqueness of GFBMDs because their coeﬃcients are the elements of the prime field Fp, not those of the ring of inte- gers. Therefore, we employ the coeﬃcient of the expanded variable (i.e., c2) as the normalization factor†. To represent the polynomials over Fp using GFBMDs, the addition and multiplication of polynomials must be carried out on GFB- MDs. This can be implemented using the APPLY"
+      ],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "1",
+      "nombre": ". Thus, the ver-",
+      "descripcion": "ification time basically depends on the degree of extension; however, the verification time diﬀers slightly in p, owing to the diﬀerence in irreducible polynomials. Table 1 also shows the number of terms in the irre- ducible polynomials for each multiplier and the verification time divided (i.e., normalized) by it. In this evaluation, the number of terms in the irreducible polynomials are smallest and largest when the characteristics are 5 and 2, respectively. The verification times for a charac",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [],
+      "complejidad": "",
+      "pagina": 0
+    }
+  ],
+  "formulas_clave": [
+    {
+      "descripcion": "words",
+      "formula": "decision diagrams",
+      "contexto": "ately five times faster than the original one. key words: decision diagrams, formal verification, Galois-field arithmetic circu",
+      "pagina": 0
+    },
+    {
+      "descripcion": "p",
+      "formula": "3 exhibits a",
+      "contexto": "extension degree). In [1]–[4], PBC over a GF with p = 3 exhibits a high level of security with a shorter key and les",
+      "pagina": 0
+    },
+    {
+      "descripcion": "mail",
+      "formula": "ito@riec.tohoku.ac.jp",
+      "contexto": "the Secom Science and Technology Foundation. a) E-mail: ito@riec.tohoku.ac.jp DOI: 10.1587/transinf.2020LOP0004 phy over a GF w",
+      "pagina": 0
+    },
+    {
+      "descripcion": "DOI",
+      "formula": "10.1587/transinf.2020LOP0004",
+      "contexto": "logy Foundation. a) E-mail: ito@riec.tohoku.ac.jp DOI: 10.1587/transinf.2020LOP0004 phy over a GF with p = 5 or 7 was useful for the",
+      "pagina": 0
+    },
+    {
+      "descripcion": "p",
+      "formula": "5 or 7 was useful for the eﬃcient im-",
+      "contexto": ": 10.1587/transinf.2020LOP0004 phy over a GF with p = 5 or 7 was useful for the eﬃcient im- plementation of PBC [5], [6]. Thus, arithmetic ci",
+      "pagina": 0
+    },
+    {
+      "descripcion": "ciently",
+      "formula": "hierarchical and non-",
+      "contexto": "approaches to compute the time-consuming steps eﬃciently: hierarchical and non- hierarchical approaches. In this section, we brie",
+      "pagina": 0
+    },
+    {
+      "descripcion": "steps",
+      "formula": "Step 1: The GF equations of a specification are converted",
+      "contexto": "he proposed method consists of the following four steps: Step 1: The GF equations of a specification are converted to a polynomial over Fp, Step 2: A set of polynom",
+      "pagina": 0
+    },
+    {
+      "descripcion": "A",
+      "formula": "a1 + a2α + · · · + amαm−1 =",
+      "contexto": "The inputs A, and B and the output Z are given by A = a1 + a2α + · · · + amαm−1 = m ∑ i=1 aiαi−1, (2) B = b1 + b2α + · · · + bmαm−1",
+      "pagina": 0
+    },
+    {
+      "descripcion": "B",
+      "formula": "b1 + b2α + · · · + bmαm−1 =",
+      "contexto": "= a1 + a2α + · · · + amαm−1 = m ∑ i=1 aiαi−1, (2) B = b1 + b2α + · · · + bmαm−1 = m ∑ i=1 biαi−1, (3) 1086 IEICE TRANS. INF. & SY",
+      "pagina": 0
+    },
+    {
+      "descripcion": "Z",
+      "formula": "z1 + z2α + · · · + zmαm−1 =",
+      "contexto": "TRANS. INF. & SYST., VOL.E104–D, NO.8 AUGUST 2021 Z = z1 + z2α + · · · + zmαm−1 = m ∑ i=1 ziαi−1, (4) respectively. Here, α is an i",
+      "pagina": 0
+    },
+    {
+      "descripcion": "pi",
+      "formula": "wi −tail(pi) holds",
+      "contexto": "i and its input variables. Formally, the relation pi = wi −tail(pi) holds, where tail(pi) is the remaining part of pi−wi. N",
+      "pagina": 0
+    },
+    {
+      "descripcion": "J",
+      "formula": "{pi | u+1 ≤i ≤l} is the set",
+      "contexto": "at we consider a poly- nomial set G = J∪J0, where J = {pi | u+1 ≤i ≤l} is the set of all input–output relations, and J0 = {wq i −wi",
+      "pagina": 0
+    },
+    {
+      "descripcion": "wl",
+      "formula": "All edges",
+      "contexto": "of the polynomial reduction Require: w1, . . . , wl: All edges, pu+1, . . . , pl: All the polynomials of input–o",
+      "pagina": 0
+    },
+    {
+      "descripcion": "pl",
+      "formula": "All the polynomials",
+      "contexto": "Require: w1, . . . , wl: All edges, pu+1, . . . , pl: All the polynomials of input–output relations Ensure: p′ l−v+1, . . .",
+      "pagina": 0
+    },
+    {
+      "descripcion": "l",
+      "formula": "Canonical representations of all edges",
+      "contexto": "put–output relations Ensure: p′ l−v+1, . . . , p′ l: Canonical representations of all edges connected to the POs 1: for k ←1 to l do 2: z ←wl",
+      "pagina": 0
+    },
+    {
+      "descripcion": "p",
+      "formula": "3 and m = 2.) In Fig. 1",
+      "contexto": "shows an example of a multiplier over F32 (i.e., p = 3 and m = 2.) In Fig. 1, blocks with + and × indicate the modules for add",
+      "pagina": 0
+    },
+    {
+      "descripcion": "Z",
+      "formula": "AB to the",
+      "contexto": "2) one. Step 1: We first convert the specification Z = AB to the polynomials over F3, where A and B are the input",
+      "pagina": 0
+    },
+    {
+      "descripcion": "Z",
+      "formula": "αw12 + w11",
+      "contexto": "en as follows A = αw2 + w1, (6) B = αw4 + w3, (7) Z = αw12 + w11, (8) where α is an indeterminate that is determin",
+      "pagina": 0
+    },
+    {
+      "descripcion": "Z",
+      "formula": "AB is converted to",
+      "contexto": "ARACTERISTICS 1087 From (6)–(8), the specification Z = AB is converted to αw12 + w11 = α(w4w2 + w4w1 + w3w2) + 2w4w2 + w3w1",
+      "pagina": 0
+    },
+    {
+      "descripcion": "follows",
+      "formula": "p5 = w5 −w3w1",
+      "contexto": "g to Fig. 1, we obtain the polynomials over F3 as follows: p5 = w5 −w3w1, p6 = w6 −w3w2, p7 = w7 −w4w1, p8 = w8 −w4w2, p9",
+      "pagina": 0
+    }
+  ],
+  "num_paginas": 9,
+  "num_referencias": 63,
+  "fecha_extraccion": "2026-01-16T17:24:20.017679",
+  "relevancia_sintesis_parcial": 0.125,
+  "relevancia_groebner": 0.375,
+  "relevancia_campos_finitos": 0.5714285714285714,
+  "contribuciones_principales": [
+    "can complete the verification, even when a target circuit includes bugs.",
+    "compares the polynomials of the specification and canonical form every time each PO variable is reduced, and it immedi- ately ends when the diﬀerence is found.",
+    "should be comparable to that of the conventional method.",
+    "is 10 times slower than the conventional best method [13].",
+    "can verify large GF arithmetic cir- cuits, such as a GF multiplier with a characteristic of seven and extension degree of 256."
+  ],
+  "limitaciones": [
+    "of GF-ACGs is that it cannot be eﬃciently applied to flattened descriptions.",
+    "that verification cannot be performed unless the circuit is given in GF-ACG.",
+    "one ma- jor limitation of GF-ACGs is that it cannot be eﬃciently applied to flattened descriptions.",
+    "be eﬃciently applied to GF arithmetic cir- cuits.",
+    "be directly applied to rep- resent the polynomials that appear during the verification of GF arithmetic circuits."
+  ],
+  "trabajo_futuro": [
+    "because some practical circuits may have redundant representations, which may generate high-degree polynomials during verification.",
+    "fields Fpm, where the characteristic p is larger than two.",
+    "of the Galois-Field binary moment diagrams to perform the polynomial reduc- tions faster.",
+    "of BDD which has a layer structure to represent integer multipliers compactly [9].",
+    "of BDD which rep- resents multiple-valued functions using the multiple-valued Shannon expansion."
+  ]
+}

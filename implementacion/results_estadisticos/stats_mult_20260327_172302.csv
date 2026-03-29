@@ -1,0 +1,2 @@
+circuit,category,n_bits,search_space,n_runs,n_successful,mean_total,std_total,ci95_total,median_total,min_total,max_total,cv_total,mean_verify,std_verify,mean_synthesis,std_synthesis,mean_error_rate,mean_terms,mean_mem_mb,max_mem_mb
+Mult_128x128,mult,256,2^{256},3,3,3.477309,0.206771,0.513688,3.538437,3.246866,3.646624,0.0595,3.449505,0.196738,0.027804,0.032461,0.250333,247.3,1407.1,2076.9

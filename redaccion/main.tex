@@ -1,0 +1,98 @@
+\documentclass[11pt,a4paper]{article}
+
+% ============================================================
+% Basic packages
+% ============================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+
+% ============================================================
+% Geometry and formatting
+% ============================================================
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+
+% ============================================================
+% Mathematics
+% ============================================================
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}[section]
+
+% ============================================================
+% Tables
+% ============================================================
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+
+% ============================================================
+% Figures
+% ============================================================
+\usepackage{graphicx}
+\usepackage{float}
+\input{figuras}
+
+% ============================================================
+% References
+% ============================================================
+\usepackage[
+    backend=biber,
+    style=ieee,
+    sorting=nyt
+]{biblatex}
+\addbibresource{referencias.bib}
+
+% ============================================================
+% Hyperlinks
+% ============================================================
+\usepackage[hidelinks]{hyperref}
+
+% ============================================================
+% Caption configuration
+% ============================================================
+\usepackage[font=small,labelfont=bf]{caption}
+
+% ============================================================
+% Metadata
+% ============================================================
+\title{ASPA: Algebraic Patch Synthesis for Automated Rectification of Arithmetic Circuits}
+\author{}
+\date{}
+
+% ============================================================
+% Document
+% ============================================================
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Existing tools for formal verification of arithmetic circuits determine whether a design meets its specification, but do not provide corrections when verification fails. This paper presents ASPA (\textit{Algebraic Synthesis of Patches for Arithmetic circuits}), a framework that integrates verification with automatic synthesis of corrective patches. ASPA employs column-wise verification with stratified sampling to detect and localize errors in multipliers, and algebraic interpolation over $\mathbb{F}_2$ to synthesize corrective functions in algebraic normal form (ANF). Two complementary synthesis algorithms are used: Gaussian elimination over binary matrices for partial care-sets, and the M\"{o}bius transform for complete care-sets in $O(n \cdot 2^n)$. The framework extends to Galois field multipliers GF$(2^k)$ with exhaustive verification, using the AES irreducible polynomial for GF$(2^8)$. Experimental evaluation on 24 circuits---including integer multipliers up to $512 \times 512$ bits, ISCAS'85/89 benchmarks, adders, and Galois field multipliers---with 30 independent runs per circuit yields a rectification rate of 98.3\% (708/720 runs) with a median coefficient of variation of 6.8\%. Regression analysis over 13 multiplier sizes indicates linear-to-quadratic time growth ($R^2 = 0.997$), with memory scaling linearly at 0.66 MB per input bit. A fault model sensitivity experiment across five fault types (stuck-at-0, stuck-at-1, and three gate substitutions) on multipliers up to $128 \times 128$ bits achieves 100\% success over 750 additional runs. The verification is based on sampling rather than algebraic proof, which limits formal completeness guarantees. To our knowledge, no existing tool integrates algebraic verification with automatic synthesis of corrective patches in algebraic normal form over $\mathbb{F}_2$ within a single automated pipeline, although related work by Mahzoon et al. combines SCA and SAT for verification, localization, and correction through a different formulation.
+\end{abstract}
+
+Keywords: Arithmetic circuit verification, automatic rectification, algebraic interpolation, patch synthesis, algebraic normal form, Galois field arithmetic, column-wise verification
+
+
+\input{introduccion}
+\input{metodologia}
+\input{resultados}
+\input{discusion}
+
+\section{Conclusions}
+
+This paper has presented ASPA, a framework that integrates algebraic verification with automatic patch synthesis for arithmetic circuits. The approach relies on three technical elements: column-wise verification with stratified sampling, algebraic interpolation over $\mathbb{F}_2$ for patch synthesis in ANF, and extension to Galois fields via the M\"{o}bius transform.
+
+The experimental evaluation on 24 circuits with 30 independent runs per circuit indicates that the approach is viable for array multipliers up to $512 \times 512$ bits, with execution times on the order of seconds and memory usage compatible with conventional workstations. The instrumented time decomposition revealed that in multipliers, column-wise verification constitutes the bottleneck (over 97\% of execution time), whereas in Galois fields the synthesis phase dominates (94.5\% for GF$(2^8)$). This observation directs future optimizations toward the dominant phase of each circuit category.
+
+The fault model sensitivity experiment, evaluating five fault types (stuck-at-0, stuck-at-1, and three gate substitution models) on multipliers up to $128 \times 128$ bits with 100\% success across 750 runs, demonstrates that the approach generalizes beyond a single fault model. The results also expose limitations. Sampling-based verification does not provide formal completeness guarantees, which distinguishes it from Gr\"{o}bner basis methods such as AMulet2. The 83.3\% success rate on circuit c6288 indicates sensitivity to dense and irregular topologies. The restriction to array multipliers and single faults limits generalization to industrial flows where optimized architectures and complex fault scenarios are the norm.
+
+These limitations define the most immediate directions for future work: combining sampling with formal algebraic verification to achieve both efficiency and complete guarantees; extending to non-regular architectures (Wallace, Booth); and evaluating over a broader spectrum of fault scenarios including multiple simultaneous faults and wiring errors. Investigation of the c6288 case, where the success rate was the lowest in the set, could clarify whether this reflects an intrinsic limitation of the column-wise technique or an effect of sample size.
+
+In its current state, ASPA offers a capability---automatic synthesis of corrective patches---that is not integrated in existing algebraic verification tools. The practical value of this capability lies in reducing manual intervention during arithmetic circuit debugging, both in error localization and in the generation of a candidate correction.
+
+\printbibliography
+
+\end{document}

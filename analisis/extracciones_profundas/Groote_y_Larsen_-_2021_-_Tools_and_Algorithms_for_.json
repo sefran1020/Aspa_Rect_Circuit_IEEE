@@ -1,0 +1,665 @@
+{
+  "filename": "Groote y Larsen - 2021 - Tools and Algorithms for the Construction and Analysis of Systems 27th International Conference, TA.pdf",
+  "titulo": "Tools and Algorithms for the Construction and Analysis of Systems 27th International Conference, TA",
+  "autores": [
+    "Groote",
+    "Larsen"
+  ],
+  "año": 2021,
+  "abstract": ". Numerous tasks in program analysis and synthesis reduce to deciding reachability in possibly infinite graphs such as those induced by Petri nets. However, the Petri net reachability problem has recently been shown to require non-elementary time, which raises questions about the practical applicability of Petri nets as target models. In this paper, we introduce a novel approach for eﬃciently semi-deciding the reachability problem for Petri nets in practice. Our key insight is that computa- tionally lightweight over-approximations of Petri nets can be used as distance oracles in classical graph exploration algorithms such as A∗and greedy best-first search. We provide and evaluate a prototype implemen- tation of our approach that outperforms existing state-of-the-art tools, sometimes by orders of magnitude, and which is also competitive with domain-specific tools on benchmarks coming from program synthesis and concurrent program analysis.",
+  "keywords": [
+    "Petri nets · reachability · shortest paths · model checking"
+  ],
+  "introduccion": "Many problems in program analysis, synthesis and verification reduce to decid- ing reachability of a vertex or a set of vertices in infinite graphs, e.g., when reasoning about concurrent programs with an unbounded number of threads, or when arbitrarily many components can be used in a synthesis task. For au- tomated reasoning tasks, those infinite graphs are finitely represented by some mathematical model. Finding the right such model requires a trade-oﬀbetween the two conflicting goals of maximal expressive power and computational feasi- bility of the relevant decision problems. Petri nets are a ubiquitous mathemati- cal model that provides a good compromise between those two goals. They are ⋆An extended version containing full proofs as well as a primer on applications of the Petri net reachability problem can be obtained from: arxiv.org/abs/2010.07912. This work is part of a project that has received funding from the European Research Council (ERC) under the European Union’s Horizon 2020 research and innovation programme (Grant agreement No. 852769, ARiAT). It is also supported by a Discov- ery Grant from the Natural Sciences and Engineering Research Council of Canada (NSERC). Parts of this research were carried out while the second author was aﬃl- iated with the Department of Computer Science, University College London, UK. c ⃝The Author(s) 2021 J. F. Groote and K. G. Larsen (Eds.): TACAS 2021, LNCS 12652, pp. 3–23, 2021. https://doi.org/10.1007/978-3-030-72013-1 1 4 M. Blondin et al. expressive enough to find a plethora of applications in computer science, in par- ticular in the analysis of concurrent processes, yet the reachability problem for Petri nets is decidable [47,40,41,43]. Counter abstraction has evolved as a generic abstraction paradigm that reduces a variety of program analysis tasks to prob- lems in Petri nets or variants thereof such as well-structured transition systems, see e.g. [30,39,61,5]. Due to their generality and versatility, Petri nets a",
+  "trabajos_relacionados": "Although there exist automated techniques to synthesize relational invariants, nothing was proposed to deal simultaneously with ADTs and arrays. Conceptu- ally, our approach is related to SimAbs, an SMT-based algorithm to simulation synthesis [18]. SimAbs exploits a space of possible simulations and (dis-)proves them using an oﬀ-the-shelf decision procedure. Guesses for simulation relation are obtained also from the source code, by matching variables from two pro- grams. Alternatively, simulation relations can be inferred from test runs [49] or through translation validation [41]. Our approach allows dealing with objects (not just imperative code) and contributes several novel strategies for guessing and proving non-trivial simulation relations. Discovery of invariants to relate the behaviors of two programs or other ways of establishing program equivalence is an active research area [5,14,22,23,39,44, 51]. These approaches typically reduce the relational verification problem to a safety verification problem and rely on the existing tools—often, solvers for con- strained Horn clauses (CHC). Currently, since ADTs and arrays are challenging for the underlying solvers, the applicability of the approaches to our tasks are also limited. There are decision procedures for abstraction of ADTs to lists, sets, and multisets [52], however, these apply to certain predefined abstractions only. Our approach can be seen as an application of Syntax-Guided Synthesis (Sy- GuS) [2]. Strategies ",
+  "metodologia": "",
+  "resultados": "",
+  "conclusiones": "We presented an eﬃcient approach to the Petri net reachability problem that uses state-space over-approximations as distance oracles in the classical graph traversal algorithms A∗and greedy best-first search. Our experiments have shown that using the state equation over QT ≥0 provides the best trade-oﬀbetween com- putational feasibility and the accuracy of the oracle. However, we expect that further advances in optimization modulo theories solvers may enable employing stronger over-approximations such as continuous Petri nets in the future. Moreover, non-algebraic distance under-approximations also fit naturally in our framework, e.g. the syntactic distance of [55] and “α-graphs” of [24]. These are crude approximations with low computational cost. Our preliminary tests show that, although they could not compete with our distances, they can provide early speed-ups on instances with large branching factors. An interesting line of research consists in identifying cheap approximations with better estimates. We wish to emphasize that our approach to the reachability problem has the potential to also be naturally used for semi-deciding reachability in extensions of Petri nets with a recursively enumerable reachability problem, such as Petri nets with resets and transfers [3,19] as well as colored Petri nets [37]. These extensions have, for instance, been used for the generation of program loop invariants [54], the validation of business processes [59] and the verification of multi-",
+  "definiciones": [],
+  "teoremas": [
+    {
+      "tipo": "Theorem",
+      "numero": "1.",
+      "enunciado": "Algorithm 1 with the greedy best-first search selection strategy al- ways finds reachable targets for locally finite graphs and unbounded heuristics.",
+      "hipotesis": [],
+      "conclusion": "",
+      "prueba": "First observe that Algorithm 1 satisfies this invariant: if g(v) ̸= ∞, then g(v) is the weight of a path from s to v in G whose nodes were all expanded, except possibly v. (∗) Assume distG(s, t) ̸= ∞. For the sake of contradiction, suppose t is never expanded. Let Ki be the subgraph of G induced by nodes expanded at least once within the first i iterations of the while loop. In particular, K1 is the graph made only of node s. Let K = K1 ∪K2 ∪· · · . By",
+      "conceptos": [],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "1",
+      "enunciado": ", ensure termination of GBFS on reachable instances:",
+      "hipotesis": [],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "2.",
+      "enunciado": "Let G ∈{Z, Q, Q≥0}, then dG is a distance under-approximation. Moreover, the heuristics arising from it are unbounded.",
+      "hipotesis": [
+        "Let G ∈{Z, Q, Q≥0}, then dG is a distance under-approximation."
+      ],
+      "conclusion": "then dG is a distance under-approximation.",
+      "prueba": "Let N = (P, T, f, λ) be a weighted Petri net. Eﬀectiveness of dG follows from",
+      "conceptos": [],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "1",
+      "enunciado": "and Theorem 2. Although Algorithm 1 is geared towards finding paths, it can prove non-reachability even for infinite reachability graphs. Indeed, at some point, every candidate marking m ∈C may be such that hD(N ),mtarget(m) = ∞, which halts with ∞. There is no guarantee that this happens, but, as reported e.g. by [23,8], the G-distance for domains G ∈{Z, Q, Q≥0} does well for witnessing non-reachability in practice, often from the very first marking minit. An example. We illustrate our approach with a toy example and DQ (the scheme based on the state equation over QT ≥0). Consider the Petri net N illustrated on the left of Figure 1, but marked with minit := [p1 : 0, p2 : 0]. Suppose we wish to determine whether minit can reach marking mtarget := [p1 : 0, p2 : 1] in N. We consider the case where",
+      "hipotesis": [
+        "Suppose we wish to determine whether minit can reach marking mtarget := [p1 : 0, p2 : 1] in N."
+      ],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "1.",
+      "enunciado": "Let G = (V, C, E) be a coloured graph. The coloured lock-step",
+      "hipotesis": [
+        "Let G = (V, C, E) be a coloured graph."
+      ],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "2.",
+      "enunciado": "Let |V | be the number of vertices in the coloured graph and let |C| be the number of colours. The coloured lock-step",
+      "hipotesis": [
+        "Let |V | be the number of vertices in the coloured graph and let |C| be the number of colours."
+      ],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "2",
+      "enunciado": "is no better than the one we would get if we split the coloured graph into its monochromatic constituents and processed each monochromatic graph separately using the original lock-step",
+      "hipotesis": [],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "1",
+      "enunciado": "(Correct Split). ∀S ∈Acc. ∃u ∈split(U(Si, St)). S ⊆u",
+      "hipotesis": [],
+      "conclusion": "",
+      "prueba": "Let us take a state S ∈Acc from the set of all possible intermediate states. Since splitting a state according to a dependency preserves the states from Acc (",
+      "conceptos": [],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "1.",
+      "enunciado": "Let T be a theory with signature Σ, let F be a set of universal for- mulas {Q1, . . . , Qn} and G0 is a set of quantifier-free formulas. If all grammars constructed by the calls to grammarS in syqi are complete and the selection strategy L used for select",
+      "hipotesis": [
+        "Let T be a theory with signature Σ, let F be a set of universal for- mulas {Q1, .",
+        "ifier-free formulas."
+      ],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "1.",
+      "enunciado": "In the remaining experiment, we use strategy interleave as the",
+      "hipotesis": [],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "2",
+      "enunciado": "]) that is able to compactly express all current techniques used in state-of-the-art SAT solvers [24]. In practice, clausal",
+      "hipotesis": [],
+      "conclusion": "",
+      "prueba": "formats also contain deletion information to speed up proof validation. Hence, unsatisfiability proofs for formula F are modeled as sequences I1, . . . , In of instructions that either add or delete a clause. An addition instruction is a triple ⟨a, C, ω⟩, where C is a clause and ω is a (possibly empty) witnessing assignment; a deletion instruction is a pair ⟨d, C⟩where C is a clause. The sequence I1, . . . , In gives rise to formulas F1, . . . , Fn with F0 = F as follows, where Fj is the accumulated formula up to the j-th instruction: Fj =  Fj−1 ∪{C} if Ij is of the form ⟨a, C, ω⟩ Fj−1 \\ {C} if Ij is of the form ⟨d, C⟩ A PR proof of unsatisfiability is valid if the last instruction adds the empty clause In = ⟨a, ⊥, ∅⟩, and, for all addition instructions Ij = ⟨a, Cj, ωj⟩, it holds that Cj is PR with respect to Fj−1 using witness ωj. In case an empty witness is provided for Ij, then Fj−1 ⊢1 C should hold. 3 Linear Propagation Redundancy This section describes a new clausal proof format called LPR (short for Linear Propagation Redundancy). The format is designed to allow eﬃcient validation 228 Y. K. Tan et al. ⟨proof⟩ = {⟨line⟩} ⟨line⟩ = (⟨lpr⟩| ⟨delete⟩), “\\n” ⟨lpr⟩ = ⟨id⟩, ⟨clause⟩,⟨witness⟩,“0”, ⟨idlist⟩, {⟨reduced⟩}, “0” ⟨delete⟩ = ⟨id⟩, “d”, ⟨idlist⟩, “0” ⟨reduced⟩ = ⟨neg⟩, ⟨idlist⟩ ⟨idlist⟩ = {⟨id⟩} ⟨id⟩ = ⟨pos⟩ ⟨lit⟩ = ⟨pos⟩| ⟨neg⟩ ⟨pos⟩ = “1” | “2” | . . . ⟨neg⟩ = “−”, ⟨pos⟩ ⟨clause⟩ = {⟨lit⟩} ⟨witness⟩= {⟨lit⟩} Fig. 1. The grammar for the LPR format. Additions compared ",
+      "conceptos": [],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "1",
+      "enunciado": "]. Step 2 implements a purely functional version of the LPR",
+      "hipotesis": [],
+      "conclusion": "",
+      "prueba": "checking al- gorithm from Fig. 3. Here, the inputs and outputs are given concrete representa- tions with computable datatypes, e.g., literals are integers (similar to DIMACS), clauses are lists of integers, and CNFs are lists of clauses. These concrete rep- resentations lift naturally to the abstract, set-based representation from Step 1. The output is a YES or NO answer according to the",
+      "conceptos": [],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "1",
+      "enunciado": "(Soundness). If Γ ⊢Φ1 IS Φ2, Γ |= S : Φ1, and S ⊢IS ⇓S′, then Γ |= S′ : Φ2. Sketch of Typechecking We implement a typechecking",
+      "hipotesis": [
+        "If Γ ⊢Φ1 IS Φ2, Γ |= S : Φ1, and S ⊢IS ⇓S′, then Γ |= S′ : Φ2."
+      ],
+      "conclusion": "then Γ |= S′ : Φ2.",
+      "prueba": "",
+      "conceptos": [],
+      "pagina": 0
+    },
+    {
+      "tipo": "Lemma",
+      "numero": "1.",
+      "enunciado": "If G is locally finite, then the following holds: 1. The set of paths of weight at most c ∈Q≥0 starting from node s is finite. 2. Let W ⊆V . The set distG(W, t) := {distG(w, t) : w ∈W} has a minimum. 3. No node is expanded infinitely often by",
+      "hipotesis": [
+        "If G is locally finite, then the following holds: 1.",
+        "Let W ⊆V ."
+      ],
+      "conclusion": "then the following holds: 1.",
+      "prueba": "",
+      "conceptos": [],
+      "pagina": 0
+    },
+    {
+      "tipo": "Lemma",
+      "numero": "1",
+      "enunciado": "(3), no node is expanded infinitely often, hence K is infinite. Moreover, K has finite out-degree, and each node of K is reachable from s in K by (∗). Thus, by K¨onig’s",
+      "hipotesis": [],
+      "conclusion": "hence K is infinite.",
+      "prueba": "",
+      "conceptos": [],
+      "pagina": 0
+    },
+    {
+      "tipo": "Lemma",
+      "numero": "1",
+      "enunciado": "(2). Since s ∈K1 ⊆K and t is reachable from s, we have distG(w, t) ≤distG(s, t) < ∞. By minimality of w ̸= t, there exists an edge (w, a, w′) of G such that distG(w′, t) < distG(w, t) and w′ does not appear in K. Note that w′ is added to C at some point, but is never expanded as it would otherwise belong to K. Let i be the smallest index such that w belongs to Ki. Since h is unbounded, there exists j such that h(vj) > h(w′) and vj is expanded after iteration i of the while loop. This is a contradiction as w′ would have been expanded instead of vj. ⊓⊔ 4 Directed Reachability In this section, we explain how to instantiate",
+      "hipotesis": [
+        "Let i be the smallest index such that w belongs to Ki."
+      ],
+      "conclusion": "we have distG(w, t) ≤distG(s, t) < ∞.",
+      "prueba": "",
+      "conceptos": [],
+      "pagina": 0
+    },
+    {
+      "tipo": "Lemma",
+      "numero": "1",
+      "enunciado": "(Substate Security). ∀S1, S2. ∀id ∈S1. S1 ⊆S2 =⇒SecS1(id) ⊑SecS2(id)",
+      "hipotesis": [],
+      "conclusion": "",
+      "prueba": "We note that by definition, id is in both states. Additionally, any path in S1 is also a path in S2, and since the security of connections in S1 is more secure than the same connections in S2, the security of paths in S1 is greater than the security of the same paths in S2. The security of a node is the meet of the security of paths that lead to it in the state. Paths that lead to id is S2 are the paths that lead to it in S1, and potentially additional paths. Therefore, the security of id in S1 is greater than in S2. 2.4 Upgrade Semantics and Security Policy In IaC tools, an upgrade changes a given infrastructure state to a new state. This is done by upgrading each node that needs to be changed as specified by the new configuration. Generally, nodes are upgraded in an unspecified order, even 114 J. Lepiller et al. in parallel, to improve deployment speed. Node updates are sent asynchronously to every service that needs to be updated, and there are dozens if not hundreds of steps each service must take to complete its update. When these upgrades are sent in parallel, it is diﬃcult to reason about the state of the system as the running time for a node upgrade depends on the latency of the service. To model this behavior, we define an interleaving semantics for upgrades. An upgrade starts in an initial state Si and ends in a target state St. Ad- ditional dependency ordering information is provided by the relation D of the target state. The configuration of an identifier can be u",
+      "conceptos": [],
+      "pagina": 0
+    },
+    {
+      "tipo": "Lemma",
+      "numero": "3",
+      "enunciado": "(Upgrade Graph is an Overapproximation). ∀S ∈Acc.S ⊆U(Si, St)",
+      "hipotesis": [],
+      "conclusion": "",
+      "prueba": "To apply the definition, we first show resources of S are resources of U. Then, we show that any connection in S is a connection in U, because resources come with the same references in both states. 3.2 Splitting Dependencies We have seen that the upgrade state created from the initial and target configu- rations is an over-approximation of all the intermediate states, when we do not consider dependencies. Because dependencies reduce the number of intermedi- ate states, the upgrade state might not be precise enough and might produce a warning when no actual intermediate states violate the security policy. Variants. When the state has two nodes A and A′ with the same identifier, but a diﬀerent label, we call them a variant of one another. When A belongs to Intra-update Sniping Vulnerabilities 117 the initial configuration and A′ to the target configuration, (A, A′) is called an upgrade pair. We refine the upgrade state by splitting it along a dependency. Considering a state S, its dependency relation D, and two target resources (A′, B′) ∈D, the split of S, split(S, A′, B′) is a set of upgrade states. Suppose A′ and B′ are, respectively, part of an upgrade pair (A, A′) and (B, B′). Then, split(S, A′, B′) is the set of three upgrade states, where only one of A or A′ remains, and only one of B or B′. We exclude the case where A′ and B remain. When any of these nodes does not exist, the number of possible combination is reduced. When only A′ and B exist in S, we have found an impo",
+      "conceptos": [],
+      "pagina": 0
+    },
+    {
+      "tipo": "Lemma",
+      "numero": "4",
+      "enunciado": "below), we can consider every dependency and split them in any order. Initially, it holds that S ⊆U(Si, St), using",
+      "hipotesis": [],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [],
+      "pagina": 0
+    },
+    {
+      "tipo": "Lemma",
+      "numero": "3.",
+      "enunciado": "Consider an upgrade state u such that S ⊆u and D(id, id′). By",
+      "hipotesis": [],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [],
+      "pagina": 0
+    },
+    {
+      "tipo": "Lemma",
+      "numero": "4",
+      "enunciado": ", we can find a state u′ ∈split(u, id, id′) such that S ⊆u′. After applying this for each dependency, u′ is one of the states resulting from split(U(Si, St)), and the claim of the",
+      "hipotesis": [],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [],
+      "pagina": 0
+    },
+    {
+      "tipo": "Lemma",
+      "numero": "4",
+      "enunciado": "(Split Graphs). ∀S ∈Acc. ∀(id, id′) ∈D. S ⊆u =⇒ ∃u′ ∈ split(u, id, id′), S ⊆u′",
+      "hipotesis": [],
+      "conclusion": "",
+      "prueba": "Take (A, A′) the upgrade pair whose identifier is id. Similarly, take (B, B′) the upgrade pair whose identifier is id′. Since S ∈Acc, A′ and B cannot both exist at the same time in S (",
+      "conceptos": [],
+      "pagina": 0
+    },
+    {
+      "tipo": "Lemma",
+      "numero": "2",
+      "enunciado": "). Since S ⊆u, we also know that u has at least one variant of id and one variant of id′, the ones that are present in S. The states from split(u, id, id′) are composed of the same nodes as u, except for id and id′, where they all have one of the four possible combinations of initial and target states, except for the pair A′, B. Since S doesn’t have them both either, one states has the same variants of id and id′ as S, and we call it u′. We now show that S ⊆u′. 118 J. Lepiller et al. First, we note that u′ has the same nodes as u, except for those with identifier id and id′. For any resource in S, the resource was present in u, so it is also in u′, unless it has identifier id or id′. For this last cases, we note that u′ is defined to contain the same variants as S, so the resources of S are also resources of u′. Second, if we take L ⊢r →r′ in S, we can use the same reasoning as in",
+      "hipotesis": [
+        "ifier id and id′.",
+        "ifier id or id′."
+      ],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [],
+      "pagina": 0
+    },
+    {
+      "tipo": "Lemma",
+      "numero": "3",
+      "enunciado": "to conclude that is also holds in u′. Thus we conclude that S ⊆u′. 3.3 Finding Vulnerabilities After H¨ayh¨a constructs the upgrade state, the next step is to check for security issues. Although we could split the upgrade state recursively until no dependency remains, a more interesting strategy is to immediately check the upgrade state for issues. If none is found, it is not necessary to refine the upgrade state. Otherwise, we try to find a relevant dependency and split the upgrade state on it, running the analysis on the resulting states, splitting on other dependencies as needed. Our analysis detects two types of issues: first, if an empty node is accessible, it might be used by the infrastructure at a point it is not registered by the owner of the infrastructure. This is the case for a new node that is accessible before it is created. When that node is a resource that can be claimed by a third party (such as an S3 bucket), the attacker might be able to register it before the user. Similarly, for a deleted resource, an attacker could register it for themselves before the user stops using it. Second, the security context of every node in the upgrade state is compared to the security of the same node in the initial or target state (depending on its provenance flag). When its security is strictly lower than the security of the node in the state it comes from, or incomparable, we raise an alarm because there is an intermediate step where the resource might not be suﬃciently protected. Using",
+      "hipotesis": [
+        "If none is found, it is not necessary to refine the upgrade state.",
+        "if an empty node is accessible, it might be used by the infrastructure at a point it is not registered by the owner of the infrastructure.",
+        "leted resource, an attacker could register it for themselves before the user stops using it."
+      ],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [],
+      "pagina": 0
+    },
+    {
+      "tipo": "Lemma",
+      "numero": "0",
+      "enunciado": "· 0 ̸≈a · a + b · b + 2 · a · b, or the evaluation",
+      "hipotesis": [],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [],
+      "pagina": 0
+    },
+    {
+      "tipo": "Lemma",
+      "numero": "4",
+      "enunciado": "(Asymptotic stability in dL). The origin of ODE x′ = f(x) is, respectively, i) stable, ii) attractive, and iii) asymptotically stable iﬀthe dL formulas i) Stab(x′ = f(x)), ii) Attr(x′ = f(x)), and iii) AStab(x′ = f(x)) respectively are valid. Variables ε, δ are fresh, i.e., not in x, f(x). Stab(x′ = f(x)) ≡∀ε>0 ∃δ>0 ∀x  Uδ(x = 0) →[x′ = f(x)] Uε(x = 0)  Attr(x′ = f(x)) ≡∃δ>0 ∀x  Uδ(x = 0) →Asym(x′ = f(x), x = 0)  AStab(x′ = f(x)) ≡Stab(x′ = f(x)) ∧Attr(x′ = f(x)) Formula Asym(x′ = f(x), P) ≡∀ε>0 ⟨x′ = f(x)⟩[x′ = f(x)] Uε(P) charac- terizes the set of states that asymptotically approach P along ODE solutions. Formula Stab(x′ = f(x)) is a syntactic dL rendering of the corresponding quantifiers from Def. 2. The safety property Uδ(x = 0) →[x′ = f(x)] Uε(x = 0) expresses that solutions starting from the δ-neighborhood of the origin always (for all times) stay safely in the ε-neighborhood, as visualized in Fig. 3 (middle). Formula Attr(x′ = f(x)) uses the subformula Asym(x′ = f(x), x = 0) which characterizes the limit in Def. 2. Recall limt→T x(t) = 0 iﬀfor all ε > 0 there exists a time τ with 0 ≤τ < T such that for all times t with τ ≤t < T, the solution satisfies ∥x(t)∥< ε, i.e., the limit requires for all distances ε > 0, the ODE solution will eventually always be within distance ε of the origin, as visualized in Fig. 3 (right). This limit is characterized using nested ⟨·⟩[·] modali- ties, together with first-order quantification according to Def. 2. More generally, formula Asym(x′ = f(x), P) characterizes the set of initial states where the right-maximal ODE solution asymptotically approaches P; this set is known as the region of attraction of P [18]. Thus, attractivity requires that the region of attraction of the origin contains an open neighborhood Uδ(x = 0) of the origin. From",
+      "hipotesis": [
+        "ifiers from Def.",
+        "ification according to Def."
+      ],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [
+        "ring"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Lemma",
+      "numero": "4",
+      "enunciado": ", proving validity of the formula AStab(x′ = f(x)) yields a rigorous",
+      "hipotesis": [],
+      "conclusion": "",
+      "prueba": "of asymptotic stability for x′ = f(x). However, if the origin is stable, then attractivity can be provably simplified with the following",
+      "conceptos": [],
+      "pagina": 0
+    },
+    {
+      "tipo": "Lemma",
+      "numero": "6",
+      "enunciado": "(Lyapunov functions). The following Lyapunov function",
+      "hipotesis": [],
+      "conclusion": "",
+      "prueba": "rules are derivable in dL. Lyap≥ ⊢f(0) = 0 ∧v(0) = 0 ⊢∃γ>0 ∀x  0<∥x∥2≤γ2 →v > 0 ∧ .v ≤0  ⊢Stab(x′ = f(x)) Lyap> ⊢f(0) = 0 ∧v(0) = 0 ⊢∃γ>0 ∀x  0<∥x∥2≤γ2 →v > 0 ∧ .v < 0  ⊢AStab(x′ = f(x)) Rules Lyap≥, Lyap> use the Lyapunov function v as an auxiliary, energy- like function near the origin which is positive and has non-positive (resp. nega- tive Lyap>) derivative .v. This guarantees that v is non-increasing (resp. decreas- ing) along ODE solutions near the origin, see Fig. 2. The right premise of both rules use ∃γ>0 ∀x  0<∥x∥2≤γ2 →· · ·  to require that the Lyapunov function conditions are true in a γ-neighborhood of the origin. The subtle diﬀerence in sign condition for .v between rules Lyap≥, Lyap> is illustrated for the pendulum. Example 7 (Pendulum asymptotic stability). For ODE αl from (1), a suitable Lyapunov function for proving its stability [18] is v = a θ2 2 + (bθ+ω)2+ω2 4 , where the Lie derivative of v along αl is .v = −b 2(aθ2+ω2). Stability5 is formally proved in dL for any parameter values a > 0, b ≥0 using rule Lyap≥because both of its resulting arithmetical premises are provable by R. The full dL derivation, also used in KeYmaera X (Section 5), is shown in the proof of",
+      "conceptos": [],
+      "pagina": 0
+    },
+    {
+      "tipo": "Lemma",
+      "numero": "6",
+      "enunciado": "[35]. When b > 0, i.e., friction is non-negligible, an identical derivation with Lyap> instead of Lyap≥proves asymptotic stability because −b 2(aθ2 + ω2) is negative except at the origin. Indeed, displacements to the pendulum’s resting state can only be dissipated in the presence of friction, not when b = 0. 3.4 Asymptotic Stability Variations Asymptotic stability is a strong guarantee about the local behavior of ODE solutions near equilibrium points of interest. In certain applications, stronger stability guarantees may be needed for those equilibria [18]. This section exam- ines two standard stability variations, shows how they can be proved in dL, and formally analyzes their logical relationship with asymptotic stability. Exponential stability As the name suggests, the first stability variation, ex- ponential stability, guarantees an exponential rate of convergence towards the equilibrium point from an initial displacement. This is useful, e.g., for bounding the time spent by a perturbed system far away from its desired operating state. Definition 8 (Exponential stability [14,18,31]). The origin 0 ∈Rn of ODE x′ = f(x) is exponentially stable if there are positive constants α, β, δ > 0 such that for all initial states x = x(0) with ∥x∥< δ, the right-maximal ODE solution x(t) : [0, T) →Rn satisfies ∥x(t)∥≤α∥x(0)∥exp (−βt) for all times 0 ≤t < T. 5 For the trigonometric pendulum ODE αp from Example 1, the Lyapunov function v = a(1 −cos(θ)) + (bθ+ω)2+ω2 4 with Lie derivative .v = −b 2(aθ sin(θ) + ω2) proves its stability [18] but requires arithmetic reasoning over trigonometric functions. Deductive Stability",
+      "hipotesis": [
+        "if there are positive constants α, β, δ > 0 such that for all initial states x = x(0) with ∥x∥< δ, the right-maximal ODE solution x(t) : [0, T) →Rn satisfies ∥x(t)∥≤α∥x(0)∥exp (−βt) for all times 0 ≤t < T."
+      ],
+      "conclusion": "",
+      "prueba": "s for Ordinary Diﬀerential Equations 189 Exponential stability bounds the norm of solutions to ODE x′ = f(x) near the origin by a decaying exponential. It is specified in dL as follows.",
+      "conceptos": [],
+      "pagina": 0
+    },
+    {
+      "tipo": "Lemma",
+      "numero": "9",
+      "enunciado": "(Exponential stability in dL). The origin of ODE x′ = f(x) is exponentially stable iﬀthe following dL formula is valid. Variables α, β, δ, y are fresh, i.e., not in x, f(x). EStab(x′ = f(x)) ≡∃α>0 ∃β>0 ∃δ>0 ∀x  Uδ(x = 0) → [y := α2∥x∥2; x′ = f(x), y′ = −2βy] ∥x∥2 ≤y  The discrete assignment y := α2∥x∥2 sets the value of variable y to that of α2∥x∥2 and ; denotes sequential composition of hybrid programs [26,27]. Formula EStab(x′ = f(x)) uses a fresh variable y with ODE y′ = −2βy and initialized to α2∥x∥2 so that y diﬀerentially axiomatizes [28] the (squared) decaying exponential function α2∥x(0)∥2 exp (−2βt) along ODE solutions. Such an implicit (polynomial) characterization of exponential decay allows syntactic",
+      "hipotesis": [],
+      "conclusion": "",
+      "prueba": "steps to use decidable real arithmetic reasoning.",
+      "conceptos": [
+        "polynomial"
+      ],
+      "pagina": 0
+    }
+  ],
+  "algoritmos": [
+    {
+      "numero": "1",
+      "nombre": "over the",
+      "descripcion": "t advantages of our approach is that it is extremely simple to describe and implement, and it readily generalizes to many extensions of Petri nets. In fact, it was surprising to us that our approach has not yet been discovered. We now describe the main observations and techniques underlying our approach. Ever since the early days of research in Petri nets, state-space over-approxi- mations have been studied to attenuate the high computational complexity of their decision problems. One such over-",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "1",
+      "nombre": ". Its termination with",
+      "descripcion": "a value d ̸= ∞indicates that the weighted graph G = (V, E, A, μ) has a path from s to t of weight d, whereas termination with d = ∞signals that distG(s, t) = ∞. 1 g := [s →0, v →∞: v ̸= s] 2 C := {s} 3 while C ̸= ∅do 4 v := arg minv∈C S(g, v) 5 if v = t then return g(t) 6 for (v, a, w) ∈E do 7 if g(v) + μ(v, a, w) < g(w) then 8 g(w) := g(v) + μ(v, a, w) 9 C := C ∪{w} 10 C := C \\ {v} 11 return ∞",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "1",
+      "nombre": "Directed search algorithm.",
+      "descripcion": "Algorithm 1 maintains a set of frontier nodes C and a map- ping g: V →Q≥0 ∪{∞} such that g(w) is the weight of the best known path from s to w. In Line 4, a selection strategy S determines which node v to expand next. Starting from Line 6, a successor w of v is added to the frontier if its dis- tance improves. Let h: V →Q≥0 ∪{∞} estimate the distance from all nodes to a target t ∈V . The selection strategies sending (g, v) respectively to g(v), g(v) + h(v) or h(v) yield the classical Dijkstra’s,",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "1",
+      "nombre": ".",
+      "descripcion": "Theorem 1. Algorithm 1 with the greedy best-first search selection strategy al- ways finds reachable targets for locally finite graphs and unbounded heuristics. Proof. First observe that",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [
+        "Algorithm 1 with the greedy best-first search selection strategy al- ways finds reachable targets for locally finite graphs and unbounded heuristics. Proof. First observe that"
+      ],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "1",
+      "nombre": "satisfies this invariant:",
+      "descripcion": "if g(v) ̸= ∞, then g(v) is the weight of a path from s to v in G whose nodes were all expanded, except possibly v. (∗) Assume distG(s, t) ̸= ∞. For the sake of contradiction, suppose t is never expanded. Let Ki be the subgraph of G induced by nodes expanded at least once within the first i iterations of the while loop. In particular, K1 is the graph made only of node s. Let K = K1 ∪K2 ∪· · · . By",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "1",
+      "nombre": "for finding short(est)",
+      "descripcion": "firing sequences witnessing reachability in weighted Petri nets. Since Dijkstra’s selection strategy does not require any heuristic, we focus on A∗and greedy best- first search which require consistent and unbounded heuristics. More precisely, we introduce distance under-approximations (Section 4.1); present relevant con- crete distance under-approximations (Section 4.2); and put everything together into our framework (Section 4.3). 10 M. Blondin et al. 4.1 Distance Under-approximations A distan",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "1",
+      "nombre": "for answering reachability queries.",
+      "descripcion": "A distance under-approximation scheme is a mapping D that associates a dis- tance under-approximation D(N) to each weighted Petri net N. Let hD(N ),mtarget be the heuristic obtained from D(N) for marking mtarget. By instantiating Al- gorithm 1 with this heuristic, we can search for a short(est) firing sequence wit- nessing that mtarget is reachable. Of course, constructing the reachability graph of N would be at least as diﬃcult as answering this query, or impossible if it is infinite. Hence, we",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "1",
+      "nombre": "explore it on-the-fly by progressively firing its transitions.",
+      "descripcion": "For each G ∈{Z, Q, Q≥0}, the function DG mapping a weighted Petri net N to its G-distance dG is a distance under-approximation scheme with consistent and unbounded heuristics by Proposition 1,",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "1",
+      "nombre": "is geared towards finding paths, it can prove non-reachability even",
+      "descripcion": "for infinite reachability graphs. Indeed, at some point, every candidate marking m ∈C may be such that hD(N ),mtarget(m) = ∞, which halts with ∞. There is no guarantee that this happens, but, as reported e.g. by [23,8], the G-distance for domains G ∈{Z, Q, Q≥0} does well for witnessing non-reachability in practice, often from the very first marking minit. An example. We illustrate our approach with a toy example and DQ (the scheme based on the state equation over QT ≥0). Consider the Petri net N",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "1",
+      "nombre": "follows a greedy best-first search,",
+      "descripcion": "but the markings would be expanded in the same way with A∗. Let us abbreviate a marking [p1 : x, p2 : y] as (x, y). Since Δt2 = (0, 1), the heuristic considers that minit can reach mtarget in a single step using transition t2 (it is unaware of the guard). Marking (1, 0) is expanded and its heuristic value increases to 2 as the state equation considers that both t2 and t3 must be fired (in some unknown order). Markings (2, 0) and (1, 1) are both discovered with respective heuristic values 3 and 1",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [
+        "The latter is more promising, so it is expanded and target (0, 1) is discovered. Since its heuristic value is 0, it is immediately expanded and the correct distance distN (minit, mtarget) = 3 is returned. Note that, in this example, the only markings expanded are precisely those occurring on the shortest path. Directed Reachability for Infinite-State Systems 13 Handling multiple targets."
+      ],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "1",
+      "nombre": "can be adapted to search for some mark-",
+      "descripcion": "ing from a given target set X ⊆NP . The idea consists simply in using a heuristic hX : NP →Q≥0 ∪{∞} estimating the weight of a shortest path to any target: hX(m) := min{hD(N ),mtarget(m) : mtarget ∈X}. This is convenient for partial reachability instances occurring in practice, i.e. X :=  mtarget ∈NP : mtarget(p) ∼p c(p)  where c ∈NP and each ∼p∈{=, ≥}. 5 Experimental Results We implemented",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "1",
+      "nombre": "in a prototype called FastForward [10], which",
+      "descripcion": "y outperform them, and we also give insights on its performance w.r.t. its parameterizations. Second, we compare the length of the witnesses reported by the diﬀerent tools. Third, we briefly discuss the quality of the heuristics. Technical details. Our tool is written in C# and uses Gurobi [32], a state-of- the-art MILP solver, for distance under-approximations. Benchmarks were run on an machine with an 8-Core Intel R⃝CoreTM i7-7700 CPU @ 3.60GHz running Ubuntu 18.04 and with memory constrained ",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "1",
+      "nombre": "A∗, GBFS and Dijkstra; the two first with the distance",
+      "descripcion": "under-approximation scheme DQ, which provides the best trade-oﬀbetween es- timate quality and eﬃciency. In fact, the other heuristics perform strictly worse on almost all instances. We also considered comparing with KReach [17], a tool showcased at TACAS’20 that implements an exact non-elementary",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "1",
+      "nombre": "Automated synthesis of recursive relational invariants",
+      "descripcion": "Input: Objects A = (as, InitA, (OpA n )n∈N) and C = (cs, InitC, (OpC n )n∈N), where as, cs are the state variables, and xs is a list variable of as Output: relational invariant R between A and C 1 R(nil, cs) ←InitA(as[xs := nil]) ∧InitC(cs); 2 φr ←true; 3 let y and ys be fresh variables; 4 while true do 5 csr ←Update(OpA n , OpC n , as[xs := cons(y, ys)], cs) for some n ∈N; 6 φr ←φr ∧Match(OpA m, OpC m, as[xs := cons(y, ys)], cs, csr) for some m ∈N; 7 R(as[xs := cons(y, ys)], cs) ←φr ∧R(as[xs :=",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "2",
+      "nombre": "Update (recipe 1)",
+      "descripcion": "Input: Operations OpA and OpC, as[xs := cons(y, ys)] the shape of the state of A, cs the state variables of C, assuming cs = (_, index, a) where index and a are variables of integer and array types, resp. Output: Updated arguments csr 1 if isProd(OpA) then 2 let csr = (_, index ′, a′) be s.t. ∀in, ∃out . OpC(in, csr, cs, out); 3 return (_, index ′, a); 4 if isConsm(OpA) then 5 let csr = (_, index ′, a′) be s.t. ∀in, ∃out . OpC(in, cs, csr, out); 6 return (_, index ′, a);",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [],
+      "complejidad": "",
+      "pagina": 0
+    }
+  ],
+  "formulas_clave": [
+    {
+      "descripcion": "http",
+      "formula": "//www.springer.com/series/7407",
+      "contexto": "A, USA More information about this subseries at http://www.springer.com/series/7407 Jan Friso Groote • Kim Guldstrand Larsen (Eds.)",
+      "pagina": 0
+    },
+    {
+      "descripcion": "https",
+      "formula": "//doi.org/10.1007/978-3-030-72013-1",
+      "contexto": "978-3-030-72012-4 ISBN 978-3-030-72013-1 (eBook) https://doi.org/10.1007/978-3-030-72013-1 LNCS Sublibrary: SL1 – Theoretical Computer Scien",
+      "pagina": 0
+    },
+    {
+      "descripcion": "Sublibrary",
+      "formula": "SL1 – Theoretical Computer Science and General Issues",
+      "contexto": "k) https://doi.org/10.1007/978-3-030-72013-1 LNCS Sublibrary: SL1 – Theoretical Computer Science and General Issues © The Editor(s) (if applicable) and The Author(s)",
+      "pagina": 0
+    },
+    {
+      "descripcion": "http",
+      "formula": "//creativecommons.org/licenses/by/4.0/)",
+      "contexto": "ve Commons Attribution 4.0 International License (http://creativecommons.org/licenses/by/4.0/), which permits use, sharing, adaptation, distribu",
+      "pagina": 0
+    },
+    {
+      "descripcion": "is",
+      "formula": "Gewerbestrasse 11",
+      "contexto": "ure Switzerland AG The registered company address is: Gewerbestrasse 11, 6330 Cham, Switzerland ETAPS Foreword Welcome",
+      "pagina": 0
+    },
+    {
+      "descripcion": "societies",
+      "formula": "ETAPS e.V.",
+      "contexto": "rther supported by the following associations and societies: ETAPS e.V., EATCS (European Association for Theoretical Comp",
+      "pagina": 0
+    },
+    {
+      "descripcion": "are",
+      "formula": "Patricia Bouyer (Paris)",
+      "contexto": "Chicago). Other members of the steering committee are: Patricia Bouyer (Paris), Einar Broch Johnsen (Oslo), Dana Fisman (Be’er S",
+      "pagina": 0
+    },
+    {
+      "descripcion": "TACAS",
+      "formula": "– Research papers advancing the theoretical foundations for the construction and",
+      "contexto": "systems. There were four types of submissions for TACAS: – Research papers advancing the theoretical foundations for the construction and analysis of systems. – Case study papers with an",
+      "pagina": 0
+    },
+    {
+      "descripcion": "cake_lpr",
+      "formula": "Verified Propagation Redundancy Checking in CakeML . . . . . .",
+      "contexto": "3 Guy Amir, Haoze Wu, Clark Barrett, and Guy Katz cake_lpr: Verified Propagation Redundancy Checking in CakeML . . . . . . 223 Yong Kiam Tan, Marijn J. H. Heule, and Magnus",
+      "pagina": 0
+    },
+    {
+      "descripcion": "Helmholtz",
+      "formula": "A Verifier for Tezos Smart Contracts Based",
+      "contexto": "a Darulova, Mattias Ulbrich, and Wolfgang Ahrendt Helmholtz: A Verifier for Tezos Smart Contracts Based on Refinement Types. . . . . . . . . . . . . . .",
+      "pagina": 0
+    },
+    {
+      "descripcion": "SyReNN",
+      "formula": "A Tool for Analyzing Deep Neural Networks. . . . . . . . . . . . . . . .",
+      "contexto": ", Jun Furuse, Kohei Suenaga, and Atsushi Igarashi SyReNN: A Tool for Analyzing Deep Neural Networks. . . . . . . . . . . . . . . . 281 Matthew Sotoudeh and Aditya V. Thakur MachSMT",
+      "pagina": 0
+    },
+    {
+      "descripcion": "MachSMT",
+      "formula": "A Machine Learning-based Algorithm Selector",
+      "contexto": ". . . . 281 Matthew Sotoudeh and Aditya V. Thakur MachSMT: A Machine Learning-based Algorithm Selector for SMT Solvers . . . . . . . . . . . . . . . . .",
+      "pagina": 0
+    },
+    {
+      "descripcion": "HLola",
+      "formula": "A Very Functional Tool for Extensible Stream",
+      "contexto": "lian Weininger, and Mayank Yadav Tool Demo Papers HLola: A Very Functional Tool for Extensible Stream Runtime Verification . . . . . . . . . . . . . .",
+      "pagina": 0
+    },
+    {
+      "descripcion": "Board",
+      "formula": "Testing Real Driving Emissions on your Phone . . . . . . . .",
+      "contexto": ". 357 Daniela Kaufmann and Armin Biere RTLola on Board: Testing Real Driving Emissions on your Phone . . . . . . . . 365 Sebastian Biewer, Bernd Finkbeiner, Holger He",
+      "pagina": 0
+    },
+    {
+      "descripcion": "Retrials",
+      "formula": "An Experimental Report. . . . . .",
+      "contexto": "lian Schwenger Replicating Restart with Prolonged Retrials: An Experimental Report. . . . . . 373 Carlos E. Budde and Arnd Hartmanns A Web Inte",
+      "pagina": 0
+    },
+    {
+      "descripcion": "Momba",
+      "formula": "JANI Meets Python . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .",
+      "contexto": "Harbusch, and Ann Yanich xvi Contents – Part II Momba: JANI Meets Python . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 389 Maximilian A. Kohl, Michaela Klauck, and Holg",
+      "pagina": 0
+    },
+    {
+      "descripcion": "Verification",
+      "formula": "10th Comparative Evaluation (SV-COMP 2021) . . . . .",
+      "contexto": "Hermanns SV-Comp Tool Competition Papers Software Verification: 10th Comparative Evaluation (SV-COMP 2021) . . . . . 401 Dirk Beyer CPALockator: Thread-Modular Analys",
+      "pagina": 0
+    },
+    {
+      "descripcion": "CPALockator",
+      "formula": "Thread-Modular Analysis with Projections:",
+      "contexto": "valuation (SV-COMP 2021) . . . . . 401 Dirk Beyer CPALockator: Thread-Modular Analysis with Projections: (Competition Contribution). . . . . . . . . . . .",
+      "pagina": 0
+    },
+    {
+      "descripcion": "DARTAGNAN",
+      "formula": "Leveraging Compiler Optimizations and the Price of Precision",
+      "contexto": "Andrianov, Vadim Mutilin, and Alexey Khoroshilov DARTAGNAN: Leveraging Compiler Optimizations and the Price of Precision (Competition Contribution). . . . . . . . . . . .",
+      "pagina": 0
+    },
+    {
+      "descripcion": "Theta",
+      "formula": "LLVM-based Verifier Portfolio with BMC/CEGAR",
+      "contexto": "once-de-León, Thomas Haas, and Roland Meyer Gazer-Theta: LLVM-based Verifier Portfolio with BMC/CEGAR (Competition Contribution). . . . . . . . . . . .",
+      "pagina": 0
+    }
+  ],
+  "num_paginas": 476,
+  "num_referencias": 982,
+  "fecha_extraccion": "2026-01-16T17:24:19.837229",
+  "relevancia_sintesis_parcial": 0.375,
+  "relevancia_groebner": 0.375,
+  "relevancia_campos_finitos": 0.2857142857142857,
+  "contribuciones_principales": [
+    "”Directed Reachability for Infinite-State Systems” (2021).",
+    "To summarize, our paper makes the following contributions: a) a two-phase framework that combines dynamic and static analyses to condi- tionally verify the absence of floating-point special values and large roundoﬀ errors in kernels, b) a novel guided blackbox fuzzing technique to infer kernel range",
+    "of each algorithm to the virtual best in 600 sec.",
+    "of many env spec hill clmb no polosat, second only to many nbr nonspec, implying that a SAT-based LSSO algorithm should be part of any parallel portfolio.",
+    "Algorithm Contribution many nbr nonspec 240 ls 33 many env spec hill clmb no polosat 181 many env spec 21 many env spec hill clmb 79 ls no polosat 12 single nbr nonspec 54 bs no polosat 8 Table 3: Unique contribution to the virtual best per algorithm (sorted by the contribution).",
+    "of this paper: – The description of intra-update sniping vulnerabilities and how they arise in IaC services, with examples in AWS and Google Cloud.",
+    "– We present and prove correct a simple yet novel quantifier instantiation approach that leverages syntax-guided synthesis for selecting instantiations.",
+    "– A new Gaussian Variable Elimination rule (Sec.",
+    "of each of the features that we introduced: (i) weighted sum (ws) layer elimination; (ii) LP relaxation; (iii) symbolic bound tightening (sbt); and (iv) polarity-based splitting.",
+    "of this paper are: (i) a new Linear PR (henceforth LPR) proof format that enriches PR proofs with hints and is backwards compatible with the LRAT format; (ii) a tool to eﬃciently enrich PR proofs with hints; and (iii) cake_lpr, an eﬃcient verified LPR proof checker with correctness guaran- tees, inc"
+  ],
+  "limitaciones": [
+    "of today’s analysis techniques in reasoning about them.",
+    "as the rule produces ground instances which (i) can be overly specific, thus not useful in proof search, and (ii) contribute to the already problematic search space explosion as many new instances are",
+    "in floating-point support in SMT solvers.",
+    "of the current Helmholtz is that it can verify only a single contract, although one often uses multiple contracts for an application, in which a contract may call another by a money transfer operation",
+    "of the approach, not only the tool itself."
+  ],
+  "trabajo_futuro": [
+    "is to provide an interface that would allow users to supply their own grammars for use in SyQI, similarly to the user-provided triggers for E-matching.",
+    "to explore the ideal combinations of these rules and existing proof search heuristics.",
+    "include i) formalization of stability with respect to perturbations of the system dynamics, and ii) generalizations of stability to hybrid systems.",
+    "We presented SyReNN, a tool for understanding and analyzing DNNs.",
+    "In this paper, we presented MachSMT, the first algorithm selection tool that spans the entirety of the SMT-LIB logics."
+  ]
+}

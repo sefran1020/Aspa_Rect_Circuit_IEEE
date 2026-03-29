@@ -1,0 +1,14 @@
+\begin{table}[t]
+\centering
+\caption{Comparación de modelos de escalabilidad (multiplicadores)}
+\label{tab:scalability_regression}
+\begin{tabular}{lcccc}
+\toprule
+Modelo & Parámetros & $R^2$ & AIC & Mejor \\
+\midrule
+Lineal & $t = 0.0226n + -1.33$ & 0.9787 & 0.5 & \\
+Power law & $t \propto n^{1.0017 \pm 0.2325}$ & 0.7949 & 29.9 &  \\
+Cuadrático & $t = 1.09e-05n^2 + \ldots$ & 0.9965 & -20.8 & $\checkmark$ \\
+\bottomrule
+\end{tabular}
+\end{table}

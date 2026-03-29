@@ -1,0 +1,91 @@
+{
+  "metadata": {
+    "autor": "Faroß y Schwarz",
+    "año": "2025",
+    "archivo": "Faroß y Schwarz - 2025 - Gröbner Bases for Boolean Function Minimization.pdf",
+    "relevancia": "ALTA",
+    "razon_relevancia": "Uso directo de bases de Gröbner para minimización booleana",
+    "fecha_extraccion": "2026-01-17T00:21:02.431855"
+  },
+  "contenido": {
+    "abstract": "Boolean function minimization techniques try to ﬁnd, for a given formula, a smaller\nequivalent formula. In this work, we present a novel technique for heuristic multi-level\nBoolean function minimization. By using an algebraic encoding, we embed the\nminimization problem into an algebraic domain, where algorithms for computing\nGröbner bases become applicable. A Gröbner basis usually forms a compact\nrepresentation of our encoded function. From the Gröbner basis, we then reconstruct\nan equivalent, more compact Boolean formula. The minimized formula is in the\nlanguage of Boolean formulas with negation, conjunction, disjunction and exclusive-or\noperations. To the best of our knowledge, our approach is the ﬁrst to use Gröbner\nbases for function minimization. We evaluate our approach on Boolean formulas\ncreated from arithmetic operations as well as on random formulas. Compared to\nstate-of-the-art exact minimization algorithms, our approach can handle formulas with\nup to three times as many variables. Empirically, we obtain very compact formulas. In\nparticular, our algorithm is especially eﬃcient if there exists a comparatively small\nequivalent formula or if the minimized formula contains exclusive-or operations. In\npractice, such functions occur e.g. in embedded systems or cryptography. Overall, our\napproach forms a new, interesting trade-oﬀbetween result minimality and runtime.",
+    "keywords": [
+      "Multi-level Logic Optimization",
+      "Boolean Function Synthesis",
+      "Gröbner Bases"
+    ],
+    "teoremas": [
+      {
+        "tipo": "Theorem",
+        "numero": "15",
+        "contenido": "). Empirically, the runtime of our algorithm correlates with the size of the"
+      },
+      {
+        "tipo": "Theorem",
+        "numero": "13",
+        "contenido": ") as well as a generalization of"
+      },
+      {
+        "tipo": "Theorem",
+        "numero": "15.",
+        "contenido": "In addition, we evaluate our approach on arithmetic functions (Section 4.1)"
+      },
+      {
+        "tipo": "Proposition",
+        "numero": "",
+        "contenido": "al) logic, we introduce the basic notions of formulas, equiv-"
+      },
+      {
+        "tipo": "Proposition",
+        "numero": "5",
+        "contenido": "showsthatthereisanequivalentformulainDNF."
+      },
+      {
+        "tipo": "Proposition",
+        "numero": "5",
+        "contenido": "Let φ be a Boolean formula in the variables x1, . . . , xn. Then, we can con-"
+      },
+      {
+        "tipo": "Proposition",
+        "numero": "5.",
+        "contenido": "Example 6 Consider φ = (¬y ∨(x ⊕z)) ∧(x ∨z) ∧(¬x ∨¬y ∨z) ∈Prop({x, y, z}). Its"
+      },
+      {
+        "tipo": "Proposition",
+        "numero": "5",
+        "contenido": ", we can construct an equivalent formula in disjunctive normal"
+      },
+      {
+        "tipo": "Theorem",
+        "numero": "",
+        "contenido": "implies that every ideal has a ﬁnite Gröbner basis. However, Gröbner bases are not unique"
+      },
+      {
+        "tipo": "Proposition",
+        "numero": "10",
+        "contenido": "There is a bijection between equivalence classes of Boolean formulas [φ]"
+      }
+    ],
+    "algoritmos": [
+      {
+        "numero": "1",
+        "nombre": "Recursive Gröbner Minimization"
+      },
+      {
+        "numero": "1",
+        "nombre": "By Theorem 13, it holds that χ ≡ψ."
+      },
+      {
+        "numero": "1",
+        "nombre": "Example 16 Recall the formula φ = (x∧¬y)∨(¬x∧z)∨(¬y∧z) computed by Algorithm"
+      }
+    ],
+    "estadisticas": {
+      "paginas": 18,
+      "caracteres": 54602,
+      "refs_groebner": 76,
+      "refs_galois_field": 0,
+      "refs_circuit": 6
+    }
+  }
+}

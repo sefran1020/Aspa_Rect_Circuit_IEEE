@@ -1,0 +1,320 @@
+{
+  "filename": "Aghapour Sabbagh y Alizadeh - 2024 - Automatic Correction of Arithmetic Circuits in the Presence of Multiple Bugs by Groebner Basis Modif.pdf",
+  "titulo": "Automatic Correction of Arithmetic Circuits in the Presence of Multiple Bugs by Groebner Basis Modif",
+  "autores": [
+    "Aghapour Sabbagh",
+    "Alizadeh"
+  ],
+  "año": 2024,
+  "abstract": "ing with credit is permitted. To copy otherwise, or republish, to post on servers or to redistribute to lists, requires prior specific permission and/or a fee. Request permissions from permissions@acm.org . © 2024 Copyright held by the owner/author(s). Publication rights licensed to ACM. ACM 1084-4309/2024/08-ART76 https://doi.org/10.1145/3672559 ACM Trans. Des. Autom. Electron. Syst., Vol. 29, No. 5, Article 76. Publication date: August 2024.",
+  "keywords": [],
+  "introduccion": "The findings from the study in [ 1 , 2 ] indicate that, in 2020, design engineers spent a significant",
+  "trabajos_relacionados": "",
+  "metodologia": "",
+  "resultados": "",
+  "conclusiones": "and Future Work Existing SCA-based correction methods are based on the remainder, which makes correction of",
+  "definiciones": [
+    {
+      "numero": "1",
+      "nombre": "Ideal Basis Replacement",
+      "contenido": "Replacing one (or more) existing generator(s) f i of I = ⟨ f 1 , . . . , f i , . . . , f s ⟩ with f ′ i obtains a new ideal I rep = ⟨ f 1 , . . . , f ′ i , . . . , f s ⟩. I rep can co ver some polynomials that were not covered by I, and also, some polynomials covered by I might not be covered by I rep . This sort of modification is the basic idea of the proposed correction method, which tries to modify I CIR based on",
+      "notacion": [
+        "I = ⟨ f 1 "
+      ],
+      "ejemplos": [],
+      "pagina": 0
+    },
+    {
+      "numero": "1",
+      "nombre": "",
+      "contenido": ", where the modified I CI R rep covers the specification polynomial ( P S GB(I C I R re p ) −−−−−−−→ 0 ). Here, it is assumed that the list of generators, which are candidates to be modified is known, and the proposed method tries all possible replacements for them. In other words, since each generator is a translation of one gate of the circuit, it is assumed that the list of suspicious gates is obtained by corresponding methods, like method [ 29 , 30 ], and given to the proposed method.",
+      "notacion": [],
+      "ejemplos": [],
+      "pagina": 0
+    },
+    {
+      "numero": "1",
+      "nombre": "",
+      "contenido": ", we need to replace the ideal basis. Algorithm 3 shows how to replace the basis for ith output cone ideal, which gets the related bit-level specification P S _ b (i), the cone ideal I C O N E (i), the suspicious generators F S U S P , and the set of legal basis replacements LegalRep as inputs and returns the correct replacement solution, Solution . In this",
+      "notacion": [],
+      "ejemplos": [],
+      "pagina": 0
+    }
+  ],
+  "teoremas": [],
+  "algoritmos": [
+    {
+      "numero": "1",
+      "nombre": "shows the proposed correction method, where the netlist of the buggy circuit ( CIR ),",
+      "descripcion": "the specification polynomial ( P S ), and a list of suspicious gates ( SUSP ) are inputs, and a list of legal replacements ( LegalRep ) for suspicious gates is the output. The proposed method partitions the arithmetic circuit into cones of the primary output bits and corrects each cone. The meaning of the cone, is a list of gates, starting from the specified gate and inserting its input gates into the list. Also, the input gates of each newly inserted gate are added to the list, iteratively, unt",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "1",
+      "nombre": ", at first, the number of outputs is calculated (line 1), and the corresponding",
+      "descripcion": "polynomials of suspicious gates ( SUSP ) are constructed (line 2). The polynomials obtained here, are binary, written based on the last column of Table 1 , which are denoted by _b at the end of the polynomial name. Line 3 computes all possible replacements for all suspicious gates. Although there are various types of flaws for buggy circuits, like gate misplacements, wrong connection, adding or removing invertors, and so on, most buggy circuits can be corrected by changing the type of buggy gate",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "1",
+      "nombre": "Correction Algorithm based on Ideal Basis Replacement",
+      "descripcion": "Inputs : Buggy circuit ( CIR), Specification ( P S ), Suspicious gates( SUSP) Output : Legal Replacements ( LegalRep) 1: N ← NumberOfOutputBits ( CIR); 2: F S U S P ← ExtractBinaryPolynomial ( SUSP); 3: LegalRep ← G | S U S P | //all possible replacement solutions 4: carry(0) ← 0 5: for i in 0 to N-1 do 6: I C O N E (i) ← GenerateConeIdeal ( CIR, i); 7: { P S (i ), c(i +1)} ← BitLevelSPEC ( P S , c(i), i); 8: LegalRep ← IdealBasisRep ( P S (i), I C O N E (i), F S U S P , LegalRep); 9: end for re",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [
+        "N ← NumberOfOutputBits ( CIR); 2: F S U S P ← ExtractBinaryPolynomial ( SUSP); 3: LegalRep ← G | S U S P | //all possible replacement solutions 4: carry(0) ← 0 5: for i in 0 to N-1 do 6: I C O N E (i) ← GenerateConeIdeal ( CIR, i); 7: { P S (i ), c(i +1)} ← BitLevelSPEC ( P S , c(i), i); 8: LegalRep ← IdealBasisRep ( P S (i), I C O N E (i), F S U S P , LegalRep); 9: end for return LegalRep; 4.1 Cone Ideal Generation The cone ideal generation phase is responsible for generating an ideal for the cone of the given output bit i, which gets the netlist of the circuit CIR and returns the related cone ideal."
+      ],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "2",
+      "nombre": "represents the GenerateConeIdeal function, which contains three steps to generate the cone ideal",
+      "descripcion": "of the i th output: (1) specifying all gates located in the cone of i th output (line 1), (2) generating the corresponding polynomial ring, based on the variables related to the inputs and outputs of gates (line 2). Since our correction method is implemented in the PolyBori framework, the polynomial ring is constructed by calling the Generate Boolean Polynomial Ring function, (3) extracting the binary polynomial of each gate and inserting it into the defined ideal object as a new generator (line",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "2",
+      "nombre": "to the MAC circuit of Figure 2 for the output Z 2 , gen-",
+      "descripcion": "erates the ideal of the cone, by detecting all gates located in the intended cone as high- lighted in Figure 2 . Then it generates the Boolean polynomial ring by the variables related to the highlighted gates, using the RTTO variable ordering. Here, the related variables are { Z 2 , W 13 , W 11 , . . . , F 1 , F 0 , G 1 , G 0 , H 2 , H 1 , H 0 }. Finally, the binary polynomial of each gate is gen- erated and added to the ideal, as a new generator. In other words, the cone ideal of Z 2 will be I ",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [
+        "Publication date: August 2024. 76:8 N. A. Sabbagh and B. Alizadeh"
+      ],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "2",
+      "nombre": "Cone Ideal Generation",
+      "descripcion": "roduct list. (b) Partial Product Summation calculation. (c) Convert to bit-level specification. Proposition. The bit-level specification obtained by the proposed method is the same as the as- sumed correct circuit with the given specification polynomial. Proof. The bit-level specification is obtained with the assumption of implementing SPEC by the arithmetic circuit containing half- and full-adders with ripple carry adder structure in the PPS stage. Since the word-level specification polynomial ",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [
+        "Publication date: August 2024. 76:10 N. A. Sabbagh and B. Alizadeh Fig. 6. Partial product generation of 2-bit signed MAC. 4.3 Ideal Basis Replacement As mentioned before, to automatically correct the arithmetic circuits, our idea is to modify the cone ideal. For doing so, based on"
+      ],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "3",
+      "nombre": "shows how",
+      "descripcion": "to replace the basis for ith output cone ideal, which gets the related bit-level specification P S _ b (i), the cone ideal I C O N E (i), the suspicious generators F S U S P , and the set of legal basis replacements LegalRep as inputs and returns the correct replacement solution, Solution . In this",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "3",
+      "nombre": "Ideal Basis Replacement",
+      "descripcion": ", XOR, -) 0 {(W 3 +F 1 G 1 , W 13 +W 11 +W 3 , -)} . . . . . . . . . (W 3 +F 1 G 1 +1, W 13 +W 11 +W 3 +1, -) (NAND, XNOR, -) 0 {(W 3 +F 1 G 1 , W 13 +W 11 +W 3 , -), (W 3 +F 1 G 1 +1, W 13 +W 11 +W 3 +1, -)} possible type is found by analyzing the second cone. So, the correct type of s д 1 and s д 3 will be found while analyzing the third cone. So, IGSO is the best distribution due to resolving one gate while analyzing each output cone. The next one is DGSO, while analyzing the related output c",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "1",
+      "nombre": "depends on Algorithms 2 and 3 , computing time complexity must be started",
+      "descripcion": "from the others. There are some effective parameters on each",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "3",
+      "nombre": "to an output cone is O(10 S m/d ).",
+      "descripcion": "ACM Trans. Des. Autom. Electron. Syst., Vol. 29, No. 5, Article 76. Publication date: August 2024. Automatic Correction of Arithmetic Circuits in the Presence of Multiple Bugs 76:13 Fig. 8. Various architectures with the same number of gates m: (a) compact architecture with small depth. (b) deep architecture. The effect of the circuit architecture can be seen here. In Figure 8 , correcting the left cone with the same gate number and the same suspicious gates as the right one requires less operat",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [
+        "Publication date: August 2024. Automatic Correction of Arithmetic Circuits in the Presence of Multiple Bugs 76:13 Fig. 8. Various architectures with the same number of gates m: (a) compact architecture with small depth. (b) deep architecture. The effect of the circuit architecture can be seen here. In Figure 8 , correcting the left cone with the same gate number and the same suspicious gates as the right one requires less operation time due to d1 < d2 , which means Figure 8 (a) has a compact architecture rather than Figure 8 (b)."
+      ],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "2",
+      "nombre": "has O(m) time complexity for a cone with m gates. To calculate Algorithm 1 time",
+      "descripcion": "complexity, in addition to running the other two",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "1",
+      "nombre": "is O(N × (m + 10 S m",
+      "descripcion": "esign Automation Conference (2013), 947–954. [8] K. L. McMillan. 2003. Interpolation and SAT-based model checking. In Proceedings of the International Conference on Computer Aided Verification . 1–13. [9] T. Matsumoto, S. Ono, and M. Fujita. 2012. An efficient method to localize and correct bugs in high-level designs using counterexamples and potential dependence. In Proceedings of the International Conference on VLSI and System- on-Chip . 291–294. [10] A. Mishchenko, S. Chatterjee, R. Brayton, ",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [
+        "[8] K. L. McMillan. 2003. Interpolation and SAT-based model checking. In Proceedings of the International Conference on Computer Aided Verification . 1–13. [9] T. Matsumoto, S. Ono, and M. Fujita. 2012. An efficient method to localize and correct bugs in high-level designs using counterexamples and potential dependence. In Proceedings of the International Conference on VLSI and System- on-Chip . 291–294. [10] A. Mishchenko, S. Chatterjee, R. Brayton, and N. Een. 2006. Improvements to combinational equivalence checking. In Proceedings of the IEEE/ACM International Conference on Computer Aided Design . 836–843. [11] O. Sarbishei, M. Tabandeh, B. Alizadeh, and M. Fujita. 2009. A formal approach for debugging arithmetic circuits. In IEEE Transactions on Computer-aided Design of Integrated Circuits and Systems 28, 5 (2009), 742–754. [12] F. Farahmandi and B. Alizadeh. 2015. Groebner basis based formal verification of large arithmetic circuits using gaussian elimination and cone-based polynomial extraction. In Microprocessors and Microsystems , 39, 2 (2015), 83–96. [13] F. Farahmandi, B. Alizadeh, and Z. Navabi. 2014. Effective combination of algebraic techniques and decision diagrams to formally verify large arithmetic circuits. In IEEE Computer Society Annual Symposium on VLSI (2014), 338–343. [14] C. Yu, W. Brown, D. Liu, A. Rossi, and M. Ciesielski. 2016. Formal verification of arithmetic circuits by function extraction. In IEEE Transactions on Computer-aided Design of Integrated Circuits and Systems 35, 12 (2016), 2131–2142. [15] Y. Watanabe, N. Homma, T. Aoki, and T. Higuchi. 2008. Arithmetic circuit verification based on symbolic computer algebra. IEICE Transactions on Fundamentals of Electronics, Communications and Computer Sciences 91, 10 (2008), 3038–3046. [16] D. Kaufmann, and A. Biere. 2021. AMulet 2.0 for verifying multiplier circuits. In Proceedings of the International Conference on Tools and"
+      ],
+      "complejidad": "",
+      "pagina": 0
+    }
+  ],
+  "formulas_clave": [
+    {
+      "descripcion": "updates",
+      "formula": "hps://dl.acm.org/doi/10.1145/3672559",
+      "contexto": ". . Latest updates: hps://dl.acm.org/doi/10.1145/3672559 . . RESEARCH-ARTICLE Automatic Correction of Arit",
+      "pagina": 0
+    },
+    {
+      "descripcion": "Published",
+      "formula": "13 August 2024",
+      "contexto": "2026 Total Citations: 1 Total Downloads: 153 . . Published: 13 August 2024 Online AM: 12 June 2024 Accepted: 07 June 2024 Re",
+      "pagina": 0
+    },
+    {
+      "descripcion": "AM",
+      "formula": "12 June 2024",
+      "contexto": "wnloads: 153 . . Published: 13 August 2024 Online AM: 12 June 2024 Accepted: 07 June 2024 Revised: 18 April 2024 Rec",
+      "pagina": 0
+    },
+    {
+      "descripcion": "Accepted",
+      "formula": "07 June 2024",
+      "contexto": "Published: 13 August 2024 Online AM: 12 June 2024 Accepted: 07 June 2024 Revised: 18 April 2024 Received: 30 January 2024",
+      "pagina": 0
+    },
+    {
+      "descripcion": "Revised",
+      "formula": "18 April 2024",
+      "contexto": "24 Online AM: 12 June 2024 Accepted: 07 June 2024 Revised: 18 April 2024 Received: 30 January 2024 . . Citation in BibTeX",
+      "pagina": 0
+    },
+    {
+      "descripcion": "Received",
+      "formula": "30 January 2024",
+      "contexto": "024 Accepted: 07 June 2024 Revised: 18 April 2024 Received: 30 January 2024 . . Citation in BibTeX format . . ACM Transaction",
+      "pagina": 0
+    },
+    {
+      "descripcion": "ps",
+      "formula": "//doi.org/10.1145/3672559",
+      "contexto": "ic Systems, Volume 29, Issue 5 (September 2024) hps://doi.org/10.1145/3672559 EISSN: 1557-7309 . Automatic Correction of Arit",
+      "pagina": 0
+    },
+    {
+      "descripcion": "EISSN",
+      "formula": "1557-7309",
+      "contexto": "5 (September 2024) hps://doi.org/10.1145/3672559 EISSN: 1557-7309 . Automatic Correction of Arithmetic Circuits i",
+      "pagina": 0
+    },
+    {
+      "descripcion": "Concepts",
+      "formula": "• Hardware →Semi-formal verification ;",
+      "contexto": "ing single and multiple bugs, respectively. CCS Concepts: • Hardware →Semi-formal verification ; Additional Key Words and Phrases: Arithmetic circ",
+      "pagina": 0
+    },
+    {
+      "descripcion": "Phrases",
+      "formula": "Arithmetic circuit",
+      "contexto": "i-formal verification ; Additional Key Words and Phrases: Arithmetic circuit, Ideal basis replacement, Generator, Groebner bas",
+      "pagina": 0
+    },
+    {
+      "descripcion": "Format",
+      "formula": "Negar Aghapour Sabbagh and Bijan Alizadeh. 2024. Automatic Correction of Arithmetic Circuits in the",
+      "contexto": "bner basis, Polynomial, Remainder ACM Reference Format: Negar Aghapour Sabbagh and Bijan Alizadeh. 2024. Automatic Correction of Arithmetic Circuits in the Pres- ence of Multiple Bugs by Groebner Basis Mod",
+      "pagina": 0
+    },
+    {
+      "descripcion": "https",
+      "formula": "//doi.org/10.1145/3672559",
+      "contexto": "Syst. 29, 5, Article 76 (August 2024), 19 pages. https://doi.org/10.1145/3672559 1 Introduction The findings from the study in [",
+      "pagina": 0
+    },
+    {
+      "descripcion": "Information",
+      "formula": "Negar Aghapour Sabbagh",
+      "contexto": "n is logic or functional flaws, Authors’ Contact Information: Negar Aghapour Sabbagh, School of Electrical and Computer Engineering, U",
+      "pagina": 0
+    },
+    {
+      "descripcion": "mail",
+      "formula": "n.aghapour@ut.ac.ir; Bijan Alizadeh",
+      "contexto": "Tehran, Tehran, Iran (the Islamic Republic of); e-mail: n.aghapour@ut.ac.ir; Bijan Alizadeh, School of Electrical and Computer Engineering,",
+      "pagina": 0
+    },
+    {
+      "descripcion": "mail",
+      "formula": "b.alizadeh@ut.ac.ir.",
+      "contexto": "damental Sciences (IPM), Tehran, Tehran, Iran; e-mail: b.alizadeh@ut.ac.ir. Permission to make digital or hard copies of all",
+      "pagina": 0
+    },
+    {
+      "descripcion": "https",
+      "formula": "//doi.org/10.1145/3672559",
+      "contexto": "ts licensed to ACM. ACM 1084-4309/2024/08-ART76 https://doi.org/10.1145/3672559 ACM Trans. Des. Autom. Electron. Syst., Vol. 29,",
+      "pagina": 0
+    },
+    {
+      "descripcion": "date",
+      "formula": "August 2024.",
+      "contexto": "n. Syst., Vol. 29, No. 5, Article 76. Publication date: August 2024. 76:2 N. A. Sabbagh and B. Alizadeh which have",
+      "pagina": 0
+    },
+    {
+      "descripcion": "date",
+      "formula": "August 2024.",
+      "contexto": "n. Syst., Vol. 29, No. 5, Article 76. Publication date: August 2024. Automatic Correction of Arithmetic Circuits in",
+      "pagina": 0
+    },
+    {
+      "descripcion": "follows",
+      "formula": "—Formulating the problem of arithmetic circuit correction by modifying the Groebner basis",
+      "contexto": "ence, the main contributions of this work are as follows: —Formulating the problem of arithmetic circuit correction by modifying the Groebner basis of I CIR . To the best of our knowledge, such a f",
+      "pagina": 0
+    },
+    {
+      "descripcion": "conditions",
+      "formula": "(i) 0 ∈ I",
+      "contexto": "of k[x 1 , x 2 , . . . , x n ], satisfying three conditions: (i) 0 ∈ I, (ii) f , д ∈ I ⇒ f + д ∈ I, (iii) f ∈ I, h ∈ k[",
+      "pagina": 0
+    }
+  ],
+  "num_paginas": 20,
+  "num_referencias": 43,
+  "fecha_extraccion": "2026-01-16T17:24:17.724379",
+  "relevancia_sintesis_parcial": 0.5,
+  "relevancia_groebner": 0.875,
+  "relevancia_campos_finitos": 0.2857142857142857,
+  "contribuciones_principales": [
+    "of this work are as follows: —Formulating the problem of arithmetic circuit correction by modifying the Groebner basis of I CIR .",
+    "to various signed and unsigned multipliers, with various sizes and numbers of suspicious and buggy gates.",
+    "with [ 34 ] and [ 36 ] in terms of the correction time."
+  ],
+  "limitaciones": [
+    "correct the circuit due to the memory issue."
+  ],
+  "trabajo_futuro": [
+    "Existing SCA-based correction methods are based on the remainder, which makes correction of large arithmetic circuits impossible.",
+    "be discussed in Section II.",
+    "be performed for all suspicious polynomial, not buggy ones, where G | S U S P | w ould be an n-tuple of possible polynomials.",
+    "be I CONE (2) = < P 18_b , P 16_b , P 14_b , P 13_b , P 12_b , P 10_b , P 9_b , P 8_b , P 7_b , P 6_b , P 4_b , P 3_b , P 2_b , P 1_b > , where P x_b represents the generators of I CONE (2) , which is",
+    "be resolved and only s д 2 must be resolved during analyzing the second cone."
+  ]
+}

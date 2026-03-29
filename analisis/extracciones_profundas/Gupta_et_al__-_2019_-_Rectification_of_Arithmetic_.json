@@ -1,0 +1,803 @@
+{
+  "filename": "Gupta et al. - 2019 - Rectification of Arithmetic Circuits with Craig Interpolants in Finite Fields.pdf",
+  "titulo": "Rectification of Arithmetic Circuits with Craig Interpolants in Finite Fields",
+  "autores": [
+    "Gupta"
+  ],
+  "año": 2019,
+  "abstract": ". When formal verification of arithmetic circuits identifies the presence of a bug in the design, the task of rectification needs to be performed to correct the function implemented by the circuit so that it matches the given specification. In our recent work [26], we addressed the problem of rectification of buggy finite field arithmetic circuits. The problems are formulated by means of a set of polynomials (ideals) and solutions are proposed using concepts from computational algebraic geometry. Single-fix rectification is addressed – i.e. the case where any set of bugs can be rectified at a single net (gate output). We determine if single-fix rectification is possible at a particular net, formulated as the Weak Nullstellensatz test and solved using Gr¨obner bases. Subsequently, we introduce the concept of Craig interpolants in polynomial algebra over finite fields and show that the rectification function can be com- puted using algebraic interpolants. This article serves as an extension to our previous work, provides a formal definition of Craig interpolants in finite fields using algebraic geometry and proves their existence. We also describe the computation of interpolants using elimination ideals with Gr¨obner bases and prove that our procedure computes the smallest interpolant. As the Gr¨obner basis algorithm exhibits high computational complexity, we further propose an eﬃcient approach to compute inter- polants. Experiments are conducted over a variety of finite field arith- metic circuits which demonstrate the superiority of our approach against SAT-based approaches.",
+  "keywords": [
+    "Rectiﬁcation · Arithmetic circuits · Gr¨obner bases ·"
+  ],
+  "introduccion": "The past decade has witnessed extensive investigations into formal verification of arithmetic circuits. Circuits that implement polynomial computations over This research is funded in part by the US National Science Foundation grants CCF-1619370 and CCF-1320385. c ⃝IFIP International Federation for Information Processing 2019 Published by Springer Nature Switzerland AG 2019 N. Bombieri et al. (Eds.): VLSI-SoC 2018, IFIP AICT 561, pp. 79–106, 2019. https://doi.org/10.1007/978-3-030-23425-6_5 80 U. Gupta et al. large bit-vector operands are hard to verify automatically using methods such as SAT/SMT-solvers, decision diagrams, etc. Recent techniques have investi- gated the use of polynomial algebra and algebraic geometry techniques for their verification. These include verification of integer arithmetic circuits [1–3], inte- ger modulo-arithmetic circuits [4], word-level RTL models of polynomial data- paths [5,6], finite field combinational circuits [7–9], and also sequential designs [10]. A common theme among the above approaches is that designs are mod- eled as sets of polynomials in rings with coeﬃcients from integers Z, finite integer rings Z2k, finite fields F2k, and more recently also from the field of fractions Q. Subsequently, the verification checks are formulated using algebraic geometry [11] (e.g., the Nullstellensatz), and Gr¨obner basis (GB) theory and technology [12] are used as decision procedures (ideal membership test) for formal verification. While these techniques are successful in proving correctness or detecting the presence of bugs, the task of post-verification debugging, error diagnosis and rectification of arithmetic circuits has not been satisfactorily addressed. Debug- ging and rectification of arithmetic circuits is of utmost importance. Arithmetic circuits are mostly custom designed; this raises the potential for errors in the implementation, which have to be eventually rectified. Instead of redesigning the whole circuit, it is desirable to",
+  "trabajos_relacionados": "",
+  "metodologia": "",
+  "resultados": "",
+  "conclusiones": "This paper considers single-fix rectification of arithmetic circuits. The approach is applied after formal verification detects the presence of a bug in the design. We assume that post-verification debugging has been performed a set (X) of nets is provided as rectification targets. The paper presents necessary and suﬃcient conditions that ascertains whether a buggy circuit can be single-fix rectified at a net xi ∈X. When single-fix rectification is feasible, we compute a rectification polynomial function xi = U(XP I), which can be synthesized into a circuit. For this purpose, the paper introduces the notion of Craig interpolants in algebraic geometry in finite fields, proves their existence, and gives an eﬀective procedure for their computation. Furthermore, we show how the rectification polynomial can be computed from algebraic interpolants. Experiments are performed over various finite field arithmetic circuits that show the eﬃciency of our approach as against SAT-based approaches. Limitations of our approach are also ana- lyzed. We are currently investigating the extension of our approach to multi-fix rectification. References",
+  "definiciones": [],
+  "teoremas": [
+    {
+      "tipo": "Theorem",
+      "numero": "3.1",
+      "enunciado": "(The Weak Nullstellensatz over finite fields (from Theorem 3.3 in [37])). For a finite field Fq and the ring R = Fq[x1, . . . , xn], let J = ⟨f1, . . . , fs⟩ ⊆R, and let J0 = ⟨xq 1 −x1, . . . , xq n −xn⟩be the ideal of vanishing polynomials. Then V(J) = ∅⇐⇒1 ∈J + J0. To determine whether V (J) = ∅, we need to test whether or not the unit element 1 is a member of the ideal J + J0. For this ideal membership test, we need to compute a Gr¨obner basis of J + J0. Gr¨obner Basis of Ideals: An ideal may have many diﬀerent sets of generators: J = ⟨f1, . . . , fs⟩= · · · = ⟨g1, . . . , gt⟩. Given a non-zero ideal J, a Gr¨obner basis (GB) for J is one such set G = {g1, . . . , gt} that possesses important properties that allow to solve many polynomial decision problems. Definition 3.4 (Gr¨obner basis [12]). For a monomial ordering >, a set of non- zero polynomials G = {g1, g2, . . . , gt} contained in an ideal J, is called a Gr¨obner basis of J iﬀ∀f ∈J, f ̸= 0, there exists gi ∈{g1, . . . , gt} such that lm(gi) divides lm(f); i.e., G = GB(J) ⇔∀f ∈J : f ̸= 0, ∃gi ∈G : lm(gi) | lm(f). Then J = ⟨G⟩holds and so G = GB(J) forms a basis for J. Buchberger’s",
+      "hipotesis": [
+        "let J = ⟨f1, .",
+        "let J0 = ⟨xq 1 −x1, .",
+        "Given a non-zero ideal J, a Gr¨obner basis (GB) for J is one such set G = {g1, ."
+      ],
+      "conclusion": "Then V(J) = ∅⇐⇒1 ∈J + J0.",
+      "prueba": "",
+      "conceptos": [
+        "ideal",
+        "polynomial",
+        "field",
+        "ring"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "3.1",
+      "enunciado": "we compute a reduced GB G of J + J0 and see if G = GB(J + J0) = {1}. If so, the generators of ideal J do not have any common zeros in Fn q . Craig Interpolation: The Weak Nullstellensatz is the polynomial analog of SAT checking. For UNSAT problems, the formal logic and verification commu- nities have explored the notion of abstraction of functions by means of Craig interpolants, which has been applied to circuit rectification [16]. Given the pair (A, B) and their refutation",
+      "hipotesis": [
+        "if G = GB(J + J0) = {1}.",
+        "If so, the generators of ideal J do not have any common zeros in Fn q .",
+        "ification commu- nities have explored the notion of abstraction of functions by means of Craig interpolants, which has been applied to circuit rectification [16]."
+      ],
+      "conclusion": "",
+      "prueba": ", a procedure called the inter- polation system constructs the interpolant in linear time and space in the size of the proof [30]. We introduce the notion of Craig interpolants in polynomial algebra over finite fields, based on the results of the Nullstellensatz. We make use of the following definitions and",
+      "conceptos": [
+        "ideal",
+        "polynomial",
+        "circuit",
+        "verification"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "3.2",
+      "enunciado": "(The Strong Nullstellensatz over finite fields (Theorem 3.2 in [36])). For any ideal J ⊂Fq[x1, . . . , xn], I(V(J)) = J + J0. Rectification of Arithmetic Circuits with Craig Interpolants in Finite Fields 87 Definition 3.7. Given an ideal J ⊂Fq[x1, . . . , xn], the l-th elimination ideal Jl is an ideal in R defined as Jl = J ∩Fq[xl+1, . . . , xn].",
+      "hipotesis": [
+        "ification of Arithmetic Circuits with Craig Interpolants in Finite Fields 87 Definition 3.",
+        "Given an ideal J ⊂Fq[x1, ."
+      ],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [
+        "ideal",
+        "circuit",
+        "field"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "3.3",
+      "enunciado": "(Elimination Theorem (from Theorem 2.3.4 [12])). Given an ideal J ⊂R and its GB G w.r.t. the lexicographical (lex) order on the vari- ables where x1 > x2 > · · · > xn, then for every 0 ≤l ≤n we denote by Gl the GB of l-th elimination ideal of J and compute it as: Gl = G ∩Fq[xl+1, . . . , xn]. Jl is called the l-th elimination ideal as it eliminates the first l variables from J. Example 3.1 (from [11]). Consider polynomials f1 : x2 −y −z −1, f2 : x − y2 −z −1, and f3 : x −y −z2 −1 and the ideal J = ⟨f1, f2, f3⟩⊂C[x, y, z]. GB(J) with lex term order x > y > z equals to {g1 : x −y −z2 −1, g2 : y2 −y −z2 −z, g3 : 2yz2 −z4 −z2, g4 : z6 −4z4 −4z3 −z2}. Then, the GB of 2nd elimination ideal of J is G2 = GB(J) ∩C[z] = {g4} and GB of 1st elimination ideal is G1 = GB(J) ∩C[y, z] = {g2, g3, g4}. Definition 3.8. Given an ideal J = ⟨f1, . . . , fs⟩⊂R and its variety V (J) ⊂Fn q , the l-th projection of V (J) denoted as Prl(V (J)) is the mapping Prl(V (J)) : Fn q →Fn−l q , Prl(a1, . . . , an) = (al+1, . . . , an), for every a = (a1, . . . , an) ∈V (J). In a general setting, the projection of a variety is a subset of the variety of an elimination ideal: Prl(V (J)) ⊆V (Jl). However, operating over finite fields, when the ideals contain the vanishing polynomials, then the above set inclusion turns into an equality.",
+      "hipotesis": [
+        "Given an ideal J ⊂R and its GB G w.",
+        "Given an ideal J = ⟨f1, ."
+      ],
+      "conclusion": "then for every 0 ≤l ≤n we denote by Gl the GB of l-th elimination ideal of J and compute it as: Gl = G ∩Fq[xl+1, .",
+      "prueba": "",
+      "conceptos": [
+        "ideal",
+        "polynomial",
+        "field"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "3.1",
+      "enunciado": "), we formulate the test for rectifi- ability of C at a net xi in the circuit. For this purpose, we state and prove the following result, which is utilized later. 90 U. Gupta et al.",
+      "hipotesis": [
+        "ifi- ability of C at a net xi in the circuit."
+      ],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [
+        "circuit"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "5.1",
+      "enunciado": "Construct two ideals: – JL = ⟨fspec, f1, . . . , fi : xi + 1, . . . , fs, fm⟩where fi : xi + U(XP I) in J is replaced with fi : xi + 1. – JH = ⟨fspec, f1, . . . , fi : xi, . . . , fs, fm⟩where fi : xi+U(XP I) in J is replaced with fi : xi. Compute EL = (JL + J0) ∩F2k[XP I] and EH = (JH + J0) ∩F2k[XP I] to be the respective elimination ideals, where all the non-primary input variables have been eliminated. Then the circuit can be single-fix rectified at net xi with the polynomial function fi : xi + U(XP I) to implement the specification iﬀ1 ∈ EL + EH.",
+      "hipotesis": [
+        "ified at net xi with the polynomial function fi : xi + U(XP I) to implement the specification iﬀ1 ∈ EL + EH."
+      ],
+      "conclusion": "Then the circuit can be single-fix rectified at net xi with the polynomial function fi : xi + U(XP I) to implement the specification iﬀ1 ∈ EL + EH.",
+      "prueba": "We will first prove the if case of the theorem. Assume 1 ∈EL + EH, or equivalently VXP I(EL)∩VXP I(EH) = ∅. The subscript XP I in VXP I denotes that the variety is being considered over XP I variables, as the non-primary inputs have been eliminated from EL and EH. Using",
+      "conceptos": [
+        "ideal",
+        "polynomial",
+        "circuit",
+        "specification"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "5.1",
+      "enunciado": "to check for single-fix rectifiability at r0. The polynomials for the gates of the correct circuit implementation are, f1 : c0 + a0 · b0, f2 : c1 + a0 · b1, f3 : c2 + a1 · b0, f4 : c3 + a1 · b1, f5 : r0 + c1 + c2, f6 : z0 + c0 + c3, f7 : z1 + r0 + c3 92 U. Gupta et al. a0 a1 b0 b1 c0 c3 c2 c1 r0 z1 z0 Fig. 3. A buggy 2-bit modulo multiplier circuit The problem is modeled over F4 and let α be a primitive element of F4. The word-level polynomials are f8 : Z + z0 + z1α, f9 : A + a0 + a1α, and f10 : B +b0 +b1α. The specification polynomial is fspec : Zs +AB. We create a miter polynomial against this specification as fm : t(Z −Zs) −1. The ideals JL and JH are constructed as: JL = ⟨fspec, f1, . . . , f4, r0 + 1, f6, . . . , f10, fm⟩ JH = ⟨fspec, f1, . . . , f4, r0, f6, . . . , f10, fm⟩ The ideal J0 is: J0 = ⟨b2 1 −b1, b2 0 −b0, a2 1 −a1, a2 0 −a0⟩, and the corresponding ideals EL and EH are computed to be: EL = ⟨a0b1 + a1b0, a1b0b1 + a1b0, a0a1b0 + a1b0⟩ EH = ⟨b0b1 + b0 + b1 + 1, a1b1 + a1 + b1 + 1, a0b1 + a1b0 + 1, a0b0 + a0 + b0 + 1, a0a1 + a0 + a1 + 1⟩ Computing a Gr¨obner basis G of EL + EH results in G = {1}. Therefore, we can rectify this circuit at r0. On the other hand, if we apply the rectification",
+      "hipotesis": [
+        "ifiability at r0.",
+        "let α be a primitive element of F4.",
+        "ification polynomial is fspec : Zs +AB.",
+        "ification as fm : t(Z −Zs) −1.",
+        "ify this circuit at r0."
+      ],
+      "conclusion": "Therefore, we can rectify this circuit at r0.",
+      "prueba": "",
+      "conceptos": [
+        "ideal",
+        "polynomial",
+        "circuit",
+        "specification"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "6.1",
+      "enunciado": "(Existence of Craig Interpolants). An ideal-interpolant JI, and correspondingly the interpolant VA,B,C(JI), as given in Definition 6.1, always exists.",
+      "hipotesis": [
+        "given in Definition 6."
+      ],
+      "conclusion": "",
+      "prueba": "Consider the elimination ideal JI = JA ∩Fq[C]. We show JI satisfies the three conditions for the interpolant. Condition 1: VA,B,C(JI) ⊇VA,B,C(JA). This condition is trivially satisfied due to construction of elimination ideals. As JI ⊆JA, VA,B,C(JI) ⊇VA,B,C(JA). Condition 2: VA,B,C(JI) ∩VA,B,C(JB) = ∅. This condition can be equivalently stated as VB,C(JI) ∩VB,C(JB) = ∅as neither JI nor JB contain any variables from the set A. We prove this condition by contradiction. Let’s assume that Rectification of Arithmetic Circuits with Craig Interpolants in Finite Fields 95 there exists a common point (b, c) in VB,C(JI) and VB,C(JB). We know that the projection of the variety PrA(VA,C(JA)) is equal to the variety of the elimination ideal VC(JI), where JI = JA ∩Fq[C], due to",
+      "conceptos": [
+        "ideal"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "6.2",
+      "enunciado": "(Smallest interpolant). The interpolant VA,B,C(JS) correspond- ing to the ideal JS = JA ∩Fq[C] is the smallest interpolant.",
+      "hipotesis": [],
+      "conclusion": "",
+      "prueba": "Let JI ⊆Fq[C] be any another ideal-interpolant ̸= JS. We show that VC(JS) ⊆VC(JI). For VC(JI) to be an interpolant it must satisfy VA,B,C(JA) ⊆VA,B,C(JI) which, due to",
+      "conceptos": [
+        "ideal"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "3.2",
+      "enunciado": ", is equivalent to I(VA,B,C(JA)) ⊇I(VA,B,C(JI)) =⇒JA ⊇JI As the generators of JI only contain polynomials in C-variables, this relation also holds for the following JA ∩Fq[C] ⊇JI =⇒JS ⊇JI =⇒VC(JS) ⊆VC(JI). ⊓⊔ 6.1 Computing a Rectification Function from Craig Interpolants Back to our formulation of single-fix rectification, from",
+      "hipotesis": [],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [
+        "polynomial"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "5.1",
+      "enunciado": "we have 1 ∈EL + EH or V (EL) ∩V (EH) = ∅. Therefore, we can consider the pair (EL, EH) for Craig interpolation. In other words, based on the notation from Definition 6.1, JA = EL and JB = EH. Moreover, EL and EH are elimi- nation ideals containing only XP I variables. As a result, the partitioned set of variables for Craig interpolation A, B, and C all correspond to primary inputs. Furthermore, we want to compute an ideal JI in XP I such that 96 U. Gupta et al. VXP I(EL) ⊆VXP I(JI) and VXP I(JI) ∩VXP I(EH) = ∅. The smallest ideal- interpolant JI = EL ∩F2k[XP I] = EL itself. Therefore, we use EL to compute the correction function U(XP I). Obtaining U(XP I) from EL: In finite fields, given an ideal J, it always possible to find a polynomial U such that V (U) = V (J). The reason is that every ideal in a finite field has a finite variety, and a polynomial with those points as its roots can always be constructed using the Lagrangian interpolation formula. We construct the rectification polynomial U from the ideal-interpolant EL as shown below, such that V (EL) = V (U). Let the generators of EL be denoted by g1, . . . , gt. We can compute U as, U = (1 + g1)(1 + g2) · · · (1 + gt) + 1 (4) It is easy to assert that V (U) = V (EL). Consider a point a in V (EL). As all of g1, . . . , gt vanish (= 0) at a, U(a) = (1 + g1(a))(1 + g2(a)) · · · (1 + gt(a)) + 1 = (1 + 0)(1 + 0) · · · (1 + 0) + 1 = 0 Conversely, for a point a′ ̸∈V (EL), at least one of g1, . . . , gt will evaluate to 1. Without loss of generality, if g1 evaluates to 1 at a′, then U = (1 + 1)(1 + 0) · · · (1 + 0) + 1 ̸= 0. Using Eq. (4), a recursive procedure is derived to compute U, and it is depicted in",
+      "hipotesis": [
+        "given an ideal J, it always possible to find a polynomial U such that V (U) = V (J).",
+        "ification polynomial U from the ideal-interpolant EL as shown below, such that V (EL) = V (U).",
+        "Let the generators of EL be denoted by g1, .",
+        "if g1 evaluates to 1 at a′, then U = (1 + 1)(1 + 0) · · · (1 + 0) + 1 ̸= 0."
+      ],
+      "conclusion": "we have 1 ∈EL + EH or V (EL) ∩V (EH) = ∅.",
+      "prueba": "",
+      "conceptos": [
+        "ideal",
+        "polynomial",
+        "field"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "5.1",
+      "enunciado": "Given the word-level miter of Fig. 1, impose a lexicographic (lex) monomial order on the ring R, with the following variable order: t > Z > ZS > A > nets of C in RTTO order > Primary input variables (5) Here t is the free variable used in the miter polynomial, and Z, Zs are the word-level outputs of Impl and Spec, respectively, and A is the word-level input. Corresponding to the circuit in Fig. 3 (Example 5.1), we use a lex term order with variable order: t > Z > ZS > A > B > z1 > z0 > r0 > c0 > c1 > c2 > c3 > b1 > b0 > a1 > a0 (6) The polynomials {f1, . . . , f10, fspec, fm} in Example 5.1 are already written according to the term order of Eq. (6). Note also that the leading terms of the generators of the ideal JL are the same as the leading terms of polynomials in {f1, . . . , f10, fspec, fm}. From among these, the only pair of polynomials that do not have relatively prime leading terms are f8 and fm. This condition also holds when considering the ideal JL + J0 (instead of only JL) as J0 is composed of only bit-level primary input variables. In general, modeling an algebraic miter with RTTO > will ensure that we have exactly one pair of polynomials with leading monomials that are not rela- tively prime. This pair includes: (i) the miter polynomial fm : tZ −tZs −1, with lm(fm) = tZ; and (ii) the polynomial (hereafter denoted by fo) that relates the word-level and bit-level variables of the circuit, fo : Z+z0+z1α+· · ·+zk−1αk−1, with lm(fo) = Z. Therefore, in the first iteration of",
+      "hipotesis": [
+        "Given the word-level miter of Fig."
+      ],
+      "conclusion": "we have exactly one pair of polynomials with leading monomials that are not rela- tively prime.",
+      "prueba": "",
+      "conceptos": [
+        "ideal",
+        "polynomial",
+        "circuit",
+        "ring"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "5.1",
+      "enunciado": "and then compute U(XP I) from EL using Algorithm 2. 8 Experimental Results We have performed rectification experiments on finite field arithmetic circuits that are used in cryptography, where the implementation is diﬀerent from the specification due to exactly one gate. This is to ensure that single-fix rectifica- tion is feasible for such bugs, so that a rectification function can be computed. We have implemented the procedures described in the previous sections—i.e. Rectification of Arithmetic Circuits with Craig Interpolants in Finite Fields 101 the concepts of",
+      "hipotesis": [
+        "ification experiments on finite field arithmetic circuits that are used in cryptography, where the implementation is diﬀerent from the specification due to exactly one gate.",
+        "ifica- tion is feasible for such bugs, so that a rectification function can be computed."
+      ],
+      "conclusion": "then compute U(XP I) from EL using Algorithm 2.",
+      "prueba": "",
+      "conceptos": [
+        "circuit",
+        "specification",
+        "field"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "5.1",
+      "enunciado": ", Sect. 7 and Algorithm 2—using the SINGULAR symbolic algebra computation system [ver. 4-1-0] [41]. Given a Spec, a buggy Impl circuit C, and the set X of rectification targets, our approach checks for each net xi ∈X if single-fix rectification is feasible, and if so, computes a rec- tification function xi = U(XP I). The experiments were conducted on a desktop computer with a 3.5 GHz Intel CoreTM i7-4770K Quad-core CPU, 16 GB RAM, running 64-bit Linux OS. Experiments are performed with three diﬀerent types of finite field circuit benchmarks. Two of these are the Mastrovito and the Montgomery multiplier cir- cuit architectures used for modular multiplication. Mastrovito multipliers com- pute Z = A×B (mod P(x)) where P(x) is a given primitive polynomial for the datapath size k. Montgomery multipliers are instead preferred for exponentia- tion operations (often required in cryptosystems). The last set of benchmarks are circuits implementing point addition over elliptic curves used for encryption, decryption and authentication in elliptic curve cryptography (ECC). Table 1. Mastrovito multiplier rectification against Montgomery multiplier specifica- tion. Time in seconds; Time-out = 5400 s; k: Operand width k # of Gates SAT",
+      "hipotesis": [
+        "Given a Spec, a buggy Impl circuit C, and the set X of rectification targets, our approach checks for each net xi ∈X if single-fix rectification is feasible, and if so, computes a rec- tification function xi = U(XP I).",
+        "given primitive polynomial for the datapath size k.",
+        "ification against Montgomery multiplier specifica- tion."
+      ],
+      "conclusion": "thentication in elliptic curve cryptography (ECC).",
+      "prueba": "",
+      "conceptos": [
+        "polynomial",
+        "circuit",
+        "field"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "5.1",
+      "enunciado": "Algorithm 2 Mem Mas Mont 4 48 96 0.09 0.03 0.001 8.16 MB 8 292 319 158.34 0.41 0.006 20.36 MB 9 237 396 4,507 0.47 0.001 18.95 MB 10 285 480 TO 0.84 0.001 28.2 MB 16 1,836 1,152 TO 73.63 0.024 0.32 GB 32 5,482 4,352 TO 3621 0.043 2.4 GB First we present the results for the case where the reference Spec is given as a Montgomery multiplier, and the buggy implementation is given as a Mastrovito multiplier, which is to be rectified.",
+      "hipotesis": [
+        "given as a Montgomery multiplier, and the buggy implementation is given as a Mastrovito multiplier, which is to be rectified."
+      ],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "5.1",
+      "enunciado": ", along with eﬃcient GB-computation of the ideals EL, EH, is applied at a net xi ∈X, such that the circuit is rectifiable at xi. Table 1 compares the execution time for the SAT-based approach of [16] against ours (",
+      "hipotesis": [
+        "ifiable at xi."
+      ],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [
+        "ideal",
+        "circuit"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "5.1",
+      "enunciado": ") for checking whether a buggy Mas- trovito multiplier can be rectified at a certain location in the circuit against a Montgomery multiplier specification. The SAT procedure is implemented using the abc tool [42]. We execute the command inter on the ON set and OFF set as described in [16]. The SAT-based procedure is unable to perform the necessary unsatisfiability check for circuits beyond 9-bit operand word-lengths, whereas our approach easily scales to 32-bit circuits. Using our approach, the polynomial U(XP I) needed for rectification is computed from EL and the time is reported in Table 1 in the",
+      "hipotesis": [
+        "ified at a certain location in the circuit against a Montgomery multiplier specification."
+      ],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [
+        "polynomial",
+        "circuit",
+        "specification"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "5.1",
+      "enunciado": "Algorithm 2 Mem 4 48 0.01 0.001 7.24 MB 8 292 0.08 0.006 14.95 MB 16 1,836 4.83 0.038 0.2 GB 32 5,482 100.52 0.015 1.42 GB 64 21,813 4,989 0.117 12.25 GB Point addition is an important operation required for the task of encryption, decryption and authentication in ECC. Modern approaches represent the points in projective coordinate systems, e.g., the L´opez-Dahab (LD) projective coor- dinate [43], due to which the operations can be implemented as polynomials in the field. Table 3. Point Addition circuit rectification against polynomial specification D = B2 · (C + aZ2 1). Time in seconds; Time-out = 5400 s; k: Operand width k # of Gates",
+      "hipotesis": [
+        "ification against polynomial specification D = B2 · (C + aZ2 1)."
+      ],
+      "conclusion": "thentication in ECC.",
+      "prueba": "",
+      "conceptos": [
+        "polynomial",
+        "circuit",
+        "specification",
+        "field"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "5.1",
+      "enunciado": "Algorithm 2 Mem 8 243 0.05 0.022 9.73 MB 16 1,277 3.48 0.019 88.78 MB 32 3,918 86.75 0.028 0.47 GB 64 1,5305 4,923 0.053 7.13 GB Example 8.1. Consider point addition in L´opez-Dahab (LD) projective coordinate. Given an elliptic curve: Y 2 +XY Z = X3Z +aX2Z2 +bZ4 over F2k, where X, Y, Z are k-bit vectors that are elements in F2k and similarly, a, b are constants from the field. We represent point addition over the elliptic curve as (X3, Y3, Z3) = (X1, Y1, Z1) + (X2, Y2, 1). Then X3, Y3, Z3 can be computed as follows: A = Y2 · Z2 1 + Y1 B = X2 · Z1 + X1 C = Z1 · B D = B2 · (C + aZ2 1) Z3 = C2 E = A · C X3 = A2 + D + E F = X3 + X2 · Z3 G = X3 + Y2 · Z3 Y3 = E · F + Z3 · G Rectification of Arithmetic Circuits with Craig Interpolants in Finite Fields 103 Each of the polynomials in the above design are implemented as (gate-level) logic blocks and are interconnected to obtain final outputs X3, Y3 and Z3. Table 3 shows the results for the block that computes D = B2 ·(C +aZ2 1). Our approach can rectify up to 64-bit circuits. Limitations of Our Approach: We also performed experiments where we apply",
+      "hipotesis": [
+        "Given an elliptic curve: Y 2 +XY Z = X3Z +aX2Z2 +bZ4 over F2k, where X, Y, Z are k-bit vectors that are elements in F2k and similarly, a, b are constants from the field.",
+        "ification of Arithmetic Circuits with Craig Interpolants in Finite Fields 103 Each of the polynomials in the above design are implemented as (gate-level) logic blocks and are interconnected to obtain final outputs X3, Y3 and Z3.",
+        "ify up to 64-bit circuits."
+      ],
+      "conclusion": "Then X3, Y3, Z3 can be computed as follows: A = Y2 · Z2 1 + Y1 B = X2 · Z1 + X1 C = Z1 · B D = B2 · (C + aZ2 1) Z3 = C2 E = A · C X3 = A2 + D + E F = X3 + X2 · Z3 G = X3 + Y2 · Z3 Y3 = E · F + Z3 · G Rectification of Arithmetic Circuits with Craig Interpolants in Finite Fields 103 Each of the polynomials in the above design are implemented as (gate-level) logic blocks and are interconnected to obtain final outputs X3, Y3 and Z3.",
+      "prueba": "",
+      "conceptos": [
+        "polynomial",
+        "circuit",
+        "field"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "5.1",
+      "enunciado": "at a gate output which cannot rectify the circuit. We used the Montgomery multiplier as the specification and a Mastrovito multiplier as the implementation. For 4- and 8-bit word-lengths, the execution time of our approach was comparable to that of the SAT-based approach, and was ∼0.1 s. For the 16-bit multipliers, the SAT-based approach completed in 0.11 s. On the other hand, application of",
+      "hipotesis": [
+        "ify the circuit.",
+        "ification and a Mastrovito multiplier as the implementation.",
+        "leted in 0."
+      ],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [
+        "circuit",
+        "specification"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "5.1",
+      "enunciado": "resulted in a memory explosion and con- sumed ∼30 GB of memory within 5–6 min. This is due to the fact that when 1 ̸∈EL + EH, then GB(EL + EH) is not equal to {1} and the Gr¨obner basis",
+      "hipotesis": [],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [],
+      "pagina": 0
+    },
+    {
+      "tipo": "Lemma",
+      "numero": "3.1",
+      "enunciado": "(From [36]). For an arbitrary ideal J ⊂Fq[x1, . . . , xn], and J0 = ⟨xq 1 −x1, . . . , xq n −xn⟩, the ideal J + J0 is radical; i.e. √J + J0 = J + J0.",
+      "hipotesis": [],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [
+        "ideal"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Lemma",
+      "numero": "3.2",
+      "enunciado": "Therefore, the point (c) in the variety of JI can be extended to a point (a, c) in the variety of JA. This implies that the ideals JA and JB vanish at (a, b, c). This is a contradiction to our initial assumption that the intersection of the varieties of JA and JB is empty. Thus JI, JB have no common zeros. Condition 3: The generators of JI contain only the C-variables. This condi- tion is trivially satisfied as JI is the elimination ideal obtained by eliminating A-variables in JA. ⊓⊔ The above",
+      "hipotesis": [],
+      "conclusion": "Therefore, the point (c) in the variety of JI can be extended to a point (a, c) in the variety of JA.",
+      "prueba": "",
+      "conceptos": [
+        "ideal"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Lemma",
+      "numero": "7.1",
+      "enunciado": "(Product Criterion [40]). For two polynomials fi, fj in any poly- nomial ring R, if the equality lm(fi) · lm(fj) = LCM(lm(fi), lm(fj)) holds, i.e. if lm(fi) and lm(fj) are relatively prime, then Spoly(fi, fj) G −→+ 0. Buchberger’s",
+      "hipotesis": [
+        "if the equality lm(fi) · lm(fj) = LCM(lm(fi), lm(fj)) holds, i.",
+        "if lm(fi) and lm(fj) are relatively prime, then Spoly(fi, fj) G −→+ 0."
+      ],
+      "conclusion": "then Spoly(fi, fj) G −→+ 0.",
+      "prueba": "",
+      "conceptos": [
+        "polynomial",
+        "ring"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Lemma",
+      "numero": "7.1",
+      "enunciado": "Moreover, computing Spoly(fm, fo) results in Spoly(fm, fo) = t(ZS + z0 + · · · + zk−1αk−1) + 1. Once again, RTTO > ensures the following:",
+      "hipotesis": [],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [],
+      "pagina": 0
+    },
+    {
+      "tipo": "Lemma",
+      "numero": "7.2",
+      "enunciado": "Spoly(fm, fo) JL+J0 −−−−→+ h = t · r + 1, where r is a polynomial in bit-level primary input variables.",
+      "hipotesis": [],
+      "conclusion": "",
+      "prueba": "Consider the polynomial reduction of Spoly(fm, fo) JL+J0 −−−−→+ h: t(ZS + z0 + · · · + zk−1αk−1) + 1 fspec −−−→+ where fspec = ZS + F(A). The remainder for this reduction will be t(F(A) + z0 + · · · + zk−1αk−1) + 1, Rectification of Arithmetic Circuits with Craig Interpolants in Finite Fields 99 where F(A) is the polynomial specification in word-level input variable(s). This remainder is then reduced by the polynomial relating the word-level and bit- level primary input variables, i.e. by A + a0 + · · · + ak−1αk−1. The subsequent remainder is t(F(A) + z0 + · · · + zk−1αk−1) + 1 A+a0+···+ak−1αk−1 −−−−−−−−−−−−−→+ t(z0 + · · · + zk−1αk−1 + G(a0, · · · , ak−1)) + 1, (7) where the word-level specification polynomial F(A) gets reduced to a polynomial expression G(a0, . . . , ak−1) in primary input bits. Due to RTTO >, subsequent divisions of the above remainder in Eq. (7) by {f1, . . . , fs} will successively can- cel the terms in variables zi, i = 0, . . . , k −1, and express them in terms of the primary input bits. Since primary input bits are last in RTTO >, they never appear as leading terms in any of the polynomials in JL; so the terms in pri- mary input bits cannot be canceled. As a result, after complete reduction of Spoly(fm, fo) by JL + J0, the remainder will be a polynomial expression of the form Spoly(fm, fo) JL+J0 −−−−→+ h = t·r+1, where r is a polynomial only in bit-level primary input variables. ⊓⊔ Coming back to the computation GB(JL+J0), the polynomial h is now adde",
+      "conceptos": [
+        "polynomial"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Lemma",
+      "numero": "7.2",
+      "enunciado": "and its proof, we have that h = t · r + 1 and Z + ZS G={JL+J0} −−−−−−−−→+= r, with r composed of primary input bits. Let r = e+r′, where e = lt(r) is the leading term and r′ = r −e is tail(r), both expressed in primary input bits. With this notation, h = te+tr′+1 and lt(h) = te. The LCM L of lead- ing monomials of fm and h is L = LCM(lm(fm), lm(h)) = LCM(tZ, te) = tZe. Consider the computation Spoly(fm, h): Spoly(fm, h) = L lt(fm) · fm − L lt(h) · h = efm + Zh = e(tZ + tZS + 1) + Z(te + tr′ + 1) = tr′Z + teZS + Z + e (8) 100 U. Gupta et al. Next consider the reduction of Spoly(fm, h) by {JL + J0} ∪{h}, where h itself is used in the division. The reduction Spoly(fm, h) h−→+ is computed as, tr′Z + teZS + Z + e h−→+ tr′Z + (tr′ + 1)ZS + Z + e = tr′(Z + ZS) + Z + ZS + e = (tr′ + 1)(Z + ZS) + e (9) Reducing the intermediate remainder of Eq. (9) by the polynomials in JL + J0 results in (tr′ +1)(r)+e. This reduction process is similar to the one in the",
+      "hipotesis": [
+        "Let r = e+r′, where e = lt(r) is the leading term and r′ = r −e is tail(r), both expressed in primary input bits."
+      ],
+      "conclusion": "we have that h = t · r + 1 and Z + ZS G={JL+J0} −−−−−−−−→+= r, with r composed of primary input bits.",
+      "prueba": "of Lemma 7.2. Now consider the polynomial (tr′ + 1)(r) + e (tr′ + 1)(r) + e = (tr′ + 1)(e + r′) + e = ter′ + tr′2 + e + r′ + e = ter′ + tr′2 + r′ (10) The polynomial in Eq. (10) can be further reduced by h which results in 0 imply- ing that Spoly(fm, h) {JL+J0}∪{h} −−−−−−−−−→+ 0. ter′ + tr′2 + r′ h−→+ (tr′ + 1)r′ + tr′2 + r′ = tr′2 + r′ + tr′2 + r′ = 0 In summary, we have shown that to compute EL as GB(JL +J0)∩F2k[XP I], we only need to compute Spoly(fm, fo) JL+J0 −−−−→+ h, and pair h with polynomials of J0, as all other Spoly(h, fi) reduce to 0. This gives us the following procedure to compute the Gr¨obner basis of EL (respectively EH): 1. Compute Spoly(fo, fm) JL+J0 −−−−→+ h, where (fm, fo) is the only pair of polyno- mials in JL + J0 that do not have relatively prime leading monomials. 2. Use Buchberger’s",
+      "conceptos": [
+        "polynomial"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Proposition",
+      "numero": "5.1",
+      "enunciado": "Given two ideals J1 and J2 over some finite field such that V (J1) ∩V (J2) = ∅, there exists a polynomial U which satisfies V (J1) ⊆V (U) ⊆ V (J2).",
+      "hipotesis": [
+        "Given two ideals J1 and J2 over some finite field such that V (J1) ∩V (J2) = ∅, there exists a polynomial U which satisfies V (J1) ⊆V (U) ⊆ V (J2)."
+      ],
+      "conclusion": "",
+      "prueba": "Over finite fields Fq, V (J1) and V (J2) are finite sets of points. Every finite set of points is a variety of some ideal. Therefore, given V (J1)∩V (J2) = ∅, there exists a set of points (a variety) which contains V (J1), and which does not intersect with V (J2). Let this variety be denoted by V (JI), where JI is the corresponding ideal. Then V (J1) ⊆V (JI) ⊆V (J2). In addition, we can construct a polynomial U that vanishes exactly on the points in V (JI) by means of the Lagrange’s interpolation formula. ⊓⊔ We now present the result that ascertains the circuit’s rectifiability at a target net. Let the net xi ∈X (i.e. ith gate) be the rectification target, and a possible rectification function be xi = U(XP I). Then the ith gate is represented by a polynomial fi : xi + U(XP I). Consider the ideal J corresponding to the algebraic miter – the polynomials f1, . . . , fi, . . . , fs representing the gates of the circuit, the specification polynomial fspec, and the miter polynomial fm: J = ⟨fspec, f1, . . . , fi : xi + U(XP I), . . . , fs, fm⟩. The following",
+      "conceptos": [
+        "ideal",
+        "polynomial",
+        "field"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Proposition",
+      "numero": "5.1",
+      "enunciado": ", we can find a polynomial U(XP I) such that, VXP I(EL) ⊆VXP I(U(XP I)) ⊆VXP I(EH). (3) Rectification of Arithmetic Circuits with Craig Interpolants in Finite Fields 91 Note, however, that since VXP I(EL), VXP I(EH) are considered over only primary input bits, they contain points from F|XP I| 2 . Therefore, there exists a polynomial U(XP I) as in Eq. (3) with coeﬃcients only in F2. Let us consider a point p in V (J). Point p is an assignment to every variable in J such that all the generators of J are satisfied. We denote by a, the projection of p on the primary inputs (i.e. the primary input assignments under p). There are only two possibilities for U(XP I), 1. U(a) = 1, or in other words a ̸∈VXP I(U(XP I)). It also implies that the value of xi under p must be 1 because xi + U(XP I) = 0 needs to be satisfied. Since the generator fi of JL also forces xi to be 1 and all other generators are exactly the same as those of J, p is also a point in V (JL). Moreover, EL is the elimination ideal of JL, and therefore, a ∈VXP I(EL). But this a contradiction to our assumption that VXP I(EL) ⊆VXP I(U(XP I)) and such a point a (and p) does not exist. 2. U(a) = 0, or in other words a ∈VXP I(U(XP I)). Using similar argument as the previous case, we can show that a ∈VXP I(EH). This is again a contra- diction to our assumption VXP I(U(XP I)) ⊆VXP I(EH). In conclusion, there exists no point in V (J) (or the miter is infeasible) when U(XP I) satisfies Eq. 3, and therefore, circuit can be rectified at xi. Now we will prove the only if direction of the",
+      "hipotesis": [
+        "ification of Arithmetic Circuits with Craig Interpolants in Finite Fields 91 Note, however, that since VXP I(EL), VXP I(EH) are considered over only primary input bits, they contain points from F|XP I| 2 .",
+        "Let us consider a point p in V (J).",
+        "ified at xi."
+      ],
+      "conclusion": "Therefore, there exists a polynomial U(XP I) as in Eq.",
+      "prueba": "We show that if 1 ̸∈ EL + EH, then there exists no polynomial U(XP I) that can rectify the circuit. If 1 ̸∈EL + EH, then EL and EH have a common zero. Let a be a point in VXP I(EL) and VXP I(EH). This point can be extended to some points p′ and p′′ in V (JL) and V (JH), respectively. Notice that in point p′ the value of xi will be 1, and in p′′ xi will be 0. Any polynomial U(XP I) will either evaluate to 0 or 1 for the assignment a to the primary inputs. If it evaluates to 1, then we can say that p′ is in V (J) as fi in J forces xi = 1 and all other generators of J and JL are same. This implies that fm(p′) = 0 (fm: miter polynomial is feasible) and this choice of U(XP I) will not rectify the circuit. If U(XP I) evaluates to 0, then p′′ is a point in V (J). Therefore, no choice of U(XP I) can rectify the circuit if 1 ̸∈EL + EH. ⊓⊔ Example 5.1. Consider the buggy modulo multiplier circuit of Fig. 2(b) (repro- duced in Fig. 3), where the gate output r0 should have been the output of an XOR gate, but an AND gate is incorrectly implemented. We apply",
+      "conceptos": [
+        "ideal",
+        "polynomial",
+        "circuit",
+        "field"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Proposition",
+      "numero": "7.1",
+      "enunciado": "(From [7]). Let C be an arbitrary combinational circuit. Let {x1, . . . , xn} denote the set of all variables (signals) in C. Starting from the primary outputs, perform a reverse topological traversal of the circuit and order the variables such that xi > xj if xi appears earlier in the reverse topological order. Impose a lex term order > to represent each gate as a polynomial fi, s.t. fi = xi + tail(fi). Then the set of all polynomials {f1, . . . , fs} forms a Gr¨obner basis G, as lt(fi) = xi and lt(fj) = xj for i ̸= j are relatively prime. This term order > is called the Reverse Topological Term Order (RTTO). RTTO ensures that the set of all polynomials {f1, . . . , fs} of the given circuit C have relatively prime leading terms. However, the model of the algebraic miter (Fig. 1, with the Spec and the miter polynomial, in addition to the given circuit) is such that under RTTO >, not all polynomials have relatively prime leading 98 U. Gupta et al. terms. However, we show that imposition of RTTO on the miter still significantly reduces the amount of computation required for Gr¨obner bases. We demonstrate the technique on the GB computation for the ideal JL +J0 (analogously also for JH + J0), corresponding to the miter, as per",
+      "hipotesis": [
+        "Let C be an arbitrary combinational circuit.",
+        "Let {x1, .",
+        "if xi appears earlier in the reverse topological order.",
+        "given circuit C have relatively prime leading terms.",
+        "given circuit) is such that under RTTO >, not all polynomials have relatively prime leading 98 U.",
+        "ificantly reduces the amount of computation required for Gr¨obner bases."
+      ],
+      "conclusion": "Then the set of all polynomials {f1, .",
+      "prueba": "",
+      "conceptos": [
+        "ideal",
+        "polynomial",
+        "circuit"
+      ],
+      "pagina": 0
+    }
+  ],
+  "algoritmos": [
+    {
+      "numero": "1",
+      "nombre": ", takes as input the set of polynomial F = {f1, . . . , fs} and computes",
+      "descripcion": "their Gr¨obner basis G = {g1, . . . , gt} such that J = ⟨F⟩= ⟨G⟩, where the variety V (⟨F⟩) = V (⟨G⟩) = V (J). In the",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "1",
+      "nombre": ". Buchberger’s Algorithm",
+      "descripcion": "Require: F = {f1, . . . , fs} Ensure: G = {g1, . . . , gt} 1: G := F; 2: while G′ ̸= G do 3: G′ := G 4: for each pair {fi, fj}, i ̸= j in G′ do 5: Spoly(fi, fj) G′ −→+ h 6: if h ̸= 0 then 7: G := G ∪{h} A GB may contain redundant polynomials, and it can be reduced to eliminate these redundant polynomials from the basis. A reduced GB is a canonical repre- sentation of the ideal. Moreover, when 1 ∈J, then G = reduced GB(J) = {1}. Therefore, to check if V (J) = ∅, from",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [
+        "G := F; 2: while G′ ̸= G do 3: G′ := G 4: for each pair {fi, fj}, i ̸= j in G′ do 5: Spoly(fi, fj) G′ −→+ h 6: if h ̸= 0 then 7: G := G ∪{h} A GB may contain redundant polynomials, and it can be reduced to eliminate these redundant polynomials from the basis. A reduced GB is a canonical repre- sentation of the ideal. Moreover, when 1 ∈J, then G = reduced GB(J) = {1}. Therefore, to check if V (J) = ∅, from"
+      ],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "2",
+      "nombre": ". At every recursive step, we also reduce the interme-",
+      "descripcion": "diate results by (mod J0) (line 7) so as to avoid terms of high degree. In this fashion, from the ideal-interpolant EL, we compute the single-fix rectification polynomial function U(XP I), and synthesize a sub-circuit at net xi such that xi = U(XP I) rectifies the circuit.",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "2",
+      "nombre": ". Compute U from J such that V (U) = V (J)",
+      "descripcion": "1: U = compute U(J, J0) + 1 2: procedure compute U(J, J0) /*J = ⟨g1, . . . , gt⟩*/ 3: if size(J) = 1 then 4: return (1 + J[1]) 5: subsetJ = {J[1], J[2], . . . , J[size(J) −1]} 6: poly S1 = compute U(subsetJ, J0) 7: Perform S1 · J[size(J)] J0 −→+ S2 8: return S1 + S2 Example 6.3. Example 5.1 showed that the buggy circuit of Fig. 3 can be recti- fied at net r0. This rectification check required the computation of the (Gr¨obner basis of) ideal EL. Using",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [
+        "U = compute U(J, J0) + 1 2: procedure compute U(J, J0) /*J = ⟨g1, . . . , gt⟩*/ 3: if size(J) = 1 then 4: return (1 + J[1]) 5: subsetJ = {J[1], J[2], . . . , J[size(J) −1]} 6: poly S1 = compute U(subsetJ, J0) 7: Perform S1 · J[size(J)] J0 −→+ S2 8: return S1 + S2 Example 6.3. Example 5.1 showed that the buggy circuit of Fig. 3 can be recti- fied at net r0. This rectification check required the computation of the (Gr¨obner basis of) ideal EL. Using"
+      ],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "2",
+      "nombre": ", we compute U(XP I) from EL to be",
+      "descripcion": "a0b1 + a1b0, and the rectification polynomial as r0 + a0b1 + a1b0. This can be synthesized into a sub-circuit as r0 = (a0 ∧b1) ⊕(a1 ∧b0), by replacing the modulo 2 product and sum in the polynomial with the Boolean AND and XOR operators, respectively. Rectification of Arithmetic Circuits with Craig Interpolants in Finite Fields 97 7 Eﬃcient Gr¨obner Basis Computations for EL and EH The proposed rectification approach requires the computation of (generators of) elimination ideals EL and EH. This ",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [
+        "This can be synthesized into a sub-circuit as r0 = (a0 ∧b1) ⊕(a1 ∧b0), by replacing the modulo 2 product and sum in the polynomial with the Boolean AND and XOR operators, respectively. Rectification of Arithmetic Circuits with Craig Interpolants in Finite Fields 97 7 Eﬃcient Gr¨obner Basis Computations for EL and EH The proposed rectification approach requires the computation of (generators of) elimination ideals EL and EH. This is achieved by computing a Gr¨obner basis each for GB(JL + J0) ∩F2k[XP I] and GB(JH + J0) ∩F2k[XP I], respectively. The rectification polynomial function xi = U(XP I) is subsequently derived from the generators of EL. As the generators of JL and JH comprise polynomials derived from the entire circuit, these GB-computations become infeasible for larger circuits due to its high complexity. In [37], it was shown that the time and space complexity of computing GB(J + J0) over Fq[x1, . . . , xn] is bounded by qO(n). In the context of our work, as q = 2k where k is the operand-width, and n the number of variables (nets) in the miter, we have to overcome this complexity to make our approach practical for large circuits. Prior work [8] has shown that the GB-computation can be significantly improved when the polynomials are derived from circuits. By analyzing the topology of the given circuit, a specialized term order can be derived that can significantly reduce the number of Spoly computations in the GB-"
+      ],
+      "complejidad": "O(n)",
+      "pagina": 0
+    },
+    {
+      "numero": "1",
+      "nombre": ", line 4) whose leading monomials are relatively prime, as they",
+      "descripcion": "do not produce any new information in the basis. Moreover, based on the above criterion, when the leading monomials of all polynomials in the basis F = {f1, . . . , fs} are relatively prime, then all Spoly(fi, fj) G −→+ 0. As no new polynomials are generated in Buchberger’s",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [
+        "As no new polynomials are generated in Buchberger’s"
+      ],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "1",
+      "nombre": "for computing",
+      "descripcion": "GB(JL+J0), the only critical pair to compute is Spoly(fm, fo), as all other pairs reduce to 0, due to",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "1",
+      "nombre": "). This polynomial h now needs to be paired with other polynomials",
+      "descripcion": "in the basis. There are only two sets of possibilities for subsequent critical pair- ings: (i) the pair Spoly(fm, h); and (ii) to pair h with corresponding vanishing polynomials from the ideal J0. For all other polynomials fi ∈{f1, . . . , fs}, lm(h) and lm(fi) have relatively prime leading terms, so Spoly(h, fi)i=1,...,s JL+J0 −−−−→+ 0; so the pairs (h, fi) need not be considered in GB(JL + J0). We now show that Spoly(fm, h) G={JL+J0}∪{h} −−−−−−−−−−−→+ 0, so the pair (fm, h) also need not be co",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [
+        "For all other polynomials fi ∈{f1, . . . , fs}, lm(h) and lm(fi) have relatively prime leading terms, so Spoly(h, fi)i=1,...,s JL+J0 −−−−→+ 0; so the pairs (h, fi) need not be considered in GB(JL + J0). We now show that Spoly(fm, h) G={JL+J0}∪{h} −−−−−−−−−−−→+ 0, so the pair (fm, h) also need not be considered. From"
+      ],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "2",
+      "nombre": ".",
+      "descripcion": "8 Experimental Results We have performed rectification experiments on finite field arithmetic circuits that are used in cryptography, where the implementation is diﬀerent from the specification due to exactly one gate. This is to ensure that single-fix rectifica- tion is feasible for such bugs, so that a rectification function can be computed. We have implemented the procedures described in the previous sections—i.e. Rectification of Arithmetic Circuits with Craig Interpolants in Finite Fields 1",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "2",
+      "nombre": "—using the SINGULAR",
+      "descripcion": "symbolic algebra computation system [ver. 4-1-0] [41]. Given a Spec, a buggy Impl circuit C, and the set X of rectification targets, our approach checks for each net xi ∈X if single-fix rectification is feasible, and if so, computes a rec- tification function xi = U(XP I). The experiments were conducted on a desktop computer with a 3.5 GHz Intel CoreTM i7-4770K Quad-core CPU, 16 GB RAM, running 64-bit Linux OS. Experiments are performed with three diﬀerent types of finite field circuit benchmark",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [
+        "Mastrovito multiplier rectification against Montgomery multiplier specifica- tion. Time in seconds; Time-out = 5400 s; k: Operand width k # of Gates SAT"
+      ],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "2",
+      "nombre": "Mem",
+      "descripcion": "Mas Mont 4 48 96 0.09 0.03 0.001 8.16 MB 8 292 319 158.34 0.41 0.006 20.36 MB 9 237 396 4,507 0.47 0.001 18.95 MB 10 285 480 TO 0.84 0.001 28.2 MB 16 1,836 1,152 TO 73.63 0.024 0.32 GB 32 5,482 4,352 TO 3621 0.043 2.4 GB First we present the results for the case where the reference Spec is given as a Montgomery multiplier, and the buggy implementation is given as a Mastrovito multiplier, which is to be rectified.",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "2",
+      "nombre": "column. The last column in the table shows the",
+      "descripcion": "memory usage of our approach. 102 U. Gupta et al. We also perform the rectification when the Spec is given as a polynomial expression instead of a circuit. Table 2 shows the results for checking whether the incorrect Mastrovito implementation can be single-fix rectified against the word-level specification polynomial fspec : ZS + A · B. Table 2. Mastrovito multiplier rectification against polynomial specification ZS = AB. Time in seconds; Time-out = 5400 s; k: Operand width k # of Gates",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [
+        "Mastrovito multiplier rectification against polynomial specification ZS = AB. Time in seconds; Time-out = 5400 s; k: Operand width k # of Gates"
+      ],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "2",
+      "nombre": "Mem",
+      "descripcion": "4 48 0.01 0.001 7.24 MB 8 292 0.08 0.006 14.95 MB 16 1,836 4.83 0.038 0.2 GB 32 5,482 100.52 0.015 1.42 GB 64 21,813 4,989 0.117 12.25 GB Point addition is an important operation required for the task of encryption, decryption and authentication in ECC. Modern approaches represent the points in projective coordinate systems, e.g., the L´opez-Dahab (LD) projective coor- dinate [43], due to which the operations can be implemented as polynomials in the field. Table 3. Point Addition circuit rectifi",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [
+        "Point Addition circuit rectification against polynomial specification D = B2 · (C + aZ2 1). Time in seconds; Time-out = 5400 s; k: Operand width k # of Gates"
+      ],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "2",
+      "nombre": "Mem",
+      "descripcion": "8 243 0.05 0.022 9.73 MB 16 1,277 3.48 0.019 88.78 MB 32 3,918 86.75 0.028 0.47 GB 64 1,5305 4,923 0.053 7.13 GB Example 8.1. Consider point addition in L´opez-Dahab (LD) projective coordinate. Given an elliptic curve: Y 2 +XY Z = X3Z +aX2Z2 +bZ4 over F2k, where X, Y, Z are k-bit vectors that are elements in F2k and similarly, a, b are constants from the field. We represent point addition over the elliptic curve as (X3, Y3, Z3) = (X1, Y1, Z1) + (X2, Y2, 1). Then X3, Y3, Z3 can be computed as fol",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [
+        "Consider point addition in L´opez-Dahab (LD) projective coordinate. Given an elliptic curve: Y 2 +XY Z = X3Z +aX2Z2 +bZ4 over F2k, where X, Y, Z are k-bit vectors that are elements in F2k and similarly, a, b are constants from the field. We represent point addition over the elliptic curve as (X3, Y3, Z3) = (X1, Y1, Z1) + (X2, Y2, 1). Then X3, Y3, Z3 can be computed as follows: A = Y2 · Z2 1 + Y1 B = X2 · Z1 + X1 C = Z1 · B D = B2 · (C + aZ2 1) Z3 = C2 E = A · C X3 = A2 + D + E F = X3 + X2 · Z3 G = X3 + Y2 · Z3 Y3 = E · F + Z3 · G Rectification of Arithmetic Circuits with Craig Interpolants in Finite Fields 103 Each of the polynomials in the above design are implemented as (gate-level) logic blocks and are interconnected to obtain final outputs X3, Y3 and Z3. Table 3 shows the results for the block that computes D = B2 ·(C +aZ2 1). Our approach can rectify up to 64-bit circuits. Limitations of Our Approach: We also performed experiments where we apply"
+      ],
+      "complejidad": "",
+      "pagina": 0
+    }
+  ],
+  "formulas_clave": [
+    {
+      "descripcion": "Keywords",
+      "formula": "Rectification · Arithmetic circuits · Gr¨obner bases ·",
+      "contexto": "ity of our approach against SAT-based approaches. Keywords: Rectification · Arithmetic circuits · Gr¨obner bases · Craig interpolants 1 Introduction The past decade",
+      "pagina": 0
+    },
+    {
+      "descripcion": "https",
+      "formula": "//doi.org/10.1007/978-3-030-23425-6_5",
+      "contexto": ": VLSI-SoC 2018, IFIP AICT 561, pp. 79–106, 2019. https://doi.org/10.1007/978-3-030-23425-6_5 80 U. Gupta et al. large bit-vector operands ar",
+      "pagina": 0
+    },
+    {
+      "descripcion": "that",
+      "formula": "(i) A =⇒I; (ii) I ∧B is unsatisfiable; and (iii) I refers only to the",
+      "contexto": "unsatisfiable. Then there exists a formula I such that: (i) A =⇒I; (ii) I ∧B is unsatisfiable; and (iii) I refers only to the common variables of A and B, i.e. V ar(I) ⊆V ar(A",
+      "pagina": 0
+    },
+    {
+      "descripcion": "follows",
+      "formula": "– A specification model (Spec) is given either as a polynomial description fspec",
+      "contexto": "field arithmetic circuits. Our problem setup is as follows: – A specification model (Spec) is given either as a polynomial description fspec over a finite field, or as a golden model of a finit",
+      "pagina": 0
+    },
+    {
+      "descripcion": "xi",
+      "formula": "U(XP I) acts as the rectification function for the buggy Impl circuit C so",
+      "contexto": "(synthesized) into a logic sub-circuit such that xi = U(XP I) acts as the rectification function for the buggy Impl circuit C so that this modified C matches the specification. Giv",
+      "pagina": 0
+    },
+    {
+      "descripcion": "solving",
+      "formula": "does there exist a function fi",
+      "contexto": "is formulated as Quantified Boolean Formula (QBF) solving: does there exist a function fi, such that for all primary input assignments, the",
+      "pagina": 0
+    },
+    {
+      "descripcion": "Preliminaries",
+      "formula": "Notation and Background Results",
+      "contexto": "terpolants based on the given circuit topology. 3 Preliminaries: Notation and Background Results Let Fq denote the finite field of q elements where",
+      "pagina": 0
+    },
+    {
+      "descripcion": "f",
+      "formula": "c1X1 +c2X2 +· · ·+ctXt",
+      "contexto": "olynomial f ∈R is written as a finite sum of terms f = c1X1 +c2X2 +· · ·+ctXt, where c1, . . . , ct are coeﬃcients and X1, . .",
+      "pagina": 0
+    },
+    {
+      "descripcion": "f",
+      "formula": "c1X1+c2X2+· · ·+ctXt are ordered w.r.t. >",
+      "contexto": "the order. Then the monomials of all polynomials f = c1X1+c2X2+· · ·+ctXt are ordered w.r.t. >, such that X1 > X2 > · · · > Xt, where lm(f) = X1",
+      "pagina": 0
+    },
+    {
+      "descripcion": "z",
+      "formula": "¬a →z + a + 1",
+      "contexto": ". This is shown below. Note that in F2k, −1 = +1. z = ¬a →z + a + 1 (mod 2) z = a ∧b →z + a · b (mod 2) z = a ∨b →z +",
+      "pagina": 0
+    },
+    {
+      "descripcion": "z",
+      "formula": "a ∧b →z + a · b",
+      "contexto": "e that in F2k, −1 = +1. z = ¬a →z + a + 1 (mod 2) z = a ∧b →z + a · b (mod 2) z = a ∨b →z + a + b + a · b (mod 2) z = a",
+      "pagina": 0
+    },
+    {
+      "descripcion": "z",
+      "formula": "a ∨b →z + a + b + a · b",
+      "contexto": "¬a →z + a + 1 (mod 2) z = a ∧b →z + a · b (mod 2) z = a ∨b →z + a + b + a · b (mod 2) z = a ⊕b →z + a + b (mod 2) (1) Definition",
+      "pagina": 0
+    },
+    {
+      "descripcion": "z",
+      "formula": "a ⊕b →z + a + b",
+      "contexto": "a · b (mod 2) z = a ∨b →z + a + b + a · b (mod 2) z = a ⊕b →z + a + b (mod 2) (1) Definition 3.1 (Ideal of polynomials).",
+      "pagina": 0
+    },
+    {
+      "descripcion": "fi",
+      "formula": "hi ∈Fq[x1",
+      "contexto": "ted by F is, J = ⟨f1, . . . , fs⟩= { s  i=1 hi · fi : hi ∈Fq[x1, . . . , xn]}. The polynomials f1, . . . , fs for",
+      "pagina": 0
+    },
+    {
+      "descripcion": "fs",
+      "formula": "0. This zero set is called the variety. It depends not just",
+      "contexto": "system of polynomial equations f1 = f2 = · · · = fs = 0. This zero set is called the variety. It depends not just on the given set of polynomials but rather on the",
+      "pagina": 0
+    },
+    {
+      "descripcion": "follows",
+      "formula": "Definition 3.2 (Variety of an ideal). Given a set of polynomials F = {f1",
+      "contexto": "by V(J) = V(f1, . . . , fs), and it is defined as follows: Definition 3.2 (Variety of an ideal). Given a set of polynomials F = {f1, . . . , fs} in Fq[x1, . . . , xn], their variety",
+      "pagina": 0
+    },
+    {
+      "descripcion": "Nullstellensatz",
+      "formula": "To ascertain whether V (J) = ∅",
+      "contexto": "ment of a variety, Fn q \\ V(J), by V(J). The Weak Nullstellensatz: To ascertain whether V (J) = ∅, we employ the Weak Nullstellensatz over Fq, for",
+      "pagina": 0
+    },
+    {
+      "descripcion": "concepts",
+      "formula": "V (J1 + J2) = V (J1) ∩V (J2)",
+      "contexto": ": 1 ≤i ≤s, 1 ≤j ≤r⟩ Ideals and varieties are dual concepts: V (J1 + J2) = V (J1) ∩V (J2), and V (J1 · J2) = V (J1) ∪V (J2). Moreover, if J",
+      "pagina": 0
+    },
+    {
+      "descripcion": "q",
+      "formula": "α. Therefore",
+      "contexto": "⊆J2 then V (J1) ⊇V (J2). For all elements α ∈Fq, αq = α. Therefore, the polynomial xq −x van- ishes everywhere in Fq",
+      "pagina": 0
+    },
+    {
+      "descripcion": "Ideals",
+      "formula": "An ideal may have many diﬀerent sets of generators:",
+      "contexto": "ute a Gr¨obner basis of J + J0. Gr¨obner Basis of Ideals: An ideal may have many diﬀerent sets of generators: J = ⟨f1, . . . , fs⟩= · · · = ⟨g1, . . . , gt⟩. G",
+      "pagina": 0
+    }
+  ],
+  "num_paginas": 28,
+  "num_referencias": 45,
+  "fecha_extraccion": "2026-01-16T17:24:19.925273",
+  "relevancia_sintesis_parcial": 0.625,
+  "relevancia_groebner": 0.75,
+  "relevancia_campos_finitos": 0.2857142857142857,
+  "contribuciones_principales": [
+    "We address the problem of rectification of buggy finite field arithmetic circuits.",
+    "scalable, we further show how to exploit the topological structure of the given circuit to improve this computation.",
+    "is complete, as it can always compute a single-fix rectification function, if one exists.",
+    "requires that verification be performed to detect the presence of a bug.",
+    "checks for each net xi ∈X if single-fix rectification is feasible, and if so, computes a rec- tification function xi = U(XP I).",
+    "easily scales to 32-bit circuits.",
+    "can rectify up to 64-bit circuits.",
+    "We also performed experiments where we apply Theorem 5.",
+    "we are working on term ordering heuristics so that our approach can perform eﬃciently in both cases.",
+    "as against SAT-based approaches."
+  ],
+  "limitaciones": [
+    "of Our Approach: We also performed experiments where we apply Theorem 5.",
+    "of our approach are also ana- lyzed.",
+    "be canceled) by the leading term of any polynomial fi in F.",
+    "pair those polynomials fi, fj (Algorithm 1, line 4) whose leading monomials are relatively prime, as they do not produce any new information in the basis."
+  ],
+  "trabajo_futuro": [
+    "first prove the if case of the theorem.",
+    "prove the only if direction of the proof.",
+    "be 1, and in p′′ xi will be 0.",
+    "either evaluate to 0 or 1 for the assignment a to the primary inputs.",
+    "not rectify the circuit."
+  ]
+}

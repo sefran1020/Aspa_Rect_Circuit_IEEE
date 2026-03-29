@@ -1,0 +1,3 @@
+circuit,category,n_bits,search_space,n_runs,n_successful,mean_total,std_total,ci95_total,median_total,min_total,max_total,cv_total,mean_verify,std_verify,mean_synthesis,std_synthesis,mean_error_rate,mean_terms
+c17,iscas85,5,2^{5},3,3,0.000535,0.000108,0.000268,0.000596,0.000410,0.000598,0.2018,0.000024,0.000009,0.000480,0.000098,0.937500,11.0
+c432,iscas85,8,2^{8},3,3,0.132297,0.071237,0.176977,0.095970,0.086547,0.214375,0.5385,0.000281,0.000013,0.131613,0.071210,0.562500,6.0

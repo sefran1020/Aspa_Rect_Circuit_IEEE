@@ -1,0 +1,16 @@
+circuit,category,n_bits,search_space,run,n_errors,error_rate,n_terms,t_verify,t_synthesis,t_total,success,mem_mb
+Mult_8x8_SA0,fault_models,16,2^{16},1,25015,0.250150,278,0.281290,0.007559,0.288849,true,371.2
+Mult_8x8_SA0,fault_models,16,2^{16},2,24831,0.248310,282,0.266648,0.006883,0.273531,true,371.2
+Mult_8x8_SA0,fault_models,16,2^{16},3,24881,0.248810,270,0.277590,0.007554,0.285144,true,371.2
+Mult_8x8_SA1,fault_models,16,2^{16},1,75040,0.750400,406,0.608380,0.009952,0.618332,true,393.4
+Mult_8x8_SA1,fault_models,16,2^{16},2,75003,0.750030,423,0.599472,0.012115,0.611587,true,393.4
+Mult_8x8_SA1,fault_models,16,2^{16},3,74942,0.749420,404,0.591933,0.010445,0.602378,true,393.4
+Mult_8x8_gate_sub_OR,fault_models,16,2^{16},1,49818,0.498180,368,0.431921,0.008814,0.440735,true,393.4
+Mult_8x8_gate_sub_OR,fault_models,16,2^{16},2,49722,0.497220,366,0.433559,0.008749,0.442308,true,393.4
+Mult_8x8_gate_sub_OR,fault_models,16,2^{16},3,50262,0.502620,383,0.447276,0.008928,0.456204,true,393.4
+Mult_8x8_gate_sub_XOR,fault_models,16,2^{16},1,74891,0.748910,423,0.620003,0.010837,0.630840,true,393.5
+Mult_8x8_gate_sub_XOR,fault_models,16,2^{16},2,74926,0.749260,423,0.621725,0.010742,0.632467,true,393.5
+Mult_8x8_gate_sub_XOR,fault_models,16,2^{16},3,75161,0.751610,424,0.626080,0.011264,0.637344,true,393.5
+Mult_8x8_gate_sub_NAND,fault_models,16,2^{16},1,100000,1.000000,417,0.825040,0.010475,0.835515,true,397.2
+Mult_8x8_gate_sub_NAND,fault_models,16,2^{16},2,100000,1.000000,419,0.741991,0.010735,0.752726,true,397.2
+Mult_8x8_gate_sub_NAND,fault_models,16,2^{16},3,100000,1.000000,412,0.754165,0.010738,0.764903,true,397.2

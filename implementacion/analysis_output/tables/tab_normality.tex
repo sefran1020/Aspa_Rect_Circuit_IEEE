@@ -1,0 +1,36 @@
+\begin{table}[t]
+\centering
+\caption{Test de normalidad Shapiro-Wilk ($\alpha=0.05$)}
+\label{tab:normality}
+\small
+\begin{tabular}{llrrrl}
+\toprule
+Circuito & Cat. & $W_{total}$ & $p_{total}$ & $W_{synth}$ & Normal \\
+\midrule
+Adder_8bit & Adders & 0.2508 & 0.0000 & 0.2969 & No \\
+Adder_12bit & Adders & 0.9011 & 0.0090 & 0.9817 & No \\
+GF2^4 & Galois & 0.5438 & 0.0000 & 0.4365 & No \\
+GF2^8 & Galois & 0.9546 & 0.2244 & 0.9541 & Sí \\
+c17 & ISCAS' & 0.7319 & 0.0000 & 0.7333 & No \\
+c432 & ISCAS' & 0.8599 & 0.0010 & 0.8582 & No \\
+c6288 & ISCAS' & 0.4070 & 0.0000 & 0.9648 & No \\
+c1908 & ISCAS' & 0.9683 & 0.4933 & 0.8242 & Sí \\
+c1355 & ISCAS' & 0.4651 & 0.0000 & 0.4912 & No \\
+c499 & ISCAS' & 0.8825 & 0.0032 & 0.9054 & No \\
+c880 & ISCAS' & 0.9069 & 0.0124 & 0.7845 & No \\
+Mult_8x8 & Multip & 0.8426 & 0.0004 & 0.8927 & No \\
+Mult_16x16 & Multip & 0.3135 & 0.0000 & 0.9168 & No \\
+Mult_32x32 & Multip & 0.8339 & 0.0003 & 0.9811 & No \\
+Mult_40x40 & Multip & 0.4416 & 0.0000 & 0.9737 & No \\
+Mult_48x48 & Multip & 0.4190 & 0.0000 & 0.7244 & No \\
+Mult_56x56 & Multip & 0.5298 & 0.0000 & 0.8508 & No \\
+Mult_64x64 & Multip & 0.3642 & 0.0000 & 0.8408 & No \\
+Mult_80x80 & Multip & 0.6464 & 0.0000 & 0.6244 & No \\
+Mult_96x96 & Multip & 0.6909 & 0.0000 & 0.5240 & No \\
+Mult_112x112 & Multip & 0.7578 & 0.0000 & 0.5946 & No \\
+Mult_128x128 & Multip & 0.7385 & 0.0000 & 0.5303 & No \\
+Mult_256x256 & Multip & 0.8955 & 0.0065 & 0.5555 & No \\
+Mult_512x512 & Multip & 0.9417 & 0.1008 & 0.9104 & Sí \\
+\bottomrule
+\end{tabular}
+\end{table}

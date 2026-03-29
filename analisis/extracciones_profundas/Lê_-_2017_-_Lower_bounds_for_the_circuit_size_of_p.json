@@ -1,0 +1,549 @@
+{
+  "filename": "Lê - 2017 - Lower bounds for the circuit size of partially homogeneous polynomials.pdf",
+  "titulo": "Lower bounds for the circuit size of partially homogeneous polynomials",
+  "autores": [
+    "Lê"
+  ],
+  "año": 2017,
+  "abstract": ". In this paper we associate to each multivariate polynomial f that is homogeneous relative to a subset of its variables a series of poly- nomial families Pλ(f) of m-tuples of homogeneous polynomials of equal degree such that the circuit size of any member in Pλ(f) is bounded from above by the circuit size of f. This provides a method for obtaining lower bounds for the circuit size of f by proving (s, r)-(weak) elusiveness of the polynomial mapping associated with Pλ(f). We discuss some alge- braic methods for proving the (s, r)-(weak) elusiveness. We also improve estimates in the normal homogeneous-form of an arithmetic circuit ob- tained by Raz in [12] which results in better lower bounds for circuit size (Lemma 6.7, Remark 6.8). Our methods yield non-trivial lower bound for the circuit size of several classes of multivariate homogeneous polynomials (Corollary 6.9, Example 6.10). To my Teacher Anatoly Timofeevich Fomenko Contents 1. Preface 2 2. Introduction 2 3. Normal form of arithmetic circuit and their universal circuit-graph 4 4. (s, r)-weakly elusive polynomial mappings 8 5. How to prove the (s, r)-weak elusiveness 10 5.1. Hilbert functions and (s, r)-weak elusiveness 11 5.2. (s, r)-weakly elusive subsets and (s, r)-weakly elusive polynomial mappings 14 6. Applications 17 6.1. Polynomial families of m-tuples of homogeneous polynomials associated with a partially homogeneous polynomial 17 6.2. An approach for obtaining lower bounds for the circuit size of the permanent 23 Acknowledgements 24 References 24 2010 Mathematics Subject Classification. Primary 03D15, 68Q17, 13P25. H.V.L. is supported by RVO: 67985840. 1",
+  "keywords": [],
+  "introduccion": "2 3. Normal form of arithmetic circuit and their universal circuit-graph 4 4. (s, r)-weakly elusive polynomial mappings 8",
+  "trabajos_relacionados": "",
+  "metodologia": "",
+  "resultados": "",
+  "conclusiones": "",
+  "definiciones": [],
+  "teoremas": [
+    {
+      "tipo": "Theorem",
+      "numero": "3.5",
+      "enunciado": ") as well as an improved version of the Rax existence of a universal circuit-graph (",
+      "hipotesis": [],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [
+        "circuit"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "3.6",
+      "enunciado": ") in the form that is needed in Proposition 4.4, Corollary 4.6 and",
+      "hipotesis": [],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "3.5",
+      "enunciado": ") and a version of the Raz theorem on the existence of a universal circuit-graph (",
+      "hipotesis": [],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [
+        "circuit"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "3.6",
+      "enunciado": "). These results are needed in Proposition 4.4, Corollary 4.6 that relate the (s, r)-weak elusiveness with a lower bound for the circuit size of an arithmetic circuit. This results in a better estimate on the circuit size than that of Raz, see",
+      "hipotesis": [],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [
+        "circuit"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "3.5",
+      "enunciado": "(cf. [12, Proposition 2.3]) Let Φ be an arithmetic circuit of size s that computes an m-tuple P of homogeneous polynomials g1, · · · , gm ∈ Polr hom(Fn) where r ≥1. Then there exists an arithmetic circuit Ψ for the polynomials g1, · · · , gm such that Ψ is in a normal homogeneous form with N(Ψ) < 16s(r + 1)2 + 5m + 4n.",
+      "hipotesis": [
+        "Let Φ be an arithmetic circuit of size s that computes an m-tuple P of homogeneous polynomials g1, · · · , gm ∈ Polr hom(Fn) where r ≥1."
+      ],
+      "conclusion": "Then there exists an arithmetic circuit Ψ for the polynomials g1, · · · , gm such that Ψ is in a normal homogeneous form with N(Ψ) < 16s(r + 1)2 + 5m + 4n.",
+      "prueba": "Theorem 3.5 is almost identical with [12, Proposition 2.3] except that Raz assumed that m = n. The proof presented here uses the Raz",
+      "conceptos": [
+        "polynomial",
+        "circuit"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "3.5",
+      "enunciado": "We shall write the proof of Theorem 3.5 in detail, since it will be needed for the proof of",
+      "hipotesis": [],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "3.5",
+      "enunciado": "by duplicating q-times any sum-gate of out-degree q > 1. The resultant Φ7 may have large circuit size, since we do not have a control over the number of edges outgoing from product-gate. Thus we are restrict ourself with the following estimate N(Φ7) ≤3N(Φ6) ≤2(Size(Φ6) + n + m) ≤8 Size(Φ2) + 5m + 4n. Taking into account (3.1), this completes the",
+      "hipotesis": [],
+      "conclusion": "",
+      "prueba": "of Theorem 3.5. □ Theorem 3.6. cf. [12, Proposition 2.8] Assume that a quadruple (s, r, n, m) satisfies n, m ≤s, 1 ≤r. Then there is a circuit-graph Gs,r,n,m, in a normal- homogeneous form that is universal for n-inputs and m-outputs circuits of size s that computes homogeneous polynomials of degree r, in the following sense. Let F be a field. Assume that a m-tuple P := (g1, · · · , gm) ∈(Polr hom(Fn))m is of circuit size s. Then there exists an arithmetic circuit Ψ that computes P such that GΨ = Gs,r,n,m. Furthermore, the number of the edges leading to the sum-gates in Gs,r,n,m is less than 256 · s2(r + 2)6. Proof.",
+      "conceptos": [
+        "circuit"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "3.6",
+      "enunciado": "diﬀers from Proposition 2.8 in [12] only in two instances. Firstly, Raz assumed that m = n. Secondly, we have an estimate on the number of the edges leading to the sum-gates in Gs,r,n,m. This estimate, combined with Remark 3.7 below, yields a better lower bound for the circuit size of partially homogeneous polynomials in considerations, see Remark 6.8. The idea of the",
+      "hipotesis": [
+        "assumed that m = n."
+      ],
+      "conclusion": "we have an estimate on the number of the edges leading to the sum-gates in Gs,r,n,m.",
+      "prueba": "of Theorem 3.6, due to Raz [12], is to produce a circuit-graph Gs,r,n,m with suﬃcient nodes and edges so that the circuit- graph of any normal-homogeneous circuit Φ computing P can be embedded into Gs,r,n,m. Set N := N(s, r, n, m) = 16 s(r + 1)2 + 5m + 4n. The circuit-graph Gs,r,n,m is constructed based on",
+      "conceptos": [
+        "polynomial",
+        "circuit"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "3.5",
+      "enunciado": "as follows. First we describe how to partition the nodes of Gs,r,n,m into 2r levels. • The level-1 contains n input-gates, and the last level-2r contains m output-gates. • For every i ∈{2, ..., r}, the level-2i contains N sum-gates of syntactic- degree i. • For every i ∈{2, ..., r}, the level-(2i −1) contains product-gates of syntactic-degree i. • Every product-gate in level-(2i −1) is assigned a type j ∈[1, i −1]. • For each pair (i, j) such that 1 ≤j ≤i −1 ≤r −1 there are exactly N product-gates of syntactic degree i and of type j. Now describe the edges of the circuit-graph Gs,r,n,m. First we connect each sum-gate in level-(2i) with all product-gates in level-(2i −1). Then we connect each product-gate of type j in level-(2i −1) with one sum-gate in level-(2j) and with one sum-gate in level-(2i −2j) inductively using an 8 H ˆONG VˆAN LˆE ordering the set {(i, j)| 1 ≤j ≤i −1 ≤r −1}, such that the out-degree of every sum-gate is at most 1. Clearly the constructed circuit-graph Gs,r,n,m is in a normal-homogeneous form. Let P := (g1, · · · , gm) ∈(Polr hom(Fn))m have a circuit size s and Ψ an arithmetic circuit in normal homogeneous form that computes P as de- scribed in the",
+      "hipotesis": [],
+      "conclusion": "Then we connect each product-gate of type j in level-(2i −1) with one sum-gate in level-(2j) and with one sum-gate in level-(2i −2j) inductively using an 8 H ˆONG VˆAN LˆE ordering the set {(i, j)| 1 ≤j ≤i −1 ≤r −1}, such that the out-degree of every sum-gate is at most 1.",
+      "prueba": "in Theorem 3.5; in particular Size(P) ≤16 s(r + 1)2 + 5m + 4n. We will show how to embed GΨ into Gs,r,n,m. Since N(Ψ) ≤N = N(s, r, m, n), we can embed all the product-gates of syntactic degree i and of type j of the circuit graph GΨ into the product- gates of type j in level (2i −1) of Gs,r,n,m. Since the in-degree of each product-gate in Ψ as well as in Gs,r,n,m is two, we embed all the sum-gates of Ψ into the sum-gate of Gs,r,n,m so that the edges leading to the product- gates in Ψ are also edges leading to the product-gates in Gs,r,n,m. Since each sum-gate in level-(2i) is connected with each product-gate in level-(2i −1) the edges leading to the sum-gates in Ψ can be embedded into the edges leading to the sum-gates in Gs,r,n,m. This completes the proof of the first assertion of",
+      "conceptos": [
+        "circuit",
+        "ring"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "3.6",
+      "enunciado": "To prove the last assertion of Theorem 3.6 we note that for i ∈[1, r] there are at most (r −1)N product-gates on level-(2i −1) and there are exactly N sum-gates on level-(2i) of the universal circuit-graph Gs,r,n,m. Hence the total number of the edges leading to the sum-gates in Gs,r,n,m is at most r · (r −1)N · N < 256 s2(r + 2)6. This completes the",
+      "hipotesis": [],
+      "conclusion": "Hence the total number of the edges leading to the sum-gates in Gs,r,n,m is at most r · (r −1)N · N < 256 s2(r + 2)6.",
+      "prueba": "of Theorem 3.6. □ Remark 3.7. ([12, 3.2]) Assume that Φ is a normal homogeneous arithmetic circuit that computes a m-tuple P ∈(Polr hom(Fn)m). Then there is an arithmetic circuit Ψ of the same circuit-graph as Φ that computes P such that the label of any edge leading to a product-gate in Ψ is 1. 4. (s, r)-weakly elusive polynomial mappings In this section we introduce the notion of an (s, r)-weakly elusive poly- nomial mapping (Definition 4.1), which is slightly weaker than the notion of an (s, r)-elusive polynomial mapping introduced by Raz (Example 4.2), see also Remark 5.9 in Section 3 for motivation. Then we show how this notion is useful for obtaining lower bounds for the circuit size of elements in a polynomial family of m-tuples of homogeneous polynomials (Proposi- tion 4.4,",
+      "conceptos": [
+        "circuit"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "3.6",
+      "enunciado": ", the universal circuit- graph GL,r,n,m has at most s0 edges leading to the sum-gates. We label these edges with y1, · · · , y¯s, where ¯s ≤s0. We label the other edges of GL,r,n,m with the field element 1, see Remark 3.7. Now we define ΓG to be the polynomial mapping in the variables y1, · · · , ys such that ΓG(α1, · · · , αs) = (g1, · · · , gm) 10 H ˆONG VˆAN LˆE where (g1, · · · , gm) are the m output-gates of the circuit ΦGL,r,n,m obtained from GL,r,n,m by replacing the label yi with the field element αi ∈F for all i ∈[1, ¯s]. In particular, ΓG depends only on ¯s variables.",
+      "hipotesis": [],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [
+        "polynomial",
+        "circuit",
+        "field"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "3.6",
+      "enunciado": ", there exists α ∈Fs such that f(λ) = ΓG(α). This proves (4.1) and completes the",
+      "hipotesis": [],
+      "conclusion": "",
+      "prueba": "of Proposition 4.4. □ Corollary 4.6. Let Pλ ∈(Polr hom(Fn))m, λ ∈Fk, be a polynomial fam- ily of m-tuples of homogeneous polynomials of degree r and f : Fk → (Polr hom(Fn))m its associated polynomial mapping. Assume that f is (s, 2r− 1)-weakly elusive. Then Pλ has a member with circuit size greater than or equal √s 16(r+2)3 .",
+      "conceptos": [],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "5.12",
+      "enunciado": "Assume that s ≤m −1 and (5.15) n + p −1 p  ≥m s+r−1 r  m −s . If char(F) = 0 or p ≤char(F) −1, then the image of almost every (i.e., except a subset of codimension at least 1) homogeneous polynomial mapping P ∈Polp hom(Fn, Fm) contains a k-tuple of points in Fm that is (s, r)-weakly elusive, where k = n+p−1 p  .",
+      "hipotesis": [
+        "Assume that s ≤m −1 and (5.",
+        "If char(F) = 0 or p ≤char(F) −1, then the image of almost every (i."
+      ],
+      "conclusion": "then the image of almost every (i.",
+      "prueba": "Assume that char(F) = 0 or p ≤char(F) −1. In [8, Corollary 2.8] we provided a linear isomorphism Ip n,m : Polp hom(Fn, Fm) →Fm·b(n+p−1,p), using the interpolation formula [8,",
+      "conceptos": [
+        "polynomial"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "5.12",
+      "enunciado": ", it suﬃces to show that almost every (up to a subset of codimension at least 1) tuple Sn,p,m of n+p−1 p  points in Fm is (s, r)-weakly elusive, if (5.15) holds. We note that (5.16) dim[(Polr hom(Fs)∗)m × (Fs)k] ≤m s + r −1 r  + k · s. The equality in (5.16) holds if char(F) = 0 or r ≤char(F) −1. Since the evaluation mapping Evr s,m,k is bi-homogeneous of degree (1, r), we derive from (5.16) that the image of the evaluation map Evk s,r,m is a subset of codimension at least 1, if we have (5.17) m s + r −1 r  + k · s ≤mk. Now assume that (5.15) holds. Then for k = n+p−1 p  , the condition (5.17) holds. Hence, almost every (except a subset of codimension at least 1) point Sn,p,m ∈Fm·(n+p−1,p) lies outside the image of the evaluation map Evk s,r,m, or equivalently, by",
+      "hipotesis": [
+        "if (5.",
+        "if char(F) = 0 or r ≤char(F) −1.",
+        "if we have (5.",
+        "assume that (5."
+      ],
+      "conclusion": "we have (5.",
+      "prueba": "",
+      "conceptos": [],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "5.12",
+      "enunciado": "□ 6. Applications In this section we introduce the notion of a multivariate polynomial that is homogeneous relative to a subset of its variables (Definition 6.1, Example 6.2). We associate with each polynomial ˜f that is homogeneous relative to a subset of its variables a series of natural polynomial families of m-tuples of homogeneous polynomials, whose circuit size is bounded from above by the circuit size of ˜f (",
+      "hipotesis": [],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [
+        "polynomial",
+        "circuit"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "5.12",
+      "enunciado": "implies that, if char(F) = 0 or p ≤char(F) −1, almost all polynomial ˜f in Polp hom(F⟨X⟩, Polq hom(F⟨Y ⟩)) is (s, 2q −1)-elusive, and hence, by",
+      "hipotesis": [],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [
+        "polynomial"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "5.12",
+      "enunciado": "implies that, the validity of (6.13) implies the density of ho- mogeneous polynomials in Pern,t(Y, Z) that have the circuit size at least √s/(16 (n−t+2)3) since their associated polynomial mappings are (s, n−t)- elusive. This proves",
+      "hipotesis": [],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [
+        "polynomial",
+        "circuit"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Lemma",
+      "numero": "6.7",
+      "enunciado": ", Remark 6.8). Our methods yield non-trivial lower bound for the circuit size of several classes of multivariate homogeneous polynomials (",
+      "hipotesis": [],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [
+        "polynomial",
+        "circuit"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Lemma",
+      "numero": "6.7",
+      "enunciado": "Lemma 6.7 is an improvement of a previous result by Raz, see Remark 6.8. In section 4 we relate the notion of (weakly)-elusive polynomial mappings with the circuit size of a polynomial family of m-tuples of homogeneous polynomials of equal degree (",
+      "hipotesis": [],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [
+        "polynomial",
+        "circuit"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Lemma",
+      "numero": "4.5",
+      "enunciado": "(cf. [12, Proposition 3.2]) ΓG is a homogeneous polynomial mapping of degree 2r −1.",
+      "hipotesis": [],
+      "conclusion": "",
+      "prueba": "We apply the argument in the Raz proof of [12, Proposition 3.2], which is a special case of",
+      "conceptos": [
+        "polynomial"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Lemma",
+      "numero": "4.5",
+      "enunciado": "with m = n. For a node v ∈GL,r,n,m denote the polynomial gv ∈F[z1, · · · , zn, y1, · · · , ys] that is computed by the node v and is regarded as polynomial in [z1, · · · , zn] with coeﬃcients in F[y1, · · · , ys]. If v is a product-gate, with children v1, v2 (that are sum- gates), then, by induction, the coeﬃcients in the polynomials gv1, gv2 are homogeneous polynomials of degree 2rv1 −1, 2rv2 −1, respectively, (in the labels y1, · · · , ys). By Remark 3.7 (v1, v) and (v2, v) are labelled by 1, the coeﬃcients in the polynomial gv are homogeneous polynomials of degree 2rv1 −1 + 2rv2 −1 = 2rv −2 (in the labels y1, · · · , ys). If v is a sum-gate, then, by induction, the coeﬃcients in the polynomial gu, for every child u of v, are homogeneous polynomials of degree 2ru −2 = 2rv −2 (in the labels y1, · · · , ys). Since the edge (u, v) is labelled by an element of {y1, · · · , ys}, the coeﬃcients in the polynomial gv are homogeneous polynomials of degree 2rv −1 (in the labels y1, · · · , ys). □ By the assumption of",
+      "hipotesis": [
+        "If v is a product-gate, with children v1, v2 (that are sum- gates), then, by induction, the coeﬃcients in the polynomials gv1, gv2 are homogeneous polynomials of degree 2rv1 −1, 2rv2 −1, respectively, (in the labels y1, · · · , ys).",
+        "If v is a sum-gate, then, by induction, the coeﬃcients in the polynomial gu, for every child u of v, are homogeneous polynomials of degree 2ru −2 = 2rv −2 (in the labels y1, · · · , ys)."
+      ],
+      "conclusion": "then, by induction, the coeﬃcients in the polynomials gv1, gv2 are homogeneous polynomials of degree 2rv1 −1, 2rv2 −1, respectively, (in the labels y1, · · · , ys).",
+      "prueba": "",
+      "conceptos": [
+        "polynomial"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Lemma",
+      "numero": "5.5",
+      "enunciado": "Let f be a homogeneous polynomial mapping from Fn to Fm. Assume that there exists a subspace L ⊂Pold hom(Fm) such that ker f ∗∩L = 0. Then hf(d) ≥dim L.",
+      "hipotesis": [
+        "Let f be a homogeneous polynomial mapping from Fn to Fm.",
+        "Assume that there exists a subspace L ⊂Pold hom(Fm) such that ker f ∗∩L = 0."
+      ],
+      "conclusion": "Then hf(d) ≥dim L.",
+      "prueba": "As we have observed above, hf(d) = dim f ∗(Pold hom(Fm)) ≥dim f ∗(L) = dim L. The last equality holds since ker f ∗∩L = 0. This proves",
+      "conceptos": [
+        "polynomial"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Lemma",
+      "numero": "5.5",
+      "enunciado": "□ Example 5.6. As an application of Corollary 5.3 and",
+      "hipotesis": [],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [],
+      "pagina": 0
+    },
+    {
+      "tipo": "Lemma",
+      "numero": "5.5",
+      "enunciado": "we shall explain Raz’s proof of (s, d)-elusiveness of functions constructed in [12,",
+      "hipotesis": [],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [],
+      "pagina": 0
+    },
+    {
+      "tipo": "Lemma",
+      "numero": "4.1",
+      "enunciado": "]. For an integer k, denote by [k] the set {1, · · · , k}. Let m = n2. We identify the set [m] with [n] × [n] by the lexicographic order. Let 1 ≤d ≤(log2 n)/100 be an integer. Let d′ = 5d. Let X = {xi,j}i∈[d′],j∈[n] be a set of n · d′ input variables. For every (a, b) ∈[n] × [n] = [m], define a polynomial f(a,b)(x1,1, · · · , xd′,n) = Πi∈[d′]xi,a+i·b where the sum a + i · b is taken modulo n. Let f = (f(1,1), f(1,2), · · · , f(n,n)). Raz proved that the polynomial mapping f : Fn·d′ →Fm is (s, d)-elusive, where s = ⌊n1+1/(2d)⌋. In his",
+      "hipotesis": [
+        "Let m = n2.",
+        "ify the set [m] with [n] × [n] by the lexicographic order.",
+        "Let 1 ≤d ≤(log2 n)/100 be an integer.",
+        "Let d′ = 5d.",
+        "Let X = {xi,j}i∈[d′],j∈[n] be a set of n · d′ input variables.",
+        "Let f = (f(1,1), f(1,2), · · · , f(n,n))."
+      ],
+      "conclusion": "",
+      "prueba": "Raz introduced the notion of a retrievable monomial in Polr hom(Fm), or equivalently, a retrievable subset Q ⊂[n] × [n] of size r. We define a map R : 2[n]×[n] →F[x1,1, · · · xd′,n] as follows R(Q) = fQ := Π(a,b)∈Qfa,b = Π(a,b)∈QΠi∈[d′]xi,a+ib. Let mQ denote the monomial Π(a,b)∈Qx(a,b) ∈Polr hom(Fm). Then R(Q) = f ∗(mQ). A subset Q ⊂[n] × [n] is called retrievable, if R−1(R(Q)) = Q, or equivalently (f ∗)−1(f ∗(mQ)) = mQ. Raz proved the following Claim R [12, Claim 4.2] The set of retrievable monomials mQ of degree r = ⌊n1−1/(2d)⌋is at least a half of the set of all monomials in Polr hom(Fm). Now let L ⊂Polr hom(Fm) be generated by retrievable monomials Q of degree r = ⌊n1−1/(2d)⌋. It is not hard to see that ker f ∗∩L = 0 [12, Claim 4.4]. Consequently,",
+      "conceptos": [
+        "polynomial"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Lemma",
+      "numero": "5.5",
+      "enunciado": "and Claim R yield (5.8) hf(r) ≥dim L ≥1 2 m r  . 14 H ˆONG VˆAN LˆE Furthermore, Raz get the following estimates (5.9) 1 2 m r  ≥sr > rd + s rd  . Using (5.8), (5.9) and",
+      "hipotesis": [],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [],
+      "pagina": 0
+    },
+    {
+      "tipo": "Lemma",
+      "numero": "2.4",
+      "enunciado": "]) A tuple Sk ∈(Fm)k of k points in Fm is (s, r)-weakly elusive, if and only if Sk does not belong to the image of the evaluation map Evr s,m,k : (Polr hom(Fs)∗)m × (Fs)k →Fmk, (5.10) [( ˜f ∗ 1 , · · · , ˜f ∗ m), (a1, · · · , ak)] 7→( ˜f ∗ 1 (a1), · · · , ˜f ∗ m(ak)).",
+      "hipotesis": [
+        "if and only if Sk does not belong to the image of the evaluation map Evr s,m,k : (Polr hom(Fs)∗)m × (Fs)k →Fmk, (5."
+      ],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [],
+      "pagina": 0
+    },
+    {
+      "tipo": "Lemma",
+      "numero": "2.4",
+      "enunciado": "], so we omit its proof. (Note that we use here a notation for the evaluation mapping Evr s,m,k which seems better than the notation Evk r,s,m in [8].) Remark 5.9. Our introduction of the notion of weakly elusive functions is motivated by the fact that the evaluation map Evr s,m,k in",
+      "hipotesis": [],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [],
+      "pagina": 0
+    },
+    {
+      "tipo": "Lemma",
+      "numero": "6.7",
+      "enunciado": "(cf [12, Corollary 3.8]) Let 1 ≤r ≤n ≤s and m = n· n+r−1 r  be integers. Let f : Fn →Fm be a polynomial mapping. If f is (s, 2r −1)- weakly elusive, then the circuit size of the polynomial ˜f defined by (6.8) and (6.7) is at least √s 80·(r+2)3 . 22 H ˆONG VˆAN LˆE Remark 6.8.",
+      "hipotesis": [
+        "Let 1 ≤r ≤n ≤s and m = n· n+r−1 r  be integers.",
+        "Let f : Fn →Fm be a polynomial mapping.",
+        "If f is (s, 2r −1)- weakly elusive, then the circuit size of the polynomial ˜f defined by (6."
+      ],
+      "conclusion": "then the circuit size of the polynomial ˜f defined by (6.",
+      "prueba": "",
+      "conceptos": [
+        "polynomial",
+        "circuit"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Lemma",
+      "numero": "6.7",
+      "enunciado": "is an improvement of [12, Corollary 3.8], which, under the assumption of",
+      "hipotesis": [],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [],
+      "pagina": 0
+    }
+  ],
+  "algoritmos": [],
+  "formulas_clave": [
+    {
+      "descripcion": "arXiv",
+      "formula": "1302.3360v6 [cs.CC] 16 Mar 2015",
+      "contexto": "arXiv:1302.3360v6 [cs.CC] 16 Mar 2015 LOWER BOUNDS FOR THE CIRCUIT SIZE OF PARTIALLY HO",
+      "pagina": 0
+    },
+    {
+      "descripcion": "RVO",
+      "formula": "67985840.",
+      "contexto": "imary 03D15, 68Q17, 13P25. H.V.L. is supported by RVO: 67985840. 1 2 H ˆONG VˆAN LˆE 1. Preface I had a fortune",
+      "pagina": 0
+    },
+    {
+      "descripcion": "F",
+      "formula": "R or F = C.",
+      "contexto": "showing the eﬀectiveness of his method for fields F = R or F = C. In this paper we develop Raz’s ideas in a somewha",
+      "pagina": 0
+    },
+    {
+      "descripcion": "m",
+      "formula": "1 then we ab-",
+      "contexto": "olynomial mappings) of degree r from Fn to Fm. If m = 1 then we ab- breviate Polr(Fn, F) as Polr(Fn)∗. Clearly, there",
+      "pagina": 0
+    },
+    {
+      "descripcion": "types",
+      "formula": "an input-gate is a",
+      "contexto": "d acyclic graph whose nodes are divided into four types: an input-gate is a node of in-degree 0 labelled with an input variab",
+      "pagina": 0
+    },
+    {
+      "descripcion": "G",
+      "formula": "GΦ and every",
+      "contexto": "neous, iﬀfor every arithmetic circuit Φ such that G = GΦ and every gate v in Φ, the polynomial computed by the gate",
+      "pagina": 0
+    },
+    {
+      "descripcion": "m",
+      "formula": "n. The proof presented here uses the Raz algorithm",
+      "contexto": "12, Proposition 2.3] except that Raz assumed that m = n. The proof presented here uses the Raz algorithm in the proof of [12, Proposition 2.3]. The Raz al",
+      "pagina": 0
+    },
+    {
+      "descripcion": "m",
+      "formula": "n. Secondly",
+      "contexto": "only in two instances. Firstly, Raz assumed that m = n. Secondly, we have an estimate on the number of the edges l",
+      "pagina": 0
+    },
+    {
+      "descripcion": "f",
+      "formula": "Fn →Fm is (s + 1",
+      "contexto": "on the aﬃne hyper-surface x1 = 1 in Rm+1. (3) If f : Fn →Fm is (s + 1, r)-weakly elusive, then f is (s, r)-elusive. The",
+      "pagina": 0
+    },
+    {
+      "descripcion": "f",
+      "formula": "Fk →FN = (Polr",
+      "contexto": "qual degree, if there exists a polynomial mapping f : Fk →FN = (Polr hom(Fn))m, such that Pλ = f(λ) for all λ ∈Fk. The",
+      "pagina": 0
+    },
+    {
+      "descripcion": "G",
+      "formula": "Fs →(Polr",
+      "contexto": "homogeneous polynomial mapping of degree (2r −1) ΓG : Fs →(Polr hom(F⟨Z⟩))m such that (4.1) f(Fk) ⊂ΓG(Fs). We sha",
+      "pagina": 0
+    },
+    {
+      "descripcion": "m",
+      "formula": "n. For a node v ∈GL",
+      "contexto": "n 3.2], which is a special case of Lemma 4.5 with m = n. For a node v ∈GL,r,n,m denote the polynomial gv ∈F[z1, · · · , zn,",
+      "pagina": 0
+    },
+    {
+      "descripcion": "k",
+      "formula": "Cn →Cb(n−1+k)(k) =",
+      "contexto": "xample 5.4. Let us consider the Veronese mapping νk : Cn →Cb(n−1+k)(k) = Polk hom(Cn) of degree k: νk(x1, · · · , xn) := (",
+      "pagina": 0
+    },
+    {
+      "descripcion": "L",
+      "formula": "0. Then hf(d) ≥dim L.",
+      "contexto": "ists a subspace L ⊂Pold hom(Fm) such that ker f ∗∩L = 0. Then hf(d) ≥dim L. Proof. As we have observed above, hf(d) = dim f ∗",
+      "pagina": 0
+    },
+    {
+      "descripcion": "L",
+      "formula": "0. This proves Lemma 5.5.",
+      "contexto": "L) = dim L. The last equality holds since ker f ∗∩L = 0. This proves Lemma 5.5. □ Example 5.6. As an application of Corollary 5.3",
+      "pagina": 0
+    },
+    {
+      "descripcion": "f",
+      "formula": "Fn·d′ →Fm is (s",
+      "contexto": ", f(n,n)). Raz proved that the polynomial mapping f : Fn·d′ →Fm is (s, d)-elusive, where s = ⌊n1+1/(2d)⌋. In his proof",
+      "pagina": 0
+    },
+    {
+      "descripcion": "s",
+      "formula": "⌊n1+1/(2d)⌋. In his proof Raz introduced the notion of a retrievable",
+      "contexto": "al mapping f : Fn·d′ →Fm is (s, d)-elusive, where s = ⌊n1+1/(2d)⌋. In his proof Raz introduced the notion of a retrievable monomial in Polr hom(Fm), or equivalently, a retr",
+      "pagina": 0
+    },
+    {
+      "descripcion": "R",
+      "formula": "2[n]×[n] →F[x1",
+      "contexto": "ble subset Q ⊂[n] × [n] of size r. We define a map R : 2[n]×[n] →F[x1,1, · · · xd′,n] as follows R(Q) = fQ := Π(a,b)∈Qf",
+      "pagina": 0
+    },
+    {
+      "descripcion": "r",
+      "formula": "⌊n1−1/(2d)⌋is at least a half of the set of all monomials in Polr",
+      "contexto": ".2] The set of retrievable monomials mQ of degree r = ⌊n1−1/(2d)⌋is at least a half of the set of all monomials in Polr hom(Fm). Now let L ⊂Polr hom(Fm) be generated by",
+      "pagina": 0
+    },
+    {
+      "descripcion": "r",
+      "formula": "⌊n1−1/(2d)⌋. It is not hard to see that ker f ∗∩L = 0 [12",
+      "contexto": "be generated by retrievable monomials Q of degree r = ⌊n1−1/(2d)⌋. It is not hard to see that ker f ∗∩L = 0 [12, Claim 4.4]. Consequently, Lemma 5.5 and Claim R",
+      "pagina": 0
+    }
+  ],
+  "num_paginas": 25,
+  "num_referencias": 46,
+  "fecha_extraccion": "2026-01-16T17:24:22.051331",
+  "relevancia_sintesis_parcial": 0.125,
+  "relevancia_groebner": 0.25,
+  "relevancia_campos_finitos": 0.14285714285714285,
+  "contribuciones_principales": [
+    "in computational complexity reflects, in particular, interests I acquired in Moscow under the influence of Anatoly Timofeevich.",
+    "several algebraic methods for verifying whether a homogeneous polynomial mapping is (s, r)-(weakly) elusive.",
+    "several algebraic methods for proving the (s, r)-(weak) elusiveness of a polynomial mapping (Proposition 5.",
+    "yield non-trivial lower bound for the circuit size of several classes of multivariate homogeneous polynomials (Corollary 6.",
+    "yield non-trivial lower bounds for a large class of ho- mogeneous polynomials."
+  ],
+  "limitaciones": [
+    "belong to the image of any homogeneous polynomial mapping Γ : Fs →Fm of degree r.",
+    "belong to any hyper-surface through the origin of Rm+1.",
+    "lie on the image of Γ.",
+    "lie on the image of any homogeneous polynomial mapping Γ : Fs → Fm of degree r.",
+    "lie on the image of any homogeneous polynomial mapping Γ : Fs →Fm of degree r."
+  ],
+  "trabajo_futuro": [
+    "likely fall in the trap of the “natural proof” [13].",
+    "be denoted by Polr(Fn) (resp.",
+    "be denoted by (Polr(Fn))m (resp.",
+    "be needed for the proof of Proposition 3.",
+    "show how to embed GΨ into Gs,r,n,m."
+  ]
+}

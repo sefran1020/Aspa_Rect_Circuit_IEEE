@@ -1,0 +1,507 @@
+{
+  "filename": "Kaufmann y Berthomieu - 2025 - Extracting Linear Relations from Gröbner Bases for Formal Verification of And-Inverter Graphs.pdf",
+  "titulo": "Extracting Linear Relations from Gröbner Bases for Formal Verification of And-Inverter Graphs",
+  "autores": [
+    "Kaufmann",
+    "Berthomieu"
+  ],
+  "año": 2025,
+  "abstract": ". Formal verification techniques based on computer algebra have proven highly effective for circuit verification. The circuit, given as an and-inverter graph, is encoded using polynomials that automatically generate a Grobner basis with respect to a lexicographic term order- ing. Correctness of the circuit is derived by computing the polynomial remainder of the specification. However, the main obstacle is the mono- mial blow-up during the reduction, as the degree can increase. In this paper, we investigate an orthogonal approach and focus the com- putational effort on rewriting the Grobner basis itself. Our goal is to ensure the basis contains linear polynomials that can be effectively used to rewrite the linearized specification. We first prove the soundness and completeness of this technique and then demonstrate its practical appli- cation. Our implementation of this method shows promising results on benchmarks related to multiplier verification.",
+  "keywords": [
+    "Algebraic Reasoning",
+    "Gröbner Basis",
+    "Hardware Verification"
+  ],
+  "introduccion": "Formal verification techniques based on algebraic reasoning have emerged as highly effective tools for verifying hardware, particularly in the context of ver- ifying arithmetic circuits on the gate-level. As digital systems become more complex, ensuring the correctness of such circuits is paramount, especially in safety-critical applications like cryptography and signal processing to prevent a repetition of infamous failures, such as the Pentium FDIV bug [32]. Established methods based on satisfiability solving (SAT) [4], or binary decision diagrams (BDDs) [7] often struggle with the complex non-linear structure of arithmetic circuits. In contrast, formal verification techniques based on theorem provers [33] or computer algebra, specifically those leveraging Grobner bases, offer an effec- tive alternative and have made significant progress in recent years [18,21,22,29]. In the algebraic method, circuits are given as and-inverter graphs (AIG) [23]. The graph is encoded as a set of polynomials, which are sorted according to a lexicographic term ordering, where for each gate in the circuit the output variable is always greater than the input variables of the gate. Hence, the leading terms of the polynomial equations consist of single variables that are mutually disjoint. This property is called unique monic leading term (UMLT) in [18]. © The Author(s) 2025 A. Gurfinkel and M. Heule (Eds.): TACAS 2025, LNCS 15696, pp. 355–374, 2025. https://doi.org/10.1007/978-3-031-90643-5_19 356 D. Kaufmann and J. Berthomieu If such an ordering is chosen, the polynomials automatically form a Grobner basis [5]. Informally said, a Grobner basis is a mathematical construct that offers a decision procedure that guarantees soundness and completeness of the verifi- cation process. The correctness of the circuit is determined by computing the unique polynomial remainder of the specification polynomial, which represents the intended functionality of the circuit, modulo the Grobner basis. The ",
+  "trabajos_relacionados": "Preprocess Time (s) msolve Calls n Synth Nodes [15] [17] [21] MergedN PosN Total msolve # d = 3 (s) d = 4 (s) d = 5 (s)",
+  "metodologia": "",
+  "resultados": "",
+  "conclusiones": "In this paper we have presented a novel technique to verify directed acyclic graphs using computer algebra. Our first contribution is a theoretical theorem that shows how we can perform the ideal membership test of a specification polynomial using only linear polynomial operations. Secondly, we discuss how we can apply this theorem in practice to overcome the overhead of computing a full Grobner basis. We present a technique that incrementally computes Grobner bases for small sub-graphs to extract the linear information of the polynomials. We have demonstrated the potential of our approach on a set of multiplier cir- cuits that have been challenging to verify so far. In the future we aim to turn the black-box Grobner basis approach into a white-box and explore how we can derive the linear polynomials without the computation of a full Grobner basis. We also envision equivalence checking as a potential application, as this restricts the computation to Boolean polynomials. Acknowledgments. This research was supported by the Austrian Science Fund (FWF) [10.55776/ESP666], the joint ANR-FWF ANR-19-CE48-0015 ECARP and ANR-22-CE91-0007 EAGLES projects, the ANR-19-CE40-0018 De Rerum Natura project, and grants DIMRFSI 2021-02–C21/1131 of the Paris Île-de-France Region and FA8665-20-1-7029 of the EOARD-AFOSR. 372 D. Kaufmann and J. Berthomieu References",
+  "definiciones": [
+    {
+      "numero": "1",
+      "nombre": "Term, Monomial, Polynomial, see [8, Chap. 2, Sec. 2,\nDef. 7]",
+      "contenido": "Let X = (x1, . . . , xn) be a set of variables and K be a field. A monomial is a product of the form xe1 1 · · · xen n , with exponents e1, . . . , en ∈N0. The set of all monomials is represented by [X]. A term is a monomial multiplied by a constant, written as αxe1 1 · · · xen n with α ∈K. A polynomial p is a finite sum of such terms. We denote the number of terms in p by size(p). Throughout this section let K[X] = K[x1, . . . , xn] denote the ring of polyno- mials in variables x1, . . . , xn with coefficients in the field K. We write polynomials in their canonical form. That is, monomials with equal monomials are merged by adding their coefficients; and terms with coefficients equal to zero are removed.",
+      "notacion": [
+        "X = (x1"
+      ],
+      "ejemplos": [],
+      "pagina": 0
+    },
+    {
+      "numero": "2",
+      "nombre": "Degree",
+      "contenido": "The degree of a monomial σ = xe1 1 · · · xen n is the sum of its exponents, i.e., deg(σ) = |σ| = Pn i=1 ei. The degree of a polynomial is the maximum degree of its terms. The terms within a polynomial are sorted according to a total order to ensure a consistency for algebraic operations.",
+      "notacion": [],
+      "ejemplos": [],
+      "pagina": 0
+    },
+    {
+      "numero": "3",
+      "nombre": "Monomial Order",
+      "contenido": "A monomial order is a total order ≺such that for all distinct monomials σ1, σ2 we have (i) σ1 ≺σ2 or σ2 ≺σ1, (ii) every non-empty set of monomials has a smallest element and (iii) σ1 ≺σ2 ⇒τσ1 ≺ τσ2 for any term τ. 358 D. Kaufmann and J. Berthomieu",
+      "notacion": [],
+      "ejemplos": [],
+      "pagina": 0
+    },
+    {
+      "numero": "4",
+      "nombre": "Lexicographic Order, see [8, Chap. 2, Sec. 2, Def. 3]",
+      "contenido": "Let σ1 = xu1 1 · · · xun n and σ2 = xv1 1 · · · xvn n be two monomials. We say that σ1 ≺lex σ2, if there exists an index i such that with uj = vj for all 1 ≤j < i, and ui < vi.",
+      "notacion": [],
+      "ejemplos": [],
+      "pagina": 0
+    },
+    {
+      "numero": "5",
+      "nombre": "Degree Reverse Lexicographic Order, see [8, Chap. 2,\nSec. 2, Def. 6]",
+      "contenido": "Let σ1 = xu1 1 · · · xun n and σ2 = xv1 1 · · · xvn n be two monomials. We say that σ1 ≺drl σ2, if |σ1| < |σ2| or if |σ1| = |σ2| and there exists an index i such that uj = vj for all i < j ≤n, and ui > vi. Since every polynomial p ∈K[X] contains only a finite number of monomials, and these terms are sorted according to a fixed total order, we can identify the largest monomial in p. This is referred to as the leading monomial of p and denoted as lm(p). If p = cτ + · · · and lm(p) = τ, then lc(p) = c is called the leading coefficient and lt(p) = lc(p) lm(p) = cτ is called the leading term of p. The tail of p is defined by tail(p) = p −lt(p).",
+      "notacion": [],
+      "ejemplos": [],
+      "pagina": 0
+    },
+    {
+      "numero": "6",
+      "nombre": "Ideal",
+      "contenido": "A nonempty subset I ⊆K[X] is called an ideal if ∀u, v ∈I : u + v ∈I and ∀w ∈K[X] ∀u ∈I : wu ∈I. If I ⊆K[X] is an ideal, then a set G = {g1, . . . , gm} ⊆K[X] is called a basis of I if I = {h1g1 + · · · + hmgm | h1, . . . , hm ∈K[X]}, i.e., if I consists of all the linear combinations of gi with polynomial coefficients. We denote this by I = ⟨G⟩ and say I is generated by G. An ideal I = ⟨G⟩⊆K[X] can be interpreted as an equational theory, where the basis G = {g1, . . . , gm} serves as the set of axioms. The ideal I = ⟨G⟩consists of precisely those polynomials f for which the equation f = 0 can be derived from the axioms g1 = · · · = gm = 0 through repeated application of the rules u = 0 ∧v = 0 ⇒u + v = 0 and u = 0 ⇒wu = 0. To check whether a polynomial f ∈K[X] is contained in an ideal I, we want to solve the so-called ideal membership problem: Given a polynomial f ∈K[X] and an ideal I = ⟨G⟩⊆K[X], determine if f ∈I.",
+      "notacion": [
+        "I : u + v ∈I and ∀w ∈K[X] ∀u ∈I : wu ∈I",
+        "G = {g1",
+        "I = {h1g1 + · · · + hmgm | h1",
+        "I = ⟨G⟩ and say I is generated by G",
+        "I = ⟨G⟩⊆K[X] can be interpreted as an equational theory"
+      ],
+      "ejemplos": [],
+      "pagina": 0
+    },
+    {
+      "numero": "7",
+      "nombre": "Remainder",
+      "contenido": "The process of finding a remainder with respect to a set of polynomials G is equal to computing the remainder of a polynomial division, but extended to multiple divisors, until no further division is possible. The result is a polynomial that represents the equivalent class modulo the ideal generated by G. We write p →G g to denote that g is the polynomial remainder of p modulo G and we also say “p is reduced by G”. In general, an ideal I has many bases that generate I. We are particularly interested in bases with certain structural properties that allow to uniquely an- swer the ideal membership problem. Such bases are called Grobner bases [5].",
+      "notacion": [],
+      "ejemplos": [],
+      "pagina": 0
+    },
+    {
+      "numero": "8",
+      "nombre": "AIG",
+      "contenido": "An AIG operates over Boolean variables. Every node ex- presses a logical conjunction between its two input variables, which are depicted by incoming edges in the lower part of the node. We distinguish two types of in- puts, primary inputs (of the graph) and intermediate nodes. Outputs of the node are represented by an edge in the upper half. If an edge is marked, it indicates that the variable is negated.",
+      "notacion": [],
+      "ejemplos": [],
+      "pagina": 0
+    },
+    {
+      "numero": "9",
+      "nombre": "Specification",
+      "contenido": "The specification of an AIG is a polynomial equation S ∈K[X] that relates the outputs of an AIG to its primary inputs. 360 D. Kaufmann and J. Berthomieu 2 a[0] 4 b[0] 6 a[1] 8 b[1] 10 12 14 16 18 20 22 24 26 28 s[0] s[1] s[2] s[3] Index Gate Polynomial Gate constraint g0 s3 −ℓ24 s3 = ℓ24 g1 s2 −ℓ28 s2 = ℓ28 g2 ℓ28 −ℓ26ℓ24 + ℓ26 + ℓ24 −1 ℓ28 = ¬ℓ26 ∧¬ℓ24 g3 ℓ26 −ℓ22ℓ16 + ℓ22 + ℓ16 −1 ℓ26 = ¬ℓ22 ∧¬ℓ16 g4 ℓ24 −ℓ22ℓ16 ℓ24 = ℓ22 ∧ℓ16 g5 ℓ22 −b1a1 ℓ22 = b1 ∧a1 g6 s1 −ℓ20 s1 = ℓ20 g7 ℓ20 −ℓ18ℓ16 + ℓ18 + ℓ16 −1 ℓ20 = ¬ℓ18 ∧¬ℓ16 g8 ℓ18 −ℓ14ℓ12 + ℓ14 + ℓ12 −1 ℓ18 = ¬ℓ14 ∧¬ℓ12 g9 ℓ16 −ℓ14ℓ12 ℓ16 = ℓ14 ∧ℓ12 g10 ℓ14 −b1a0 ℓ14 = b1 ∧a0 g11 ℓ12 −b0a1 ℓ12 = b0 ∧a1 g12 s0 −ℓ10 s0 = ℓ10 g13 ℓ10 −b0a0 ℓ10 = b0 ∧a0 Boolean Input Polynomials: a2 1 −a1, a2 0 −a0, b2 1 −b1, b2 0 −b0 Spec S: P3 i=0 2isi = (P1 i=0 2iai)(P1 i=0 2ibi) = 8s3 + 4s2 + 2s1 + s0 −4a1b1 −2a1b0 −2a0b1 −a0b0 Fig. 1. AIG and polynomial encoding of a 2-bit multiplier in the ring Q[X]. Together with the specification polynomial, we fix the polynomial ring K[X] of the encoding. Although the nodes in an AIG compute logical conjunction over Boolean variables, the specification can encode richer relations. Hence, the encoding is not restricted to the Boolean ring B[X], but may include different coefficient domains, such as integers or rationals.",
+      "notacion": [
+        "Polynomials: a2 1 −a1",
+        "S: P3 i=0 2isi = (P1 i=0 2iai)(P1 i=0 2ibi) = 8s3 + 4s2 + 2s1 + s0 −4a1b1 −2a1b0 −2a0b1 −a0b0 Fig"
+      ],
+      "ejemplos": [],
+      "pagina": 0
+    },
+    {
+      "numero": "10",
+      "nombre": "Gate Polynomials",
+      "contenido": "Each node in an AIG can be encoded by a corresponding polynomial equation that models the logical conjunction. Nodes in an AIG raise four types of equations, depending if either none, the first, the second, or both inputs are negated. Let g be an AIG node with inputs a, b: Gate constraint Gate polynomial g = a ∧b ⇒ g −ab = 0 g = ¬a ∧b ⇒ g −(1 −a)b = g + ab −b = 0 g = a ∧¬b ⇒ g −a(1 −b) = g + ab −a = 0 g = ¬a ∧¬b ⇒ g −(1 −a)(1 −b) = g −ab + b + a −1 = 0 The correctness of the encoding can easily be checked by truth tables. Fur- thermore, observe that the degree of the gate polynomials is always two.",
+      "notacion": [],
+      "ejemplos": [],
+      "pagina": 0
+    },
+    {
+      "numero": "11",
+      "nombre": "Boolean Input Polynomial",
+      "contenido": "For every primary input ai of the AIG we define a corresponding Boolean input polynomial ai(ai −1) = a2 i −ai = 0 that encodes that the variable can only take the values 0 and 1. As we will only consider polynomial equations with right hand side zero, we will from now on shorten our notation and write “f” instead of “f = 0”. Example 1. Figure 1 shows an AIG representing a 2-bit multiplier. We denote the primary inputs by a0, a1, b0, b1 and outputs by s0, s1, s2, s3. The internal nodes are denoted by ℓi, with subscript i corresponding to the number of the",
+      "notacion": [],
+      "ejemplos": [],
+      "pagina": 0
+    }
+  ],
+  "teoremas": [
+    {
+      "tipo": "Theorem",
+      "numero": "1",
+      "enunciado": "If the specification polynomial is linear, then the ideal membership of the speci- fication can be decided using only the linear polynomials of the Grobner basis. We linearize the specification by replacing all non-linear monomials σi in S with new extension variables ti. For each replacement we generate a new poly- nomial constraint ti −σi and add it to the set of gate polynomials. The idea of linearization is, for instance, already used in [25] in the context of cutting planes. The next",
+      "hipotesis": [
+        "If the specification polynomial is linear, then the ideal membership of the speci- fication can be decided using only the linear polynomials of the Grobner basis.",
+        "ification by replacing all non-linear monomials σi in S with new extension variables ti."
+      ],
+      "conclusion": "then the ideal membership of the speci- fication can be decided using only the linear polynomials of the Grobner basis.",
+      "prueba": "",
+      "conceptos": [
+        "ideal",
+        "polynomial",
+        "specification"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "1.",
+      "enunciado": "Let p ∈K[X] with deg(p) = 1, I ⊆K[X] be an ideal. Let G be a Grobner basis of I with respect to ≺drl and let G1 = {g ∈G | deg(g) ≤1}. We have p ∈I if, and only if, p →G1 0. In particular, p = α1g1 + · · · + αmgm with gi ∈G1, αi ∈K.",
+      "hipotesis": [
+        "Let p ∈K[X] with deg(p) = 1, I ⊆K[X] be an ideal.",
+        "Let G be a Grobner basis of I with respect to ≺drl and let G1 = {g ∈G | deg(g) ≤1}.",
+        "if, and only if, p →G1 0."
+      ],
+      "conclusion": "We have p ∈I if, and only if, p →G1 0.",
+      "prueba": "First, let us observe that if G1 contains a non-zero constant polynomial, then I = K[X] and p necessarily reduces to 0 by G1. We now assume that G1 only contains polynomials of degree 1. For g ∈G1, we write g = lt(g) + tail(g). Because polynomials in G1 are ordered with respect to ≺drl, we have deg(lm(g)) = 1 and deg(tail(g)) ≤1. Since deg(lm(p)) = 1 the division",
+      "conceptos": [
+        "ideal"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "1",
+      "enunciado": ", can be applied to general DAGs. The key property of the graph is that it must be acyclic. If it has cycles one cannot canonically compare the variables, hence it is not possible to derive a total term order and compute a Grobner basis. The conclusion of",
+      "hipotesis": [
+        "If it has cycles one cannot canonically compare the variables, hence it is not possible to derive a total term order and compute a Grobner basis."
+      ],
+      "conclusion": "hence it is not possible to derive a total term order and compute a Grobner basis.",
+      "prueba": "",
+      "conceptos": [],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "1",
+      "enunciado": "moreover shows that we can significantly sim- plify the",
+      "hipotesis": [],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "1.",
+      "enunciado": "Example 3. Consider again the AIG of Example 1. First of all we define four extension variables tij to encode the non-linear terms aibj for i, j ∈{0, 1} and rewrite the specification to 8s3 + 4s2 + 2s1 + s0 −4t11 −2t10 −2t01 −t00. The four polynomial equations tij −aibj are added to the set of gate polynomials and we compute a Grobner basis w.r.t. ≺drl. The full Grobner basis consists of 52 polynomials. Important for us are the first thirteen elements of the Grobner basis, as those are the linear polynomials G1: g1= ℓ10 −t00 g8 = ℓ22 −t11 g2= s0 −ℓ10 g9 = ℓ24 −ℓ16 g3= ℓ12 −t10 g10= ℓ26 −ℓ24 + ℓ16 + t11 −1 g4= ℓ14 −t01 g11= ℓ28 + 2ℓ24 −ℓ16 −t11 g5= ℓ18 −ℓ16 + t01 + t10 −1 g12= s2 −ℓ28 g6= ℓ20 + 2ℓ16 −t01 −t10 g13= s3 −ℓ24 g7= s1 −ℓ20 We derive that S ∈⟨G1⟩as S = 8g13 + 4g12 + 4g11 + 2g7 + 2g6 + g2 + g1. In practice, however line 3 of Alg. 1 turns out to be a bottleneck, since computing a single ≺drl-Grobner basis does not scale for larger AIGs. We have also seen in Example 1 that 39 out of 52 polynomials in the computed Grobner basis are non-linear. While these polynomials are needed to compute the full Grobner basis of the ideal, they are not required for solving the ideal membership problem of the linear specification. Furthermore, from the 13 linear polynomials, only 7 are used to generate the specification. Hence, our gener- ated Grobner basis contains redundant and/or useless information. We will now discuss a method to reduce the overhead by computing local Grobner bases. 364 D. Kaufmann and J. Berthomieu",
+      "hipotesis": [
+        "ification to 8s3 + 4s2 + 2s1 + s0 −4t11 −2t10 −2t01 −t00.",
+        "ification.",
+        "ification."
+      ],
+      "conclusion": "We have also seen in Example 1 that 39 out of 52 polynomials in the computed Grobner basis are non-linear.",
+      "prueba": "",
+      "conceptos": [
+        "ideal",
+        "polynomial",
+        "specification"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "4",
+      "enunciado": "in [19] has shown that we can locally rewrite elements of the ≺lex- Grobner basis without jeopardizing the Grobner basis property as long as the leading monomials remain the same. We apply the same technique and locally rewrite gate polynomials from quadratic to linear polynomials that will be used in the reduction. Linear Grobner Basis Polynomials for AIG Verification 365",
+      "hipotesis": [],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [
+        "polynomial",
+        "verification"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "1",
+      "enunciado": ", we know that a full ≺drl-Grobner basis of a circuit C must contain a linear polynomial plin with the same leading monomial as p. If this condition is not met, then the circuit does not satisfy the specification, as we cannot further reduce S. However, we do not want to compute a full ≺drl Grobner basis. Our goal is to make the Grobner basis just big enough such that it contains a linear polynomial plin with leading term v. Let v = lm(p). We aim to compute a Grobner basis w.r.t. a ≺drl-ordering for a sub-circuit Cv,d of C. The sub-circuit Cv,d is constructed by including v and all children nodes of v up to a maximum distance d. Initially, we set d = 3. The motivation for this threshold is that our preprocessing techniques already generates most linear polynomials detectable with d = 2. On the other hand we do not want to start with a larger value for d to keep the initial Grobner basis computation as small as possible. If we encounter a child node that already has a linear polynomial representation, we do not further add its children. This Linear Grobner Basis Polynomials for AIG Verification 367",
+      "hipotesis": [
+        "If this condition is not met, then the circuit does not satisfy the specification, as we cannot further reduce S.",
+        "Let v = lm(p).",
+        "If we encounter a child node that already has a linear polynomial representation, we do not further add its children."
+      ],
+      "conclusion": "then the circuit does not satisfy the specification, as we cannot further reduce S.",
+      "prueba": "",
+      "conceptos": [
+        "polynomial",
+        "circuit",
+        "verification",
+        "specification",
+        "ring"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "1.",
+      "enunciado": "While our approach guarantees the completeness of the verification process, it comes with a practical limitation: computational complexity. If the sub-circuit grows too large (i.e., if too many nodes need to be added to Cv), the computation of the ≺drl-Grobner basis becomes infeasible in practice. 5 Experimental Evaluation We evaluate our proposed approach on a set of multiplier benchmarks for differ- ent input bit-widths n. For all the circuits we have S = P2n i=0 2isi −(Pn i=0 2iai)· (Pn i=0 2ibi), hence choose K = Q. Since all the leading coefficients of the gate polynomials are 1, the computation will stay in the ring Z[X] ⊆Q[X] [18]. +1 368 D. Kaufmann and J. Berthomieu 5.1 Implementation We implement Alg. 2 in our tool MultiLinG [14, 16], written in C++. We employ the following features: – MultiLinG uses the polynomial arithmetic module from AMulet2 [17], which is targeted towards polynomial arithmetic where the variables repre- sent Boolean values and the coefficients are integer values. In particular, the arithmetic engine automatically includes reasoning over the Boolean input polynomials, by reducing exponents, i.e., it calculates x · x = x internally. – We sort the variables based on their minimum distance to the primary inputs to sort all extension variables next to the primary inputs, which gave us better practical results than the column-wise variable order from AMulet2. – As a consequence of the row-wise order, we do not apply an incremental column-wise reduction",
+      "hipotesis": [
+        "leteness of the verification process, it comes with a practical limitation: computational complexity.",
+        "If the sub-circuit grows too large (i.",
+        "if too many nodes need to be added to Cv), the computation of the ≺drl-Grobner basis becomes infeasible in practice.",
+        "iffer- ent input bit-widths n.",
+        "let2 [17], which is targeted towards polynomial arithmetic where the variables repre- sent Boolean values and the coefficients are integer values.",
+        "let2."
+      ],
+      "conclusion": "we have S = P2n i=0 2isi −(Pn i=0 2iai)· (Pn i=0 2ibi), hence choose K = Q.",
+      "prueba": "",
+      "conceptos": [
+        "polynomial",
+        "circuit",
+        "verification",
+        "ring"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Lemma",
+      "numero": "1",
+      "enunciado": "(see [8, Chap. 2, Sec. 5, Cor. 6]). Every ideal I ⊆K[X] has a Grobner basis w.r.t. a fixed total order. Linear Grobner Basis Polynomials for AIG Verification 359 Given an arbitrary basis of an ideal, a Grobner basis can be computed us- ing Buchberger’s",
+      "hipotesis": [],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [
+        "ideal",
+        "polynomial",
+        "verification"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Lemma",
+      "numero": "2",
+      "enunciado": "(see [8, Chap. 2, Sec. 6, Prop. 1]). If G = {g1, . . . , gm} is a Grobner basis, then every f ∈K[X] has a unique polynomial remainder r with respect to G. Furthermore, it holds that f −r ∈⟨G⟩, which implies that f is contained in the ideal I = ⟨G⟩if, and only if, f →G 0. Depending on the information one seeks, some Grobner bases are more useful than others. Grobner bases w.r.t. ≺lex are the tool of choice for solving polyno- mial systems but are, in general, more expensive to compute than degree-based Grobner bases. Yet, change of order",
+      "hipotesis": [
+        "If G = {g1, .",
+        "if, and only if, f →G 0."
+      ],
+      "conclusion": "then every f ∈K[X] has a unique polynomial remainder r with respect to G.",
+      "prueba": "",
+      "conceptos": [
+        "ideal",
+        "polynomial"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Lemma",
+      "numero": "3.",
+      "enunciado": "Let p ∈K[X], I ⊆K[X]. Let Σ = {ti −σi | ti /∈X ∧σi ∈p ∧ deg(σi) > 1}. Let plin be the polynomial where every non-linear monomial of p is replaced by a corresponding extension variable ti. Then we have p ∈I if, and only if, plin ∈I + ⟨Σ⟩.",
+      "hipotesis": [
+        "Let p ∈K[X], I ⊆K[X].",
+        "Let Σ = {ti −σi | ti /∈X ∧σi ∈p ∧ deg(σi) > 1}.",
+        "Let plin be the polynomial where every non-linear monomial of p is replaced by a corresponding extension variable ti.",
+        "if, and only if, plin ∈I + ⟨Σ⟩."
+      ],
+      "conclusion": "Then we have p ∈I if, and only if, plin ∈I + ⟨Σ⟩.",
+      "prueba": "Let p = P σi∈p ciσi, where the ci’s are in K. By definition, we can write plin = P σi∈p citi. Thus, plin = P σi∈p ci(ti −σi)+P σi∈p ciσi. By hypothesis, the first sum is in ⟨Σ⟩and the second one, which is p, only depends in variables X. Therefore, if p ∈I, then plin ∈I + ⟨Σ⟩. Conversely, if plin ∈I + ⟨Σ⟩, then p ∈(I + ⟨Σ⟩) ∩K[X] = I by construction of I + ⟨Σ⟩. We now show soundness and completeness of our observation. That is, if we want to show ideal membership of a linear polynomial, the Grobner basis of the ideal contains a set of linear polynomials G1 that suffice for deriving the ideal membership, all non-linear polynomials of the Grobner basis can be neglected. This will shift the computational difficulties from the reduction to the Grobner basis generation.",
+      "conceptos": [
+        "polynomial"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Lemma",
+      "numero": "3.",
+      "enunciado": "Linear Grobner Basis Polynomials for AIG Verification 363",
+      "hipotesis": [],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [
+        "polynomial",
+        "verification"
+      ],
+      "pagina": 0
+    }
+  ],
+  "algoritmos": [
+    {
+      "numero": "1",
+      "nombre": "Linear Grobner basis reduction",
+      "descripcion": "Input : Circuit C in AIG format, Specification polynomial S Output: Determine whether C fulfills the specification 1 Ginit ←Gate-Polynomials(C) ∪Boolean-Input-Polynomials(C); 2 Slin, Gext ←Linearize(S); 3 Gdrl ←Compute-≺drl-Grobner-Basis(Ginit ∪Gext); 4 G1 ←{g | g ∈Gdrl ∧deg(g) ≤1}; 5 while lm(Slin) ∈{lm(g)|g ∈G1} do 6 plin ←g ∈G1 such that lm(g) = lm(Slin); 7 if ∄plin then return ⊥; 8 Slin ←Linear-Reduce(Slin, plin); 9 end 10 return Slin = 0 The set Gext contains the extension polynomials. In t",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "2",
+      "nombre": "Verification-via-Locally-extracting-Linear-Polynomials",
+      "descripcion": "Input : Circuit C in AIG format, Specification polynomial S Output: Determine whether C fulfills the specification 1 Ginit ←Row-Wise-RTTO-Polynomial-Encoding(C); 2 Slin, Gext ←Linearize-Spec-wrt-AIG(S, Ginit); 3 G ←Preprocessing(Gext) ▷See Section 4.1 4 while lm(Slin) ∈{lm(g)|g ∈G} do 5 p ←g ∈G such that lm(g) = lm(Slin); 6 plin ←Linearize-Single-Polynomial(p, G) ▷See Section 4.2 7 if ∄plin then return ⊥; 8 Slin ←Linear-Reduce(Slin, plin); 9 end 10 return Slin = 0 4 Locally extracting Linear Pol",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "3",
+      "nombre": "Preprocessing",
+      "descripcion": "Input : Set of poynomial encodings of gate constraints G Output: Rewritten Set of Polynomial encodings G 1 G ←Merge-Nodes-with-Equal-Inputs(G); 2 G ←Eliminate-Positive-Nodes(G); 3 G ←Propagating-Equivalent-Nodes(G); 4 return G; Linearization of the Specification.",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "4",
+      "nombre": "Linearize-Single-Polynomial",
+      "descripcion": "Input : Polynomial p, Polynomial system G Output: Linear polynomial plin or ∅ 1 v ←lm(p); d ←3 ; 2 while d ≤dist(v) do 3 Cv ←{v} ∪{Children-up-to-Distance(v, d)} ∪{Siblings(v)}; 4 Cv ←Cv ∪{Parents(Cv)}; 5 Gv ←Gate-Polynomials(Cv, G) ∪Boolean-Input-Polynomials(Cv); 6 Gdrl ←Compute-≺drl-Grobner-Basis (Gv); 7 if ∃plin ∈Gdrl such that deg(plin) = 1 ∧lm(plin) = v then return plin; 8 d ←d + 1; 9 end 10 return ∅; allows us to avoid unnecessary computations by excluding parts of the circuit that have al",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [],
+      "complejidad": "",
+      "pagina": 0
+    }
+  ],
+  "formulas_clave": [
+    {
+      "descripcion": "Keywords",
+      "formula": "Algebraic Reasoning",
+      "contexto": "on benchmarks related to multiplier verification. Keywords: Algebraic Reasoning, Grobner Basis, Hardware Verification 1 Introduct",
+      "pagina": 0
+    },
+    {
+      "descripcion": "https",
+      "formula": "//doi.org/10.1007/978-3-031-90643-5_19",
+      "contexto": "Eds.): TACAS 2025, LNCS 15696, pp. 355–374, 2025. https://doi.org/10.1007/978-3-031-90643-5_19 356 D. Kaufmann and J. Berthomieu If such an or",
+      "pagina": 0
+    },
+    {
+      "descripcion": "characteristic",
+      "formula": "they all rely on a",
+      "contexto": "ing and rewriting techniques, they share a common characteristic: they all rely on a lexicographic term ordering. None of the related",
+      "pagina": 0
+    },
+    {
+      "descripcion": "observation",
+      "formula": "If the specification polynomial is linear",
+      "contexto": "o account. The approach is based on the following observation: If the specification polynomial is linear, a Grobner basis with respect to a degree reverse",
+      "pagina": 0
+    },
+    {
+      "descripcion": "i",
+      "formula": "1 ei. The degree of a polynomial is the",
+      "contexto": "the sum of its exponents, i.e., deg(σ) = |σ| = Pn i=1 ei. The degree of a polynomial is the maximum degree of its terms. The terms within a p",
+      "pagina": 0
+    },
+    {
+      "descripcion": "uj",
+      "formula": "vj for all 1 ≤j < i",
+      "contexto": "lex σ2, if there exists an index i such that with uj = vj for all 1 ≤j < i, and ui < vi. Definition 5 (Degree Reverse Lexico",
+      "pagina": 0
+    },
+    {
+      "descripcion": "uj",
+      "formula": "vj for all i < j ≤n",
+      "contexto": "|σ1| = |σ2| and there exists an index i such that uj = vj for all i < j ≤n, and ui > vi. Since every polynomial p ∈K[X] cont",
+      "pagina": 0
+    },
+    {
+      "descripcion": "p",
+      "formula": "cτ + · · · and lm(p) = τ",
+      "contexto": "he leading monomial of p and denoted as lm(p). If p = cτ + · · · and lm(p) = τ, then lc(p) = c is called the leading coefficient",
+      "pagina": 0
+    },
+    {
+      "descripcion": "I",
+      "formula": "{h1g1 + · · · + hmgm | h1",
+      "contexto": "{g1, . . . , gm} ⊆K[X] is called a basis of I if I = {h1g1 + · · · + hmgm | h1, . . . , hm ∈K[X]}, i.e., if I consists of all th",
+      "pagina": 0
+    },
+    {
+      "descripcion": "I",
+      "formula": "⟨G⟩⊆K[X] can be interpreted as an equational theory",
+      "contexto": "by I = ⟨G⟩ and say I is generated by G. An ideal I = ⟨G⟩⊆K[X] can be interpreted as an equational theory, where the basis G = {g1, . . . , gm} serves as t",
+      "pagina": 0
+    },
+    {
+      "descripcion": "I",
+      "formula": "⟨G⟩consists",
+      "contexto": ". . , gm} serves as the set of axioms. The ideal I = ⟨G⟩consists of precisely those polynomials f for which the eq",
+      "pagina": 0
+    },
+    {
+      "descripcion": "f",
+      "formula": "0 can be derived",
+      "contexto": "cisely those polynomials f for which the equation f = 0 can be derived from the axioms g1 = · · · = gm = 0 through repea",
+      "pagina": 0
+    },
+    {
+      "descripcion": "gm",
+      "formula": "0 through repeated application of the rules",
+      "contexto": "f = 0 can be derived from the axioms g1 = · · · = gm = 0 through repeated application of the rules u = 0 ∧v = 0 ⇒u + v = 0 and u = 0 ⇒wu = 0. To che",
+      "pagina": 0
+    },
+    {
+      "descripcion": "u",
+      "formula": "0 ∧v = 0 ⇒u + v = 0 and u = 0 ⇒wu = 0.",
+      "contexto": "gm = 0 through repeated application of the rules u = 0 ∧v = 0 ⇒u + v = 0 and u = 0 ⇒wu = 0. To check whether a polynomial f ∈K[X] is containe",
+      "pagina": 0
+    },
+    {
+      "descripcion": "problem",
+      "formula": "Given a polynomial f ∈K[X]",
+      "contexto": ", we want to solve the so-called ideal membership problem: Given a polynomial f ∈K[X] and an ideal I = ⟨G⟩⊆K[X], determine if f ∈I. Def",
+      "pagina": 0
+    },
+    {
+      "descripcion": "i",
+      "formula": "0 2isi = (P1",
+      "contexto": "a2 1 −a1, a2 0 −a0, b2 1 −b1, b2 0 −b0 Spec S: P3 i=0 2isi = (P1 i=0 2iai)(P1 i=0 2ibi) = 8s3 + 4s2 + 2s1 + s0 −4a",
+      "pagina": 0
+    },
+    {
+      "descripcion": "i",
+      "formula": "0 2iai)(P1",
+      "contexto": "−a0, b2 1 −b1, b2 0 −b0 Spec S: P3 i=0 2isi = (P1 i=0 2iai)(P1 i=0 2ibi) = 8s3 + 4s2 + 2s1 + s0 −4a1b1 −2a1b0 −2",
+      "pagina": 0
+    },
+    {
+      "descripcion": "i",
+      "formula": "0 2ibi) = 8s3 + 4s2 + 2s1 + s0 −4a1b1 −2a1b0 −2a0b1 −a0b0",
+      "contexto": ", b2 0 −b0 Spec S: P3 i=0 2isi = (P1 i=0 2iai)(P1 i=0 2ibi) = 8s3 + 4s2 + 2s1 + s0 −4a1b1 −2a1b0 −2a0b1 −a0b0 Fig. 1. AIG and polynomial encoding of a 2-bit mu",
+      "pagina": 0
+    },
+    {
+      "descripcion": "b",
+      "formula": "Gate constraint",
+      "contexto": "are negated. Let g be an AIG node with inputs a, b: Gate constraint Gate polynomial g = a ∧b ⇒ g −ab = 0 g = ¬a ∧b ⇒",
+      "pagina": 0
+    },
+    {
+      "descripcion": "b",
+      "formula": "g + ab −b = 0",
+      "contexto": "ynomial g = a ∧b ⇒ g −ab = 0 g = ¬a ∧b ⇒ g −(1 −a)b = g + ab −b = 0 g = a ∧¬b ⇒ g −a(1 −b) = g + ab −a = 0 g = ¬a ∧¬b",
+      "pagina": 0
+    }
+  ],
+  "num_paginas": 20,
+  "num_referencias": 53,
+  "fecha_extraccion": "2026-01-16T17:24:21.891985",
+  "relevancia_sintesis_parcial": 0.125,
+  "relevancia_groebner": 1.0,
+  "relevancia_campos_finitos": 0.2857142857142857,
+  "contribuciones_principales": [
+    "is to derive the theoretical foundations of this observa- tion, including a technical theorem that proves its soundness and completeness.",
+    "is a practical algo- rithm that splits the computation of the Grobner basis into multiple smaller more manageable sub-problems.",
+    "is a theoretical theorem that shows how we can perform the ideal membership test of a specification polynomial using only linear polynomial operations.",
+    "an alternative, orthogonal strategy that shifts the focus of the computational effort from rewriting the specifica- tion to rewriting the Grobner basis itself.",
+    "on a set of bench- marks for multiplier verification.",
+    "offers a valuable addition to existing algebraic veri- fication techniques.",
+    "and prove the soundness and completeness.",
+    "is based on the following result that we prove in Theorem 1: If the specification polynomial is linear, then the ideal membership of the speci- fication can be decided using only the linear polynomials of the Grobner basis.",
+    "guarantees the completeness of the verification process, it comes with a practical limitation: computational complexity.",
+    "on integer multiplier circuits."
+  ],
+  "limitaciones": [
+    "computational complexity.",
+    "canonically compare the variables, hence it is not possible to derive a total term order and compute a Grobner basis.",
+    "scale for larger AIGs.",
+    "be linearized using gate polynomials we introduce extension variables as described in Section 3.",
+    "satisfy the specification, as we cannot further reduce S."
+  ],
+  "trabajo_futuro": [
+    "not introduce this process more formally, as we will treat the compu- tation of a Grobner basis as a black-box technique in our approach.",
+    "only consider polynomial equations with right hand side zero, we will from now on shorten our notation and write “f” instead of “f = 0”.",
+    "lay out the theoretical foundation of our proposed approach for extracting linear relations from the Grobner basis that is used for reduction.",
+    "now impose a different ordering on the set of gate polynomials that takes the degree of the polynomials into account.",
+    "shift the computational difficulties from the reduction to the Grobner basis generation."
+  ]
+}

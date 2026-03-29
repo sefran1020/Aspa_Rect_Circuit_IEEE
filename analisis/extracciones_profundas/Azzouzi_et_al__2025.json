@@ -1,0 +1,34 @@
+{
+  "metadata": {
+    "autor": "Azzouzi et al.",
+    "año": "2025",
+    "archivo": "Azzouzi et al. - 2025 - Efficient Fine-Grained LuT-Based Optimization of AES MixColumns and InvMixColumns for FPGA Implement.pdf",
+    "relevancia": "MEDIA",
+    "razon_relevancia": "Implementación AES con aritmética GF, aplicación práctica",
+    "fecha_extraccion": "2026-01-17T00:21:02.495391"
+  },
+  "contenido": {
+    "abstract": "This paper presents fine-grained Field Programmable Gate Arrays (FPGA) architectures\nfor the Advanced Encryption Standard (AES) MixColumns and InvMixColumns transfor-\nmations, targeting improved performance and resource utilization. The proposed method\nreformulates these operations as boolean functions directly mapped onto FPGA Lookup-\nTable (LuT) primitives, replacing conventional xor-based arithmetic with memory-level\ncomputation. A custom MATLAB-R2019a-based pre-synthesis optimization algorithm\nperforms algebraic simplification and shared subexpression extraction at the polynomial\nlevel of Galois Field GF(28), reducing redundant logic memory. This architecture, LuT-level\noptimization minimizes the delay of the complex InvMixColumns stage and narrows the\ndelay gap between encryption (1.305 ns) and decryption (1.854 ns), resulting in a more\nbalanced and power-efficient AES pipeline. Hardware implementation on a Xilinx Virtex-\n5 FPGA confirms the efficiency of the design, demonstrating competitive performance\ncompared to state-of-the-art FPGA realizations. Its fast performance and minimal hard-\nware requirements make it well suited for real-time secure communication systems and\nembedded platforms with limited resources that need reliable bidirectional data processing.",
+    "keywords": [
+      "AES",
+      "Rijndael stages",
+      "MixColumns/InvMixColumns",
+      "LuT-based optimization",
+      ""
+    ],
+    "teoremas": [],
+    "algoritmos": [
+      {
+        "numero": "1",
+        "nombre": "Pseudocode: MATLAB-Based LuT Optimization of InvMixColumns"
+      }
+    ],
+    "estadisticas": {
+      "paginas": 15,
+      "caracteres": 46964,
+      "refs_groebner": 0,
+      "refs_galois_field": 27,
+      "refs_circuit": 31
+    }
+  }
+}

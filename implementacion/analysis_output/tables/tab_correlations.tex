@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\caption{Matriz de correlación Spearman (Bonferroni corregida)}
+\label{tab:correlations}
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+ & bits & t_tot & t_syn & t_ver & terms & err & mem \\
+\midrule
+bits & 1.00 & $0.67^{**}$ & $0.01$ & $0.83^{***}$ & $0.47$ & $-0.29$ & $0.69^{**}$ \\
+t_tot & $0.67^{**}$ & 1.00 & $0.28$ & $0.89^{***}$ & $0.51$ & $-0.57$ & $0.70^{**}$ \\
+t_syn & $0.01$ & $0.28$ & 1.00 & $0.08$ & $0.14$ & $-0.25$ & $0.03$ \\
+t_ver & $0.83^{***}$ & $0.89^{***}$ & $0.08$ & 1.00 & $0.61^{*}$ & $-0.48$ & $0.65^{*}$ \\
+terms & $0.47$ & $0.51$ & $0.14$ & $0.61^{*}$ & 1.00 & $-0.45$ & $0.23$ \\
+err & $-0.29$ & $-0.57$ & $-0.25$ & $-0.48$ & $-0.45$ & 1.00 & $-0.12$ \\
+mem & $0.69^{**}$ & $0.70^{**}$ & $0.03$ & $0.65^{*}$ & $0.23$ & $-0.12$ & 1.00 \\
+\bottomrule
+\end{tabular}
+\\[2pt]\footnotesize $^{*}p<0.05$, $^{**}p<0.01$, $^{***}p<0.001$ (Bonferroni)
+\end{table}

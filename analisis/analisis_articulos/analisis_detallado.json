@@ -1,0 +1,2150 @@
+{
+  "5ab65f01998d": {
+    "titulo": "Automatic Correction of Arithmetic Circuits in the Presence of Multiple Bugs by Groebner Basis Modif",
+    "autores": [
+      "Aghapour Sabbagh",
+      "Alizadeh"
+    ],
+    "año": 2024,
+    "relevancia_total": 0.9099999999999999,
+    "mapeo_secciones": {
+      "IV.5": {
+        "titulo_seccion": "Integración SAT/SMT",
+        "conceptos_encontrados": {
+          "SAT": [
+            ") such as Binary Decision Diagrams ( BDDs ) and Binary Moment \nDiagrams ( BMDs ) [ 3 ], (2) Boolean Satisfiability ( SAT ) and Satisfiability Modulo Theories \n( SMT ), (3) reverse engineering and (4) Sym",
+            "Decision Diagrams ( BDDs ) and Binary Moment \nDiagrams ( BMDs ) [ 3 ], (2) Boolean Satisfiability ( SAT ) and Satisfiability Modulo Theories \n( SMT ), (3) reverse engineering and (4) Symbolic Computer Al",
+            "iagrams ( BDDs ) and Binary Moment \nDiagrams ( BMDs ) [ 3 ], (2) Boolean Satisfiability ( SAT ) and Satisfiability Modulo Theories \n( SMT ), (3) reverse engineering and (4) Symbolic Computer Algebra ( SC"
+          ],
+          "SMT": [
+            "Diagrams ( BMDs ) [ 3 ], (2) Boolean Satisfiability ( SAT ) and Satisfiability Modulo Theories \n( SMT ), (3) reverse engineering and (4) Symbolic Computer Algebra ( SCA ). Verifying complex \narithmetic",
+            "model the arithmetic circuit as propositional logic [ 7 –9 ] \nand verify it by making use of SAT or SMT solvers [ 10 ]. Note that SAT-based verification methods \nhave not scaled well for arithmetic circu"
+          ],
+          "solvers": [
+            "l the arithmetic circuit as propositional logic [ 7 –9 ] \nand verify it by making use of SAT or SMT solvers [ 10 ]. Note that SAT-based verification methods \nhave not scaled well for arithmetic circuit verif"
+          ]
+        },
+        "relevancia": 0.75
+      }
+    },
+    "teoremas_identificados": [],
+    "algoritmos_identificados": [
+      {
+        "nombre": "1",
+        "descripcion": "shows the proposed correction method, where the netlist of the buggy circuit ( CIR ), ",
+        "tipo": "Síntesis"
+      },
+      {
+        "nombre": "1",
+        "descripcion": ", at first, the number of outputs is calculated (line 1), and the corresponding ",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "1",
+        "descripcion": "Correction Algorithm based on Ideal Basis Replacement ",
+        "tipo": "Gröbner"
+      },
+      {
+        "nombre": "2",
+        "descripcion": "represents the GenerateConeIdeal function, which contains three steps to generate the cone ideal ",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "2",
+        "descripcion": "to the MAC circuit of Figure 2 for the output Z 2 , gen- ",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "2",
+        "descripcion": "Cone Ideal Generation ",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "3",
+        "descripcion": "shows how ",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "3",
+        "descripcion": "Ideal Basis Replacement ",
+        "tipo": "Gröbner"
+      },
+      {
+        "nombre": "1",
+        "descripcion": "depends on Algorithms 2 and 3 , computing time complexity must be started ",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "3",
+        "descripcion": "to an output cone is O(10 S m/d ). ",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "2",
+        "descripcion": "has O(m) time complexity for a cone with m gates. To calculate Algorithm 1 time ",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "1",
+        "descripcion": "is O(N × (m + 10 S m ",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "to",
+        "descripcion": "obtain a one-member summation set. The ",
+        "tipo": "desconocido"
+      }
+    ],
+    "contribuciones": [
+      "of this work are as follows: \n—Formulating the problem of arithmetic circuit correction by modifying the Groebner basis \nof I CIR ."
+    ],
+    "aplicabilidad_propuesta9": {
+      "verificacion_circuitos": false,
+      "sintesis_parcial": false,
+      "bases_groebner": false,
+      "campos_finitos": false,
+      "integracion_sat": true,
+      "tiene_teoremas_utiles": false,
+      "tiene_algoritmos": true,
+      "cobertura_secciones": 0.07692307692307693
+    }
+  },
+  "adc1d7ad6bad": {
+    "titulo": "Tools and Algorithms for the Construction and Analysis of Systems 27th International Conference, TA",
+    "autores": [
+      "Groote",
+      "Larsen"
+    ],
+    "año": 2021,
+    "relevancia_total": 0.8949999999999999,
+    "mapeo_secciones": {
+      "II.3": {
+        "titulo_seccion": "Síntesis Parcial y Rectificación",
+        "conceptos_encontrados": {
+          "patch": [
+            "(2019)\n62\nD. Lohar et al.\n62. Marinescu, P.D., Cadar, C.: KATCH: High-Coverage Testing of Software Patches.\nIn: Foundations of Software Engineering (ESEC/FSE) (2013)\n63. Miné, A., Mauborgne, L., Rival, X.",
+            "three case studies: com-\nputing Integrated Gradients, visualizing a DNN’s decision boundaries,\nand patching a DNN.\nKeywords: Deep Neural Networks · Symbolic representation · Inte-\ngrated Gradients\n1\nIntro",
+            "on 6.1). The second precisely visualizes the decision boundaries of a DNN (Sec-\ntion 6.2). The last patches (repairs) a DNN to satisfy some desired speciﬁcation\nSyReNN: A Tool for Analyzing Deep Neural Net"
+          ]
+        },
+        "relevancia": 0.2
+      },
+      "II.5": {
+        "titulo_seccion": "Extensión a Campos Finitos",
+        "conceptos_encontrados": {
+          "Nullstellensatz": [
+            "substitution and veriﬁes the (simpliﬁed) circuit.\nFurthermore, certiﬁcates can be generated in the Nullstellensatz proof format [16]\nor in the practical algebraic calculus (PAC) [20] to validate the veriﬁcation res",
+            "cates, which can be checked by corresponding proof checkers.\nAMulet 2.0 supports two proof formats, Nullstellensatz proofs [1,16] and PAC\nproofs [20] based on the polynomial calculus [8]. The default proof format is",
+            "fs [1,16] and PAC\nproofs [20] based on the polynomial calculus [8]. The default proof format is\nthe Nullstellensatz proof, because it generates smaller proof ﬁles and is faster to\ncheck. Proofs in the PAC format can"
+          ]
+        },
+        "relevancia": 0.25
+      },
+      "IV.2": {
+        "titulo_seccion": "Optimización de Funciones Patch",
+        "conceptos_encontrados": {
+          "NP-hard": [
+            "Box 1659, Haifa 31015, Israel\n{aviad.cohen,alexander.nadel}@intel.com,vadimryv@gmail.com\nAbstract. NP-hard combinatorial optimization problems are pivotal in science\nand business. There exists a variety of",
+            "ssume that ﬁnding a non-optimal\nsolution with no other requirements is easy. However, what if it is NP-hard? In\nsuch case, a SAT solver can be used for ﬁnding the initial solution, but how can\none continue s",
+            "ems, encountered in prac-\ntice, fall under this category.\nMany important combinatorial problems are NP-hard. For such problems, various\nalgorithmic strategies have been devised, including complete methods, s"
+          ]
+        },
+        "relevancia": 0.3333333333333333
+      },
+      "IV.5": {
+        "titulo_seccion": "Integración SAT/SMT",
+        "conceptos_encontrados": {
+          "SAT": [
+            "o easily attend talks of different conferences. On the\nweekend before the main conference, numerous satellite workshops take place that\nattract many researchers from all over the globe.\nETAPS 2021 receiv",
+            "with 6,700\nstudents from 129 countries and 1,331 academics from all over the globe. The local\norganisation team consisted of Peter Y.A. Ryan (general chair), Peter B. Roenne (or-\nganisation chair), Joaqu",
+            "The local\norganisation team consisted of Peter Y.A. Ryan (general chair), Peter B. Roenne (or-\nganisation chair), Joaquin Garcia-Alfaro (workshop chair), Magali Martin (event\nmanager), David Mestel (pub"
+          ],
+          "SMT": [
+            "Wenbo\nZhang, Wenhui\nZhao, Hengjun\nxiv\nOrganization\nContents – Part II\nVerification Techniques (not SMT)\nDirected Reachability for Infinite-State Systems . . . . . . . . . . . . . . . . . . . . .\n3\nMicha",
+            "ary Differential Equations . . . . . . . . . . .\n181\nYong Kiam Tan and André Platzer\nTool Papers\nAn SMT-Based Approach for Verifying Binarized Neural Networks . . . . . . .\n203\nGuy Amir, Haoze Wu, Clark",
+            "g Deep Neural Networks. . . . . . . . . . . . . . . .\n281\nMatthew Sotoudeh and Aditya V. Thakur\nMachSMT: A Machine Learning-based Algorithm Selector\nfor SMT Solvers . . . . . . . . . . . . . . . . . . ."
+          ],
+          "solvers": [
+            "Matthew Sotoudeh and Aditya V. Thakur\nMachSMT: A Machine Learning-based Algorithm Selector\nfor SMT Solvers . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n303\nJoseph Sc",
+            "ms in (integer) linear programming and\noptimization modulo theories, for which eﬃcient oﬀ-the-shelf solvers are avail-\nable [32,7]. Thus, oracle calls can be made at comparably modest computational\ncost, whi",
+            "he accuracy of the oracle. However, we expect that\nfurther advances in optimization modulo theories solvers may enable employing\nstronger over-approximations such as continuous Petri nets in the future.\nMore"
+          ]
+        },
+        "relevancia": 0.75
+      }
+    },
+    "teoremas_identificados": [
+      {
+        "tipo": "Teorema",
+        "numero": "1.",
+        "contenido": "Algorithm 1 with the greedy best-ﬁrst search selection strategy al-\nways ﬁnds reachable targets for locally ﬁnite graphs and unbounded heuristics.\nProof.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "1",
+        "contenido": ",\nensure termination of GBFS on reachable instances:\nTheorem 2. Let G ∈{Z, Q, Q≥0}, then dG is a distance under-approximation.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "1",
+        "contenido": "and Theorem 2. Although\nAlgorithm 1 is geared towards ﬁnding paths, it can prove non-reachability even\nfor inﬁnite reachability graphs.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "1.",
+        "contenido": "Let G = (V, C, E) be a coloured graph. The coloured lock-step\nalgorithm terminates and computes the coloured SCC decomposition relation Rscc.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "2.",
+        "contenido": "Let |V | be the number of vertices in the coloured graph and let\n|C| be the number of colours. The coloured lock-step algorithm performs at most\nO(|C| · |V | · log |V |) symbolic steps.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "2",
+        "contenido": "is no better than the one\nwe would get if we split the coloured graph into its monochromatic constituents\nand processed each monochromatic graph separately using the original lock-step\nalgorithm [14]. We remark, however, that the coloured approach is a heuristic\nwhose real complexity might be much s",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "1",
+        "contenido": "(Correct Split).\n∀S ∈Acc.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "1",
+        "contenido": ", when the security of a node in a possible\nintermediate state (collected in Acc) is insuﬃcient, the security of that node in\nat least one split upgrade state is even lower. Therefore, if there is a violation of\nthe security property, our tool will detect it.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "1.",
+        "contenido": "Let T be a theory with signature Σ, let F be a set of universal for-\nmulas {Q1, . .",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "1.",
+        "contenido": "In the remaining experiment, we use strategy interleave as the lemma selection\nstrategy since it performs slightly better than priority-inst.\nComparison Against Other Techniques.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "2",
+        "contenido": "]) that is able to\ncompactly express all current techniques used in state-of-the-art SAT solvers [24].\nIn practice, clausal proof formats also contain deletion information to speed\nup proof validation.",
+        "secciones_relacionadas": [
+          "IV.5"
+        ]
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "1",
+        "contenido": "].\nStep 2 implements a purely functional version of the LPR proof checking al-\ngorithm from Fig.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "1",
+        "contenido": "(Soundness). If Γ ⊢Φ1 IS Φ2, Γ |= S : Φ1, and S ⊢IS ⇓S′,\nthen Γ |= S′ : Φ2.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Lema",
+        "numero": "1.",
+        "contenido": "If G is locally ﬁnite, then the following holds:\n1. The set of paths of weight at most c ∈Q≥0 starting from node s is ﬁnite.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Lema",
+        "numero": "1",
+        "contenido": "(3), no node is\nexpanded inﬁnitely often, hence K is inﬁnite. Moreover, K has ﬁnite out-degree,\nand each node of K is reachable from s in K by (∗).",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Lema",
+        "numero": "1",
+        "contenido": "(2). Since s ∈K1 ⊆K and t is reachable from s, we have\ndistG(w, t) ≤distG(s, t) < ∞.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Lema",
+        "numero": "1",
+        "contenido": "(Substate Security).\n∀S1, S2.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Lema",
+        "numero": "2",
+        "contenido": "(Dependency Restriction).\n∀(id, id′) ∈R, S ∈Acc\n=⇒\nS(id) ̸= St(id) ∨S(id′) ̸= Si(id′) ∨St(id) =\nSi(id) ∨St(id′) = Si(id′)\nProof.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Lema",
+        "numero": "3",
+        "contenido": "(Upgrade Graph is an Overapproximation).\n∀S ∈Acc.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Lema",
+        "numero": "4",
+        "contenido": "below), we can consider every dependency and split them\nin any order. Initially, it holds that S ⊆U(Si, St), using Lemma 3.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Lema",
+        "numero": "4",
+        "contenido": ",\nwe can ﬁnd a state u′ ∈split(u, id, id′) such that S ⊆u′.\nAfter applying this for each dependency, u′ is one of the states resulting from\nsplit(U(Si, St)), and the claim of the theorem holds.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Lema",
+        "numero": "4",
+        "contenido": "(Split Graphs). ∀S ∈Acc.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Lema",
+        "numero": "2",
+        "contenido": "). Since S ⊆u, we also know that u has\nat least one variant of id and one variant of id′, the ones that are present in S.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Lema",
+        "numero": "3",
+        "contenido": "to conclude that is also holds in u′. Thus we conclude that S ⊆u′.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Lema",
+        "numero": "1",
+        "contenido": "and Theorem 1, when the security of a node in a possible\nintermediate state (collected in Acc) is insuﬃcient, the security of that node in\nat least one split upgrade state is even lower. Therefore, if there is a violation of\nthe security property, our tool will detect it.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Lema",
+        "numero": "0",
+        "contenido": "· 0 ̸≈a · a + b · b + 2 · a · b, or the\nevaluation lemma iszero(dx) ⇒edx ≈0, or both lemmas to G. Assuming both\nlemmas are added to G, the next iteration of the loop will consider a new model\nI′ where dI′\nx ̸= zero and eI′\ndx ̸= 0.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Lema",
+        "numero": "4",
+        "contenido": "(Asymptotic stability in dL). The origin of ODE x′ = f(x) is,\nrespectively, i) stable, ii) attractive, and iii) asymptotically stable iﬀthe\ndL formulas i) Stab(x′ = f(x)), ii) Attr(x′ = f(x)), and iii) AStab(x′ = f(x))\nrespectively are valid.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Lema",
+        "numero": "4",
+        "contenido": ", proving validity of the formula AStab(x′ = f(x)) yields a\nrigorous proof of asymptotic stability for x′ = f(x). However, if the origin is\nstable, then attractivity can be provably simpliﬁed with the following corollary.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Lema",
+        "numero": "6",
+        "contenido": "(Lyapunov functions). The following Lyapunov function proof\nrules are derivable in dL.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Lema",
+        "numero": "6",
+        "contenido": "[35].\nWhen b > 0, i.",
+        "secciones_relacionadas": []
+      }
+    ],
+    "algoritmos_identificados": [
+      {
+        "nombre": "1",
+        "descripcion": "over the",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "1",
+        "descripcion": ". Its termination with",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "1",
+        "descripcion": "Directed search algorithm.",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "1",
+        "descripcion": "maintains a set of",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "1",
+        "descripcion": ".",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "1",
+        "descripcion": "with the greedy best-ﬁrst search selection strategy al-",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "1",
+        "descripcion": "satisﬁes this invariant:",
+        "tipo": "SAT/SMT"
+      },
+      {
+        "nombre": "1",
+        "descripcion": "for ﬁnding short(est)",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "1",
+        "descripcion": "for answering reachability queries.",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "1",
+        "descripcion": "explore it on-the-ﬂy by progressively ﬁring its transitions.",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "1",
+        "descripcion": "is geared towards ﬁnding paths, it can prove non-reachability even",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "1",
+        "descripcion": "follows a greedy best-ﬁrst search,",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "1",
+        "descripcion": "can be adapted to search for some mark-",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "1",
+        "descripcion": "in a prototype called FastForward [10], which",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "1",
+        "descripcion": "A∗, GBFS and Dijkstra; the two ﬁrst with the distance",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "1",
+        "descripcion": "Automated synthesis of recursive relational invariants",
+        "tipo": "Síntesis"
+      },
+      {
+        "nombre": "2",
+        "descripcion": "Update (recipe 1)",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "3",
+        "descripcion": "Match (recipe 1)",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "4",
+        "descripcion": "Update (recipe 2)",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "5",
+        "descripcion": "Match (recipe 2)",
+        "tipo": "desconocido"
+      }
+    ],
+    "contribuciones": [
+      "”Directed\nReachability\nfor\nInﬁnite-State\nSystems”\n(2021).",
+      "To summarize, our paper makes the following contributions:\na) a two-phase framework that combines dynamic and static analyses to condi-\ntionally verify the absence of ﬂoating-point special values and large roundoﬀ\nerrors in kernels,\nb) a novel guided blackbox fuzzing technique to infer kernel ranges",
+      "of each algorithm to the virtual best\nin 600 sec.",
+      "of\nmany env spec hill clmb no polosat, second only to many nbr nonspec,\nimplying that a SAT-based LSSO algorithm should be part of any parallel portfolio.",
+      "Algorithm\nContribution\nmany nbr nonspec\n240\nls\n33\nmany env spec hill clmb no polosat\n181\nmany env spec\n21\nmany env spec hill clmb\n79\nls no polosat\n12\nsingle nbr nonspec\n54\nbs no polosat\n8\nTable 3: Unique contribution to the virtual best per algorithm (sorted by the contribution)."
+    ],
+    "aplicabilidad_propuesta9": {
+      "verificacion_circuitos": false,
+      "sintesis_parcial": true,
+      "bases_groebner": false,
+      "campos_finitos": true,
+      "integracion_sat": true,
+      "tiene_teoremas_utiles": true,
+      "tiene_algoritmos": true,
+      "cobertura_secciones": 0.3076923076923077
+    }
+  },
+  "19d861bee26c": {
+    "titulo": "Rectification of Arithmetic Circuits with Craig Interpolants in Finite Fields",
+    "autores": [
+      "Gupta"
+    ],
+    "año": 2019,
+    "relevancia_total": 0.8550000000000001,
+    "mapeo_secciones": {
+      "II.3": {
+        "titulo_seccion": "Síntesis Parcial y Rectificación",
+        "conceptos_encontrados": {
+          "patch": [
+            "atch the ECO-modiﬁed speciﬁcation. The partial synthesis approach\nalso applies here to generate ECO-patches for rectiﬁcation.\nThe problem of debug, rectiﬁcation and ECO synthesis has been addressed\nfor con",
+            "ssed\nin [13,18]. The paper [14] presents algorithms for synthesizing Engineering\nChange Order (ECO) patches. The partial equivalence checking problem has\nbeen addressed in [15,19] that checks whether a par",
+            "[16] to generate multiple partial-ﬁx functions. Recently, an eﬃcient\napproach on resource aware ECO patch generation has been presented in [25].\nAs these approaches are SAT based, they work well for random"
+          ]
+        },
+        "relevancia": 0.2
+      },
+      "II.5": {
+        "titulo_seccion": "Extensión a Campos Finitos",
+        "conceptos_encontrados": {
+          "Nullstellensatz": [
+            "ut). We determine\nif single-ﬁx rectiﬁcation is possible at a particular net, formulated as the\nWeak Nullstellensatz test and solved using Gr¨obner bases. Subsequently,\nwe introduce the concept of Craig interpolants",
+            "ons Q.\nSubsequently, the veriﬁcation checks are formulated using algebraic geometry [11]\n(e.g., the Nullstellensatz), and Gr¨obner basis (GB) theory and technology [12] are\nused as decision procedures (ideal members",
+            "he nets of the circuit.\n– The rectiﬁcation test is formulated using elimination ideals and the Weak\nNullstellensatz, and solved using Gr¨obner basis as a decision procedure.\n2. If rectiﬁcation is feasible at xi, the"
+          ]
+        },
+        "relevancia": 0.25
+      },
+      "IV.5": {
+        "titulo_seccion": "Integración SAT/SMT",
+        "conceptos_encontrados": {
+          "SAT": [
+            "ermine\nif single-ﬁx rectiﬁcation is possible at a particular net, formulated as the\nWeak Nullstellensatz test and solved using Gr¨obner bases. Subsequently,\nwe introduce the concept of Craig interpolants",
+            "riety of ﬁnite ﬁeld arith-\nmetic circuits which demonstrate the superiority of our approach against\nSAT-based approaches.\nKeywords: Rectiﬁcation · Arithmetic circuits · Gr¨obner bases ·\nCraig interpolant",
+            "80\nU. Gupta et al.\nlarge bit-vector operands are hard to verify automatically using methods such\nas SAT/SMT-solvers, decision diagrams, etc. Recent techniques have investi-\ngated the use of polynomial al"
+          ],
+          "SMT": [
+            ". Gupta et al.\nlarge bit-vector operands are hard to verify automatically using methods such\nas SAT/SMT-solvers, decision diagrams, etc. Recent techniques have investi-\ngated the use of polynomial algebr"
+          ],
+          "solvers": [
+            "pta et al.\nlarge bit-vector operands are hard to verify automatically using methods such\nas SAT/SMT-solvers, decision diagrams, etc. Recent techniques have investi-\ngated the use of polynomial algebra and al",
+            "cts the interpolant in linear time and space in the size of the proof [30].\nAs the abilities of SAT solvers for proof refutation have improved, interpolants\nhave been exploited as abstractions in various pro"
+          ]
+        },
+        "relevancia": 0.75
+      }
+    },
+    "teoremas_identificados": [
+      {
+        "tipo": "Teorema",
+        "numero": "3.1",
+        "contenido": "(The Weak Nullstellensatz over ﬁnite ﬁelds (from Theorem 3.3 in\n[37])).",
+        "secciones_relacionadas": [
+          "II.5",
+          "IV.5"
+        ]
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "3.1",
+        "contenido": "we compute a reduced GB G\nof J + J0 and see if G = GB(J + J0) = {1}. If so, the generators of ideal J do\nnot have any common zeros in Fn\nq .",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "3.2",
+        "contenido": "(The Strong Nullstellensatz over ﬁnite ﬁelds (Theorem 3.2 in\n[36])).",
+        "secciones_relacionadas": [
+          "II.5",
+          "IV.5"
+        ]
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "3.3",
+        "contenido": "(Elimination Theorem (from Theorem 2.3.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "3.1",
+        "contenido": "), we formulate the test for rectiﬁ-\nability of C at a net xi in the circuit. For this purpose, we state and prove the\nfollowing result, which is utilized later.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "5.1",
+        "contenido": "Construct two ideals:\n– JL = ⟨fspec, f1, . .",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "5.1",
+        "contenido": "to check for single-ﬁx rectiﬁability at r0. The polynomials for the gates of the\ncorrect circuit implementation are,\nf1 : c0 + a0 · b0,\nf2 : c1 + a0 · b1,\nf3 : c2 + a1 · b0,\nf4 : c3 + a1 · b1,\nf5 : r0 + c1 + c2,\nf6 : z0 + c0 + c3,\nf7 : z1 + r0 + c3\n92\nU.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "3.1",
+        "contenido": ") that VA,B,C(J) = ∅. When\nwe compare the varieties of JA and JB, then we can consider the varieties in\nFA\nq × FB\nq × FC\nq , as VA,B,C(JA) = VA,C(JA) × FB\nq ⊂FA\nq × FB\nq × FC\nq .",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "6.1",
+        "contenido": "(Existence of Craig Interpolants). An ideal-interpolant JI, and\ncorrespondingly the interpolant VA,B,C(JI), as given in Deﬁnition 6.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "6.2",
+        "contenido": "(Smallest interpolant). The interpolant VA,B,C(JS) correspond-\ning to the ideal JS = JA ∩Fq[C] is the smallest interpolant.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "3.2",
+        "contenido": ", is equivalent to\nI(VA,B,C(JA)) ⊇I(VA,B,C(JI)) =⇒JA ⊇JI\nAs the generators of JI only contain polynomials in C-variables, this relation\nalso holds for the following\nJA ∩Fq[C] ⊇JI =⇒JS ⊇JI =⇒VC(JS) ⊆VC(JI).\n⊓⊔\n6.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "5.1",
+        "contenido": "we have\n1 ∈EL + EH or V (EL) ∩V (EH) = ∅. Therefore, we can consider the pair\n(EL, EH) for Craig interpolation.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "5.1",
+        "contenido": "Given the word-level miter of Fig. 1, impose a lexicographic (lex) monomial\norder on the ring R, with the following variable order:\nt > Z > ZS > A > nets of C in RTTO order > Primary input variables\n(5)\nHere t is the free variable used in the miter polynomial, and Z, Zs are the\nword-level outputs of",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "5.1",
+        "contenido": "and then compute U(XP I) from EL using Algorithm 2.\n8\nExperimental Results\nWe have performed rectiﬁcation experiments on ﬁnite ﬁeld arithmetic circuits\nthat are used in cryptography, where the implementation is diﬀerent from the\nspeciﬁcation due to exactly one gate.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "5.1",
+        "contenido": ", Sect. 7 and Algorithm 2—using the SINGULAR\nsymbolic algebra computation system [ver.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "5.1",
+        "contenido": "Algorithm 2 Mem\nMas\nMont\n4\n48\n96 0.09\n0.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "5.1",
+        "contenido": ", along with eﬃcient\nGB-computation of the ideals EL, EH, is applied at a net xi ∈X, such that the\ncircuit is rectiﬁable at xi. Table 1 compares the execution time for the SAT-based\napproach of [16] against ours (Theorem 5.",
+        "secciones_relacionadas": [
+          "IV.5"
+        ]
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "5.1",
+        "contenido": "Algorithm 2 Mem\n4\n48\n0.01\n0.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "5.1",
+        "contenido": "Algorithm 2 Mem\n8\n243\n0.05\n0.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "5.1",
+        "contenido": "at a gate output which cannot rectify the circuit. We used\nthe Montgomery multiplier as the speciﬁcation and a Mastrovito multiplier as\nthe implementation.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "5.1",
+        "contenido": "resulted in a memory explosion and con-\nsumed ∼30 GB of memory within 5–6 min. This is due to the fact that when\n1 ̸∈EL + EH, then GB(EL + EH) is not equal to {1} and the Gr¨obner basis\nalgorithm produces a very large output.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Lema",
+        "numero": "3.1",
+        "contenido": "(From [36]). For an arbitrary ideal J ⊂Fq[x1, .",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Lema",
+        "numero": "3.2",
+        "contenido": "(Lemma 3.4 in [36]).",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Lema",
+        "numero": "3.2",
+        "contenido": "Therefore, the point\n(c) in the variety of JI can be extended to a point (a, c) in the variety of JA.\nThis implies that the ideals JA and JB vanish at (a, b, c).",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Lema",
+        "numero": "7.1",
+        "contenido": "(Product Criterion [40]). For two polynomials fi, fj in any poly-\nnomial ring R, if the equality lm(fi) · lm(fj) = LCM(lm(fi), lm(fj)) holds, i.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Lema",
+        "numero": "7.1",
+        "contenido": "Moreover, computing Spoly(fm, fo) results in\nSpoly(fm, fo) = t(ZS + z0 + · · · + zk−1αk−1) + 1. Once again, RTTO > ensures\nthe following:\nLemma 7.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Lema",
+        "numero": "7.2",
+        "contenido": "and its proof, we have that h = t · r + 1 and Z +\nZS\nG={JL+J0}\n−−−−−−−−→+= r, with r composed of primary input bits. Let r = e+r′, where\ne = lt(r) is the leading term and r′ = r −e is tail(r), both expressed in primary\ninput bits.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Lema",
+        "numero": "7.2",
+        "contenido": "Now consider the polynomial (tr′ + 1)(r) + e\n(tr′ + 1)(r) + e = (tr′ + 1)(e + r′) + e\n= ter′ + tr′2 + e + r′ + e\n= ter′ + tr′2 + r′\n(10)\nThe polynomial in Eq. (10) can be further reduced by h which results in 0 imply-\ning that Spoly(fm, h)\n{JL+J0}∪{h}\n−−−−−−−−−→+ 0.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Proposición",
+        "numero": "5.1",
+        "contenido": "Given two ideals J1 and J2 over some ﬁnite ﬁeld such that\nV (J1) ∩V (J2) = ∅, there exists a polynomial U which satisﬁes V (J1) ⊆V (U) ⊆\nV (J2).\nProof.",
+        "secciones_relacionadas": [
+          "IV.5"
+        ]
+      },
+      {
+        "tipo": "Proposición",
+        "numero": "5.1",
+        "contenido": ", we can ﬁnd a\npolynomial U(XP I) such that,\nVXP I(EL) ⊆VXP I(U(XP I)) ⊆VXP I(EH).\n(3)\nRectiﬁcation of Arithmetic Circuits with Craig Interpolants in Finite Fields\n91\nNote, however, that since VXP I(EL), VXP I(EH) are considered over only primary\ninput bits, they contain points from F|XP I|\n2\n.",
+        "secciones_relacionadas": []
+      }
+    ],
+    "algoritmos_identificados": [
+      {
+        "nombre": "1",
+        "descripcion": ", takes as input the set of polynomial F = {f1, . . . , fs} and computes",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "1",
+        "descripcion": ". Buchberger’s Algorithm",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "2",
+        "descripcion": ". At every recursive step, we also reduce the interme-",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "2",
+        "descripcion": ". Compute U from J such that V (U) = V (J)",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "2",
+        "descripcion": ", we compute U(XP I) from EL to be",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "1",
+        "descripcion": ", line 4) whose leading monomials are relatively prime, as they",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "1",
+        "descripcion": "for computing",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "1",
+        "descripcion": "). This polynomial h now needs to be paired with other polynomials",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "2",
+        "descripcion": ".",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "2",
+        "descripcion": "—using the SINGULAR",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "2",
+        "descripcion": "Mem",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "2",
+        "descripcion": "column. The last column in the table shows the",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "2",
+        "descripcion": "Mem",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "2",
+        "descripcion": "Mem",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "computes",
+        "descripcion": "the smallest",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "for",
+        "descripcion": "the rectiﬁcation",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "for",
+        "descripcion": "computing the rectiﬁcation",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "for",
+        "descripcion": "obtain-",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "called",
+        "descripcion": "the interpolation system con-",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "for",
+        "descripcion": "computing an interpolant and prove that the computed",
+        "tipo": "desconocido"
+      }
+    ],
+    "contribuciones": [
+      "We address the problem of rectiﬁcation of buggy ﬁnite ﬁeld arithmetic circuits.",
+      "against\nSAT-based approaches.",
+      "scalable, we further show how to exploit the topological\nstructure of the given circuit to improve this computation.",
+      "is complete, as it can\nalways compute a single-ﬁx rectiﬁcation function, if one exists.",
+      "requires that veriﬁcation\nbe performed to detect the presence of a bug."
+    ],
+    "aplicabilidad_propuesta9": {
+      "verificacion_circuitos": false,
+      "sintesis_parcial": true,
+      "bases_groebner": false,
+      "campos_finitos": true,
+      "integracion_sat": true,
+      "tiene_teoremas_utiles": true,
+      "tiene_algoritmos": true,
+      "cobertura_secciones": 0.23076923076923078
+    }
+  },
+  "533df64579a7": {
+    "titulo": "An Algebraic Approach to Verifying Galois-Field Arithmetic Circuits with Multiple-Valued Characteris",
+    "autores": [
+      "Ito"
+    ],
+    "año": 2021,
+    "relevancia_total": 0.67,
+    "mapeo_secciones": {
+      "IV.5": {
+        "titulo_seccion": "Integración SAT/SMT",
+        "conceptos_encontrados": {
+          "SAT": [
+            "tion-based\nveriﬁcation are practically impossible. Conventional formal\nveriﬁcation methods based on satisﬁability solvers, satisﬁa-\nbility modulo theories solvers, and binary decision diagrams\n(BDDs) can",
+            "are practically impossible. Conventional formal\nveriﬁcation methods based on satisﬁability solvers, satisﬁa-\nbility modulo theories solvers, and binary decision diagrams\n(BDDs) cannot be eﬃciently applie",
+            "polynomial contains a particu-\nlar product term. BDDs are diﬀerent from ZDDs in that\nthey represent satisfaction conditions. The signal value of a\nGF arithmetic circuit frequently changes with its input"
+          ],
+          "solvers": [
+            "iﬁcation are practically impossible. Conventional formal\nveriﬁcation methods based on satisﬁability solvers, satisﬁa-\nbility modulo theories solvers, and binary decision diagrams\n(BDDs) cannot be eﬃciently a",
+            "entional formal\nveriﬁcation methods based on satisﬁability solvers, satisﬁa-\nbility modulo theories solvers, and binary decision diagrams\n(BDDs) cannot be eﬃciently applied to GF arithmetic cir-\ncuits. In [7"
+          ]
+        },
+        "relevancia": 0.5
+      }
+    },
+    "teoremas_identificados": [
+      {
+        "tipo": "Teorema",
+        "numero": "6.1",
+        "contenido": "], such that the polynomial set\nG can be regarded as a Gr¨obner basis with RTTO (i.e.",
+        "secciones_relacionadas": []
+      }
+    ],
+    "algoritmos_identificados": [
+      {
+        "nombre": "1",
+        "descripcion": "shows the algorithmic description of the",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "1",
+        "descripcion": "Algorithm of the polynomial reduction",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "1",
+        "descripcion": "eventually halts, owing to the deﬁnition of",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "1",
+        "descripcion": "increases in proportion to the number of nodes",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "1",
+        "descripcion": ", we reduce the output variables",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "1",
+        "descripcion": ". Thus, the ver-",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "follows",
+        "descripcion": "an algebraic",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "of",
+        "descripcion": "our",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "of",
+        "descripcion": "lines 4–5 until z cannot be reduced.",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "is",
+        "descripcion": "almost",
+        "tipo": "desconocido"
+      }
+    ],
+    "contribuciones": [],
+    "aplicabilidad_propuesta9": {
+      "verificacion_circuitos": false,
+      "sintesis_parcial": false,
+      "bases_groebner": false,
+      "campos_finitos": false,
+      "integracion_sat": true,
+      "tiene_teoremas_utiles": true,
+      "tiene_algoritmos": true,
+      "cobertura_secciones": 0.07692307692307693
+    }
+  },
+  "954d0c2087d3": {
+    "titulo": "Incremental column-wise verification of arithmetic circuits using computer algebra",
+    "autores": [
+      "Kaufmann"
+    ],
+    "año": 2020,
+    "relevancia_total": 0.695,
+    "mapeo_secciones": {
+      "IV.2": {
+        "titulo_seccion": "Optimización de Funciones Patch",
+        "conceptos_encontrados": {
+          "NP-hard": [
+            "e bit-size of p and G in the natural\nencoding as a measure for the problem size, this problem is co-NP-hard.\nProof Circuit SAT is the problem to decide for a given circuit with n gates and one output\nbit whe",
+            "bit whether it produces the output 1 for at least one choice of inputs. This problem is known\nto be NP-hard. Consequently, the problem of deciding whether a given circuit with n gates\nand one output bit s pr",
+            "en circuit with n gates\nand one output bit s produces the output 1 for every choice of inputs is co-NP-hard. A circuit\nC returns 1 for every input iff s −1 ∈J(C). As the Gröbner basis G for the circuit C has"
+          ]
+        },
+        "relevancia": 0.3333333333333333
+      },
+      "IV.5": {
+        "titulo_seccion": "Integración SAT/SMT",
+        "conceptos_encontrados": {
+          "SAT": [
+            "lier circuits is still considered to be hard. A\ncommon approach models the veriﬁcation problem as a satisﬁability (SAT) problem, in which\nthe circuit is translated into a formula in conjunctive normal fo",
+            "s still considered to be hard. A\ncommon approach models the veriﬁcation problem as a satisﬁability (SAT) problem, in which\nthe circuit is translated into a formula in conjunctive normal form (CNF) which",
+            "he circuit is translated into a formula in conjunctive normal form (CNF) which is then passed\non to SAT-solvers. In order to stimulate the development of fast SAT solving techniques for\narithmetic circui"
+          ],
+          "solvers": [
+            "ircuit is translated into a formula in conjunctive normal form (CNF) which is then passed\non to SAT-solvers. In order to stimulate the development of fast SAT solving techniques for\narithmetic circuit veriﬁc",
+            "d that miters of even small multipliers produce very hard SAT\nproblems. The weak performance of SAT solvers on this benchmark set lead to the conjecture\nthat verifying miters of multipliers and other ring pr",
+            "F\nneeds exponential sized resolution proofs [6], which would imply exponential run-time of\nCDCL SAT solvers. However, this conjecture was recently rebutted. In [2] it was shown that\nsuch ring properties do a"
+          ]
+        },
+        "relevancia": 0.5
+      }
+    },
+    "teoremas_identificados": [
+      {
+        "tipo": "Teorema",
+        "numero": "1",
+        "contenido": "Let C be a circuit, and let G be as in Deﬁnition 6. Furthermore let ≤be a reverse\ntopological lexicographic term order where the variables are ordered such that the variable\nof a gate output is always greater than the variables attached to the input edges of that gate.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "2",
+        "contenido": "For all acyclic circuits C, we have J(C) = I(C).\nProof “⊆” (soundness): Immediately follows from the deﬁnition of J(C).",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "1.",
+        "contenido": "Hence\nby Theorem 1 we can derive a Gröbner basis G for J(C). Let r be the remainder of division\n123\n30\nFormal Methods in System Design (2020) 56:22–54\na0 b0\na0 b1\na1 b0\na1 b1\na2 b0\na2 b1\np00\np01\np10\np11\np20\np21\nc1\ng1\ng2\ng0\nc2\nc3\ns0\ns1\ns2\ns3\ns4\nS0\nS1\nS2\nS3\nS4\ns4\n= c3\n−s4\n+ c3,\nc3\n= p21 ∧c2\n−c3\n+ p21c",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "1",
+        "contenido": ", from Lemma 5 it also follows that r only contains\ninput variables a0, . .",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "1",
+        "contenido": "is used.\nFourth, we do not need Z as coefﬁcient ring if we use computer algebra systems, we\ncan simply choose any ﬁeld containing Z, e.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "2",
+        "contenido": ",\nwhere the “smallest” monomial m is evaluated, allows to determine a concrete choice of input\nassignments for which g does not vanish. In our application of multiplier veriﬁcation these\nevaluations provide counter-examples, in case a circuit is determined not to be a multiplier.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "3",
+        "contenido": "[16] Given an ideal I ⊆Q[X] = Q[Y, Z]. Further let G be a Gröbner basis of\nI with respect to an elimination order Y < Z.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "3",
+        "contenido": "demand that we need to calculate a new Gröbner basis\nH w.r.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "4",
+        "contenido": "Theorem 4 Let G ⊆Q[X] = Q[Y, Z] be a Gröbner basis with respect to some term order <.\nLet G A = G ∩Q[Y] and G B = G\\G A.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "3",
+        "contenido": "we receive\n(⟨G A⟩+ ⟨G B⟩) ∩Q[Y]\n= ⟨GB(G A ∪HY , <Z) ∪HZ⟩∩Q[Y]\n= ⟨GB(G A ∪HY , <Z)⟩.\nSince computation of a Gröbner basis does not change the ideal, we have\n⟨GB(G A ∪HY , <Z)⟩= ⟨G A ∪HY ⟩= ⟨G A⟩+ ⟨HY ⟩.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "3",
+        "contenido": "we need to ﬁnd an elimination order <Z such that Y < Z. So\nfar we used in Example 3 a lexicographic term ordering < with\nb0 < b1 < a0 < a1 < a2 < p00 < s0 < p01 < p10 < s1 < c1\n< p11 < p20 < g0 < g1 < g2 < s2 < c2 < p21 < s3 < c3 < s4\nWe choose <Z such that < and <Z restricted on Y are equal, i.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "1.",
+        "contenido": "However the choice of order has an inﬂuence on the number of monomials\nin the intermediate reduction result [35]. Hence, in addition to rewriting and reducing the\nGröbner basis G, choosing an appropriate term and hence reduction order has a tremendous\neffect on computation time.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "1",
+        "contenido": "are fulﬁlled and hence the gate and input ﬁeld\npolynomials form a Gröbner basis.\nIn the row-wise approach the gates are ordered according to their backward level.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "5",
+        "contenido": "Let C be a circuit where all carry recurrence relations are contained in I(C),\ni.e.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "1",
+        "contenido": "are fulﬁlled.\nCorollary 3 The set Gi is a Gröbner basis for the slice ideal ⟨Gi⟩.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "1",
+        "contenido": "with C replaced by Si and G replaced by Gi.\n⊓⊔\nSince the ideal ⟨Gi⟩contains all the ﬁeld polynomials Fi for the gate variables in Si,\nwe may use them in the reduction process to eliminate exponents greater than 1 in the\nintermediate reduction results.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "6",
+        "contenido": "Algorithm 2 returns true iff C is a multiplier.\nProof By deﬁnition Ri := −Ci +2Ci+1+si −Pi ∈⟨Gi ∪Fi⟩.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "5.",
+        "contenido": "⊓⊔\nConsequently Algorithm 2 returns false iff a multiplier is incorrect, i.e.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "7",
+        "contenido": "Let C, C′ be two circuits and \u00060, . .",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "1.",
+        "contenido": "Further let ≤∪be such that ≤, ≤′ are contained\nin ≤∪. Then G ∪G′ is a Gröbner basis for I(C ∪C′) w.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "7",
+        "contenido": "we deﬁne our incremental equivalence checking algorithm, cf. Alg 3.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "6",
+        "contenido": "we show correctness of Algorithm 3.\nAlgorithm 3: Equivalence Checking Algorithm\nInput : Circuits C, C′ with sliced Gröbner bases Gi\nOutput: Decide if C and C′ are equivalent (C ≡C′)\n1 \u0006m ←0;\n2 for i ←m −1 to 0 do\n3\n\u0006i ←Remainder (2\u0006i+1 + si −s′\ni, Gi ∪Fi)\n4 return \u00060 = 0\nTheorem 8 Algorithm 3 return",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "7.",
+        "contenido": "⊓⊔\n9 Engineering\nIn this section we present the outline of our tool AigMulToPoly [28], cf. Algorithm 4, and\npresent a novel approach to deﬁne column-wise slices.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "2",
+        "contenido": ", we can add these polynomials to the Gröbner basis without violating the\nGröbner basis property.\nPartial Product Elimination is handled internally.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Lema",
+        "numero": "1",
+        "contenido": "Every ideal I ⊆K[X] has a Gröbner basis w.r.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Lema",
+        "numero": "2",
+        "contenido": "describes Buchberger’s Criterion, which states when a basis of\nan ideal is a Gröbner basis. Given an arbitrary basis of an ideal, Buchberger’s algorithm [11]\nis able to compute a Gröbner basis for it in ﬁnitely many steps.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Lema",
+        "numero": "2",
+        "contenido": "Let G ⊆K[X]\\{0} be a basis of an ideal I = ⟨G⟩. We deﬁne S-polynomials\nspol(p, q) := lcm(lt(p), lt(q))\n\u0002\np\nlm(p) −\nq\nlm(q)\n\u0003\nfor all p, q ∈K[X]\\{0}, with lcm the least common multiple.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Lema",
+        "numero": "3",
+        "contenido": "(Productcriterion) If p, q ∈K[X]\\{0}aresuchthattheleadingtermsarecoprime,\ni.e.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Lema",
+        "numero": "3",
+        "contenido": "suggests that if all leading terms of the polynomials in a\nbasis G of an ideal I are coprime, i.e.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Lema",
+        "numero": "4",
+        "contenido": "(Multivariate division with remainder) Let the set of terms be ordered according\nto a ﬁxed order < and let P = (p1, . .",
+        "secciones_relacionadas": []
+      }
+    ],
+    "algoritmos_identificados": [
+      {
+        "nombre": "1",
+        "descripcion": ", as derivation procedure. It can be shown that whenever G",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "1",
+        "descripcion": ". We call the polynomials hi the co-factors of f and the polynomial r is called",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "1",
+        "descripcion": "Multivariate Division Algorithm [16]",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "2",
+        "descripcion": ", works",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "2",
+        "descripcion": "Multiplier Checking Algorithm",
+        "tipo": "Verificación"
+      },
+      {
+        "nombre": "2",
+        "descripcion": "returns true iff C is a multiplier.",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "2",
+        "descripcion": "returns false iff a multiplier is incorrect, i.e., C0 ̸= 0. As",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "3",
+        "descripcion": ".",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "3",
+        "descripcion": "Equivalence Checking Algorithm",
+        "tipo": "Verificación"
+      },
+      {
+        "nombre": "3",
+        "descripcion": "returns true iff (C ≡C′).",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "4",
+        "descripcion": ", and",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "4",
+        "descripcion": "Outline of our tool AigMulToPoly",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "2",
+        "descripcion": "to a non-incremental veriﬁcation approach, where the complete word-level speciﬁcation",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "for",
+        "descripcion": "this so-called ideal membership problem: Given a polynomial f ∈K[X] and",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "of",
+        "descripcion": "the proof of Theorem 4",
+        "tipo": "desconocido"
+      }
+    ],
+    "contribuciones": [
+      "we present an extension of our incremental column-wise veriﬁ-\ncation approach, which can be used to incrementally derive the equivalence of two arbitrary\ngate-level circuits in a column-wise fashion.",
+      "we revise our engineering techniques and present a simple alternative method\nto deﬁne column-wise slices.",
+      "based on\n123\n52\nFormal Methods in System Design (2020) 56:22–54\nTable 6 Incremental column-wise equivalence checking with and without Adder-Rewriting\nmult\nn\nLingeling [5]\nABC [3]\n−Adder Rew."
+    ],
+    "aplicabilidad_propuesta9": {
+      "verificacion_circuitos": false,
+      "sintesis_parcial": false,
+      "bases_groebner": false,
+      "campos_finitos": false,
+      "integracion_sat": true,
+      "tiene_teoremas_utiles": true,
+      "tiene_algoritmos": true,
+      "cobertura_secciones": 0.15384615384615385
+    }
+  },
+  "f374ad340d99": {
+    "titulo": "Practical algebraic calculus and Nullstellensatz with the checkers Pacheck and Pastèque and Nuss-Che",
+    "autores": [
+      "Kaufmann"
+    ],
+    "año": 2024,
+    "relevancia_total": 0.795,
+    "mapeo_secciones": {
+      "II.5": {
+        "titulo_seccion": "Extensión a Campos Finitos",
+        "conceptos_encontrados": {
+          "Nullstellensatz": [
+            "Design (2024) 64:73–107\nhttps://doi.org/10.1007/s10703-022-00391-x\nPractical algebraic calculus and Nullstellensatz with the\ncheckers Pacheck and Pastèque and Nuss-Checker\nDaniela Kaufmann1\n· Mathias Fleury1 · Armin",
+            "ant to increase the trust in automated reasoning tools. For algebraic reasoning,\ntwo proof systems, Nullstellensatz and polynomial calculus, are available and are well-known\nin proof complexity. A Nullstellensatz pr",
+            "s, Nullstellensatz and polynomial calculus, are available and are well-known\nin proof complexity. A Nullstellensatz proof captures whether a polynomial can be repre-\nsented as a linear combination of a given set of"
+          ]
+        },
+        "relevancia": 0.25
+      },
+      "IV.5": {
+        "titulo_seccion": "Integración SAT/SMT",
+        "conceptos_encontrados": {
+          "SAT": [
+            "4) 64:73–107\nhttps://doi.org/10.1007/s10703-022-00391-x\nPractical algebraic calculus and Nullstellensatz with the\ncheckers Pacheck and Pastèque and Nuss-Checker\nDaniela Kaufmann1\n· Mathias Fleury1 · Armi",
+            "ease the trust in automated reasoning tools. For algebraic reasoning,\ntwo proof systems, Nullstellensatz and polynomial calculus, are available and are well-known\nin proof complexity. A Nullstellensatz p",
+            "lensatz and polynomial calculus, are available and are well-known\nin proof complexity. A Nullstellensatz proof captures whether a polynomial can be repre-\nsented as a linear combination of a given set of"
+          ],
+          "solvers": [
+            "different solving techniques are used, two\nproof certiﬁcates in distinct formats are generated. SAT solvers generate a DRUP proof and\ncomputer algebra techniques produce a PAC proof. In order to obtain a sin",
+            "-\n015-9335-3\n6. Bright C, Kotsireas I, Ganesh V (04 2018) Applying computer algebra systems and SAT solvers to the\nWilliamson conjecture. J Symb Comput. https://doi.org/10.1016/j.jsc.2019.07.024\n7. BrightC,K",
+            "ure. J Symb Comput. https://doi.org/10.1016/j.jsc.2019.07.024\n7. BrightC,KotsireasI,GaneshV(2019)SATsolversandcomputeralgebrasystems:apowerfulcombination\nfor mathematics. CoRR arXiv:abs/1907.04408\n8. Buchber"
+          ]
+        },
+        "relevancia": 0.5
+      }
+    },
+    "teoremas_identificados": [
+      {
+        "tipo": "Teorema",
+        "numero": "1",
+        "contenido": "Let K be an algebraically closed ﬁeld and G ⊆K[X], f ∈K[X]. It holds\nG ⊢+ f ⇐⇒G |\bK f .",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "1",
+        "contenido": "that the extended PC including the radical rule is\ncorrect (“⇒”) and complete (“⇐”).\nAlso the extended calculus ⊢+ is decidable.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "1",
+        "contenido": "we consider models u ∈Kl. For our applications, only models u ∈{0, 1}l =\nBl ⊆Kl matter.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "1",
+        "contenido": ", we are only able to derive\nthat G ⊬+ f \b⇒G ̸|\bK f .\nThis means that in general an ideal membership test is not sufﬁcient for veriﬁcation and\nwe would need to involve the stronger radical membership test to prove non-existence of\nmodels.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "1",
+        "contenido": ", cf. Corollary 2.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "1",
+        "contenido": "by an ideal membership test.\nExample 1 This example shows that the output c of an XOR gate over an input a and its\nnegation b = ¬a is always true, i.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "2",
+        "contenido": "(Soundness) Let G ⊆R[X] be a ﬁnite set of polynomials and f ∈R[X], then\nG ∪B(X) ⊢f\n⇒G |\bB f .\nProof If G ∪B(X) ⊢f then f ∈⟨G⟩+ ⟨B(X)⟩by deﬁnition.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "3",
+        "contenido": "(Completeness) Let R be an integral domain and let G ⊆R[X] be a ﬁnite set of\npolynomials with UMLT. Suppose further that\n∀g ∈G : (lc(g)−1 tail(g))2 + (lc(g)−1 tail(g)) ∈⟨B(X)⟩.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "2",
+        "contenido": "we derive G |\bB p and accordingly\nG |\bB f −p = r by Lemma 1. Now assume r ̸= 0 and let m be a monomial of r which\ncontains the smallest number of variables.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "3",
+        "contenido": "is missing, the theorem is wrong, as can\nbe seen in the following examples.\nFirst, let G = {xyz + xy −x −y} ⊆Z[x, y, z] and f = x −y ∈Z[x, y, z].",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "3",
+        "contenido": ", it is somewhat stronger than necessary. What\nreally enters through Lemma 3 into the proof of Theorem 3 is the assumption that R is a\nring in which the formula ∀x ∈R : x(x −1) = 0 ⇒x = 0 ∨x = 1 is true.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Lema",
+        "numero": "8.13",
+        "contenido": "] and generalizes Thm. 1 of [12].",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Lema",
+        "numero": "1",
+        "contenido": "If G |\bB p and G |\bB q then G |\bB q ± p.\nLemma 2 Let G ⊆R[X] be a ﬁnite set of polynomials with UMLT.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Lema",
+        "numero": "3",
+        "contenido": "Assume that R is an integral domain. Let p ∈R[X] with p2 −p ∈⟨B(X)⟩=\n⟨{x2 −x | x ∈X}⟩.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Lema",
+        "numero": "2",
+        "contenido": ", we obtain p ∈⟨G⟩+ ⟨B(X)⟩and r ∈R[X0(G)] with f = p + r.\nThus G ∪B(X) ⊢p by deﬁnition.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Lema",
+        "numero": "1.",
+        "contenido": "Now assume r ̸= 0 and let m be a monomial of r which\ncontains the smallest number of variables. Consider the assignment ϕ that maps x ∈X0(G)\nto 1 if it appears in m and to 0 otherwise.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Lema",
+        "numero": "3.",
+        "contenido": "We extend the assignment ϕ to x by choosing ϕ(x) = ϕ(−α−1t). We continue in\nthis fashion until all leading terms of G are assigned.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Lema",
+        "numero": "3",
+        "contenido": "into the proof of Theorem 3 is the assumption that R is a\nring in which the formula ∀x ∈R : x(x −1) = 0 ⇒x = 0 ∨x = 1 is true. This holds in\nevery integral domain, but also in some rings that are not integral domains, for example in\nrings Z2k for k > 1.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Lema",
+        "numero": "4",
+        "contenido": "Let k ∈N \\ {0}, let ϕ be an assignment in the sense of Deﬁnition 6, and let\np ∈Z2k[X] be such that p2 −p ∈⟨B(X)⟩. Then ϕ(p) ∈B = {0, 1}.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Lema",
+        "numero": "3.",
+        "contenido": "Induction step k →k + 1: Assume p ∈Z2k+1[X] with ϕ(p2 −p) = 0 mod 2k+1. Let\nnow ϕ(p) = ϵ with ϵ ∈Z2k+1.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Proposición",
+        "numero": "1",
+        "contenido": "Ext preserves the original models on X.\nProof We show that adding pv := −v + p does not affect the models of G ∪B(X) ⊆R[X].",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Corolario",
+        "numero": "1",
+        "contenido": "Let K be an algebraically closed ﬁeld and assume G ⊆K[X], f ∈K[X], and\ny /∈X. We have G ∪{y f −1} ⊢1 ⇐⇒G |\bK f .",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Corolario",
+        "numero": "2",
+        "contenido": "Let G ⊆K[X], f ∈K[X], for any ﬁeld K. Then the following holds: G∪B(X) ⊢\nf ⇐⇒G |\bB f .",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Corolario",
+        "numero": "1",
+        "contenido": ", allows us to replace the radical proof\nby an ideal membership test.\nIf all variables are Boolean, which is often the case in algebraic veriﬁcation, we can further\nsimplify Theorem 1, cf.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Corolario",
+        "numero": "2.",
+        "contenido": "First, we relax on K being algebraically closed, because\nwe are only considering a ﬁnite number of models Bl. Second, because of the ﬁniteness of Bl,\nG ∪B(X) is a zero-dimensional ideal, and using Seidenbergs’s Lemma we are able to deduce\n⟨G ∪B(X)⟩= √⟨G ∪B(X)⟩.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Corolario",
+        "numero": "3",
+        "contenido": "(Completeness for Z2k) Let R = Z2k for k ≥1 and\nlet G ⊆R[X] be a ﬁnite set of polynomials with UMLT.\n123\nFormal Methods in System Design (2024) 64:73–107\n83\nAlgorithm 1: Proof-Checking(G ∪B(X), R, f )\nInput : Constraint set G ∪B(X), PAC steps R = r1, .",
+        "secciones_relacionadas": []
+      }
+    ],
+    "algoritmos_identificados": [
+      {
+        "nombre": "1",
+        "descripcion": "Proof-Checking(G ∪B(X), R, f )",
+        "tipo": "Verificación"
+      },
+      {
+        "nombre": "1",
+        "descripcion": ". Checking each step allows pinpointing the ﬁrst",
+        "tipo": "Verificación"
+      },
+      {
+        "nombre": "2",
+        "descripcion": "Reduction(p, pv, v)",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "2",
+        "descripcion": ". We again treat B(X) implicitly, thus we never explicitly reduce by a polynomial",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "2",
+        "descripcion": ".",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "2",
+        "descripcion": "that lm(pv) = −v. Because of the UMLT property and the fact that all leading",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "2",
+        "descripcion": "essentially boils down to substituting v = lt(pv)",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "2",
+        "descripcion": "returns polynomials h,r ∈Z[X] such that p+hpv = r mod ⟨B(X)⟩∈Z[X].",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "2",
+        "descripcion": ". Note that p and pv are both contained in G(C) and",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "2",
+        "descripcion": ").",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "3",
+        "descripcion": "Add-to-basis-representation( f , h, base(r))",
+        "tipo": "Gröbner"
+      },
+      {
+        "nombre": "2",
+        "descripcion": ". To keep track of the rewriting steps we",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "2",
+        "descripcion": "in base(r).",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "3",
+        "descripcion": "is an element of G(C), i.e. base( f ) = {( f , 1)}, we add the tuple ( f , h)",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "3",
+        "descripcion": ". Let G(C) = {p1, p2, p3} ⊆Z[X]",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "2",
+        "descripcion": "and reduce the spec-",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "3",
+        "descripcion": ". After the",
+        "tipo": "desconocido"
+      }
+    ],
+    "contribuciones": [
+      "now a modiﬁed proof format, called LPAC\n(practical algebraic calculus + linear combinations).",
+      "and our experimental\nresults demonstrate that we are able to generate compact NSS proofs."
+    ],
+    "aplicabilidad_propuesta9": {
+      "verificacion_circuitos": false,
+      "sintesis_parcial": false,
+      "bases_groebner": false,
+      "campos_finitos": true,
+      "integracion_sat": true,
+      "tiene_teoremas_utiles": true,
+      "tiene_algoritmos": true,
+      "cobertura_secciones": 0.15384615384615385
+    }
+  },
+  "28d8c87c0358": {
+    "titulo": "Extracting Linear Relations from Gröbner Bases for Formal Verification of And-Inverter Graphs",
+    "autores": [
+      "Kaufmann",
+      "Berthomieu"
+    ],
+    "año": 2025,
+    "relevancia_total": 0.8550000000000001,
+    "mapeo_secciones": {
+      "II.5": {
+        "titulo_seccion": "Extensión a Campos Finitos",
+        "conceptos_encontrados": {
+          "Nullstellensatz": [
+            "018-00329-2\n20. Kaufmann, D., Fleury, M., Biere, A., Kauers, M.: Practical Algebraic Calcu-\nlus and Nullstellensatz with the Checkers Pacheck and Pastèque and Nuss-\nChecker. Formal Methods Syst. Des. 64(1), 73–107 ("
+          ]
+        },
+        "relevancia": 0.25
+      },
+      "IV.3": {
+        "titulo_seccion": "Síntesis sobre Campos de Característica 2",
+        "conceptos_encontrados": {
+          "FGLM": [
+            "ve to compute than degree-based\nGröbner bases. Yet, change of order algorithms, such as the seminal FGLM\none [11] can convert a Gröbner basis into another one for different order. In our\nsetting of verify",
+            "n is the\nnumber of input variables of the AIG. Hence, for large n, this is impractical.\nVariants of FGLM exploiting the structure of the input and output Gröbner\nbases under some genericity assumptions ex",
+            ". 16(4),\n329–344 (1993). https://doi.org/10.1006/jsco.1993.1051\n12. Faugère, J.Ch., Mou, C.: Sparse FGLM algorithms. Journal of Symbolic Compu-\ntation 80(3), 538–569 (2017). https://doi.org/10.1016/j.jsc."
+          ]
+        },
+        "relevancia": 0.25
+      },
+      "IV.5": {
+        "titulo_seccion": "Integración SAT/SMT",
+        "conceptos_encontrados": {
+          "SAT": [
+            "a\nrepetition of infamous failures, such as the Pentium FDIV bug [32]. Established\nmethods based on satisfiability solving (SAT) [4], or binary decision diagrams\n(BDDs) [7] often struggle with the comple",
+            "s failures, such as the Pentium FDIV bug [32]. Established\nmethods based on satisfiability solving (SAT) [4], or binary decision diagrams\n(BDDs) [7] often struggle with the complex non-linear structure o",
+            "seOrderOpt [21], DyPoSub [29], and AMulet2 [17,18], includ-\ning its variant TeluMA [15]. In [17,18] SAT solving is used to rewrite certain\nparts of the multiplier before applying an incremental column-wi"
+          ]
+        },
+        "relevancia": 0.25
+      }
+    },
+    "teoremas_identificados": [
+      {
+        "tipo": "Teorema",
+        "numero": "1",
+        "contenido": "If the specification polynomial is linear, then the ideal membership of the speci-\nfication can be decided using only the linear polynomials of the Gröbner basis.\nWe linearize the specification by replacing all non-linear monomials σi in S\nwith new extension variables ti.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "1.",
+        "contenido": "Let p ∈K[X] with deg(p) = 1, I ⊆K[X] be an ideal. Let G be a\nGröbner basis of I with respect to ≺drl and let G1 = {g ∈G | deg(g) ≤1}.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "1",
+        "contenido": ", can\nbe applied to general DAGs. The key property of the graph is that it must be\nacyclic.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "1",
+        "contenido": "moreover shows that we can significantly sim-\nplify the algorithm for checking the ideal membership of S. Instead of repeated\npolynomial substitution, with potential non-linear intermediate reduction re-\nsults, we pick gi ∈G1, such that lm(gi) = lm(S), multiply gi by a constant αi\nsuch that lc(S) = ",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "1.",
+        "contenido": "Example 3. Consider again the AIG of Example 1.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "4",
+        "contenido": "in [19] has shown that we can locally rewrite elements of the ≺lex-\nGröbner basis without jeopardizing the Gröbner basis property as long as the\nleading monomials remain the same. We apply the same technique and locally\nrewrite gate polynomials from quadratic to linear polynomials that will be used\n",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "1",
+        "contenido": ", we know that a full ≺drl-Gröbner basis of\na circuit C must contain a linear polynomial plin with the same leading monomial\nas p. If this condition is not met, then the circuit does not satisfy the specification,\nas we cannot further reduce S.",
+        "secciones_relacionadas": [
+          "IV.5"
+        ]
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "1.",
+        "contenido": "While our approach guarantees the completeness of the verification process,\nit comes with a practical limitation: computational complexity. If the sub-circuit\ngrows too large (i.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Lema",
+        "numero": "1",
+        "contenido": "(see [8, Chap. 2, Sec.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Lema",
+        "numero": "2",
+        "contenido": "(see [8, Chap. 2, Sec.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Lema",
+        "numero": "3.",
+        "contenido": "Let p ∈K[X], I ⊆K[X]. Let Σ = {ti −σi | ti /∈X ∧σi ∈p ∧\ndeg(σi) > 1}.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Lema",
+        "numero": "3.",
+        "contenido": "Linear Gröbner Basis Polynomials for AIG Verification\n363\nAlgorithm 1: Linear Gröbner basis reduction\nInput\n: Circuit C in AIG format, Specification polynomial S\nOutput: Determine whether C fulfills the specification\n1 Ginit ←Gate-Polynomials(C) ∪Boolean-Input-Polynomials(C);\n2 Slin, Gext ←Linearize",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Lema",
+        "numero": "3",
+        "contenido": "provides us with a methodology on\nhow to linearize the specification S by introducing extension variables to repre-\nsent non-linear terms. However, some of the terms might already be contained\nin the polynomial encoding of the circuit.",
+        "secciones_relacionadas": []
+      }
+    ],
+    "algoritmos_identificados": [
+      {
+        "nombre": "1",
+        "descripcion": "Linear Gröbner basis reduction",
+        "tipo": "Gröbner"
+      },
+      {
+        "nombre": "2",
+        "descripcion": "Verification-via-Locally-extracting-Linear-Polynomials",
+        "tipo": "Verificación"
+      },
+      {
+        "nombre": "3",
+        "descripcion": "Preprocessing",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "4",
+        "descripcion": "Linearize-Single-Polynomial",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "that",
+        "descripcion": "guarantees soundness and completeness of the verifi-",
+        "tipo": "desconocido"
+      }
+    ],
+    "contribuciones": [
+      "is to derive the theoretical foundations of this observa-\ntion, including a technical theorem that proves its soundness and completeness.",
+      "is a practical algo-\nrithm that splits the computation of the Gröbner basis into multiple smaller\nmore manageable sub-problems.",
+      "is a theoretical theorem\nthat shows how we can perform the ideal membership test of a specification\npolynomial using only linear polynomial operations.",
+      "an alternative, orthogonal strategy\nthat shifts the focus of the computational effort from rewriting the specifica-\ntion to rewriting the Gröbner basis itself.",
+      "on a set of bench-\nmarks for multiplier verification."
+    ],
+    "aplicabilidad_propuesta9": {
+      "verificacion_circuitos": false,
+      "sintesis_parcial": false,
+      "bases_groebner": false,
+      "campos_finitos": true,
+      "integracion_sat": true,
+      "tiene_teoremas_utiles": true,
+      "tiene_algoritmos": true,
+      "cobertura_secciones": 0.23076923076923078
+    }
+  },
+  "3f9446ec335c": {
+    "titulo": "Improving AMulet2 for verifying multiplier circuits using SAT solving and computer algebra",
+    "autores": [
+      "Kaufmann",
+      "Biere"
+    ],
+    "año": 2023,
+    "relevancia_total": 0.745,
+    "mapeo_secciones": {
+      "II.5": {
+        "titulo_seccion": "Extensión a Campos Finitos",
+        "conceptos_encontrados": {
+          "Nullstellensatz": [
+            "ints\nB(X). AMulet2 supports the practical algebraic calculus\n(PAC) [27], like AMulet1, but now also Nullstellensatz\nproofs [1,21]. Examples for both formats are depicted in\nExample 4.\nPAC proofs consist of a sequenc",
+            "constraints are handled\nimplicitly, i.e., the proof checker internally calculates x ·x =\nx.\nIn the Nullstellensatz proof format, co-factors αi ∈Z[X]\nare provided such that there exist β j ∈Z[X] with L =\n\u0005\ngi∈G(C) α",
+            "//(yab)+(xy-yab)= xy\n7 * 1, -1, z-xy;\n//(-z+xy)*(-1)= z-xy\n8 + 6, 7, z;\n//(xy)+(z-xy)= z\nA proof in Nullstellensatz is -1, -y, -ab. Because\n(−1)(−z + xy)−y(−x +ab)−ab(−y +a +b−2ab) = z,\nafter reducing all exponents."
+          ]
+        },
+        "relevancia": 0.25
+      },
+      "IV.5": {
+        "titulo_seccion": "Integración SAT/SMT",
+        "conceptos_encontrados": {
+          "SAT": [
+            "00688-6\nGENERAL\nSpecial Issue: TACAS 2021\nImproving AMULET2 for verifying multiplier circuits using SAT\nsolving and computer algebra\nDaniela Kaufmann1\n· Armin Biere2\nAccepted: 4 November 2022 / Published",
+            "rticle, we present AMulet2, a fully automatic tool for veriﬁcation of integer multipliers combining SAT solving and\ncomputer algebra. Our tool models multipliers given as and-inverter graphs as a set of",
+            "uctures including monomial sharing.\nKeywords Circuit veriﬁcation · Multipliers · Computer algebra · SAT solving · Gröbner basis · Proof certiﬁcates\n1 Introduction\nFormal veriﬁcation of arithmetic circuit"
+          ],
+          "solvers": [
+            "d-propagate\nadders [36] are hard to verify using computer algebra, but are\neasy to verify using SAT solvers [29]. Therefore, we apply\naddersubstitution[23]andreplacecomplexﬁnalstageadders\nby simple ripple-ca",
+            "rs that can be veriﬁed using com-\nputer algebra. The equivalence of the adders is veriﬁed using\nSAT solvers. The correctness of the simpliﬁed multiplier is\nshown using computer algebra [23].\nThis article pre"
+          ]
+        },
+        "relevancia": 0.5
+      }
+    },
+    "teoremas_identificados": [
+      {
+        "tipo": "Teorema",
+        "numero": "1",
+        "contenido": "(Thm. 5 of [23]) Let J(C) = ⟨G(C) ∪B0(C) ∪\n{2n}⟩⊆Z[X].",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Lema",
+        "numero": "1",
+        "contenido": "(Thm. 11 in [31]) Let p1, p2 ∈Z[X] be such that\nlcm(lt(p1), lt(p2)) = lt(p1) lt(p2).",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Lema",
+        "numero": "1",
+        "contenido": ", top-D-reduction of\nspol(p, q) and gpol(p, q) by {p, q} gives the remainder zero\nfor any choice p, q ∈G(C) ∪B0(C) ∪{2n}.\nHence, the correctness of the circuit can be established by\nD-reducing L by the polynomials G(C) ∪B0(X) ∪{2n} and\nchecking whether the result is zero.",
+        "secciones_relacionadas": []
+      }
+    ],
+    "algoritmos_identificados": [
+      {
+        "nombre": "for",
+        "descripcion": "the so-called ideal membership problem over",
+        "tipo": "desconocido"
+      }
+    ],
+    "contribuciones": [
+      "[23], we apply a combination of SAT solv-\ning and computer algebra."
+    ],
+    "aplicabilidad_propuesta9": {
+      "verificacion_circuitos": false,
+      "sintesis_parcial": false,
+      "bases_groebner": false,
+      "campos_finitos": true,
+      "integracion_sat": true,
+      "tiene_teoremas_utiles": true,
+      "tiene_algoritmos": true,
+      "cobertura_secciones": 0.15384615384615385
+    }
+  },
+  "303556df3338": {
+    "titulo": "Lower bounds for the circuit size of partially homogeneous polynomials",
+    "autores": [
+      "Lê"
+    ],
+    "año": 2017,
+    "relevancia_total": 0.36,
+    "mapeo_secciones": {
+      "II.5": {
+        "titulo_seccion": "Extensión a Campos Finitos",
+        "conceptos_encontrados": {
+          "Nullstellensatz": [
+            "5.\n[14] M. Sombera, Bounds for the Hilbert function of polynomial Ideals and for the\ndegrees in the Nullstellensatz, J. P. A. A., 117/118 (1997), 565-599.\n[15] A. Shpilka and A. Yehudayoff, Arithmetic Circuits: a su"
+          ]
+        },
+        "relevancia": 0.25
+      },
+      "IV.5": {
+        "titulo_seccion": "Integración SAT/SMT",
+        "conceptos_encontrados": {
+          "SAT": [
+            "d by the gate v is homogeneous. Fur-\nther, we say that a homogeneous graph is in normal form, if it satisﬁes the\nfollowing conditions.\n(1) There is no simple gate.\n(2) All edges from the input-gates are",
+            "utes P into an arithmetic circuit Ψ in normal\nhomogeneous form which also computes P and, moreover, satisﬁes the con-\ndition of Theorem 3.5. We shall write the proof of Theorem 3.5 in detail,\nsince it wi",
+            "or the next step and\nneeds not be preserved under later steps).\nStep 2. We transform Φ to Φ1, which satisﬁes the condition (5) of Deﬁ-\nnition 3.4, by replacing any product-gate of in-degree larger than 2"
+          ]
+        },
+        "relevancia": 0.25
+      }
+    },
+    "teoremas_identificados": [
+      {
+        "tipo": "Teorema",
+        "numero": "3.5",
+        "contenido": ") as well as an improved version of the Rax\nexistence of a universal circuit-graph (Theorem 3.6) in the form that is\nneeded in Proposition 4.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "3.5",
+        "contenido": ") and a version of the Raz theorem on the existence\nof a universal circuit-graph (Theorem 3.6).",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "3.5",
+        "contenido": "(cf. [12, Proposition 2.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "3.5",
+        "contenido": "is almost identical with [12, Proposition 2.3] except that\nRaz assumed that m = n.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "3.5",
+        "contenido": "We shall write the proof of Theorem 3.5 in detail,\nsince it will be needed for the proof of Proposition 3.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "3.5",
+        "contenido": "by duplicating q-times any\nsum-gate of out-degree q > 1.\nThe resultant Φ7 may have large circuit\nsize, since we do not have a control over the number of edges outgoing from\nproduct-gate.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "3.5",
+        "contenido": "□\nTheorem 3.6.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "3.6",
+        "contenido": "diﬀers from Proposition 2.8 in [12] only in two instances.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "3.6",
+        "contenido": ", due to Raz [12], is to produce\na circuit-graph Gs,r,n,m with suﬃcient nodes and edges so that the circuit-\ngraph of any normal-homogeneous circuit Φ computing P can be embedded\ninto Gs,r,n,m.\nSet N := N(s, r, n, m) = 16 s(r + 1)2 + 5m + 4n.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "3.5",
+        "contenido": "as follows.\nFirst we describe how to partition the nodes of Gs,r,n,m into 2r levels.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "3.5",
+        "contenido": "; in particular Size(P) ≤16 s(r + 1)2 +\n5m + 4n. We will show how to embed GΨ into Gs,r,n,m.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "3.6",
+        "contenido": "To prove the last assertion of Theorem 3.6 we note that for i ∈[1, r] there\nare at most (r −1)N product-gates on level-(2i −1) and there are exactly\nN sum-gates on level-(2i) of the universal circuit-graph Gs,r,n,m.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "3.6",
+        "contenido": "□\nRemark 3.7.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "3.6",
+        "contenido": ", the universal circuit-\ngraph GL,r,n,m has at most s0 edges leading to the sum-gates. We label\nthese edges with y1, · · · , y¯s, where ¯s ≤s0.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "3.6",
+        "contenido": ", there exists α ∈Fs\nsuch that f(λ) = ΓG(α).\nThis proves (4.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "5.12",
+        "contenido": "Assume that s ≤m −1 and\n(5.15)\n\u0012n + p −1\np\n\u0013\n≥m\n\u0000s+r−1\nr\n\u0001\nm −s\n.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "5.12",
+        "contenido": ", it\nsuﬃces to show that almost every (up to a subset of codimension at least 1)\ntuple Sn,p,m of\n\u0000n+p−1\np\n\u0001\npoints in Fm is (s, r)-weakly elusive, if (5.15) holds.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "5.12",
+        "contenido": "□\n6. Applications\nIn this section we introduce the notion of a multivariate polynomial that\nis homogeneous relative to a subset of its variables (Deﬁnition 6.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "5.12",
+        "contenido": "implies that, if char(F) = 0 or p ≤char(F) −1, almost\nall polynomial ˜f in Polp\nhom(F⟨X⟩, Polq\nhom(F⟨Y ⟩)) is (s, 2q −1)-elusive, and\nhence, by Corollary 6.5.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Teorema",
+        "numero": "5.12",
+        "contenido": "implies that, the validity of (6.13) implies the density of ho-\nmogeneous polynomials in Pern,t(Y, Z) that have the circuit size at least\n√s/(16 (n−t+2)3) since their associated polynomial mappings are (s, n−t)-\nelusive.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Lema",
+        "numero": "6.7",
+        "contenido": ", Remark 6.8).",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Lema",
+        "numero": "6.7",
+        "contenido": "Lemma 6.7 is an\nimprovement of a previous result by Raz, see Remark 6.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Lema",
+        "numero": "6.7",
+        "contenido": "and\nRemark 6.8.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Lema",
+        "numero": "4.5",
+        "contenido": "(cf. [12, Proposition 3.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Lema",
+        "numero": "4.5",
+        "contenido": "with m = n. For a node v ∈GL,r,n,m\ndenote the polynomial gv ∈F[z1, · · · , zn, y1, · · · , ys] that is computed by\nthe node v and is regarded as polynomial in [z1, · · · , zn] with coeﬃcients\nin F[y1, · · · , ys].",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Lema",
+        "numero": "5.5",
+        "contenido": "Let f be a homogeneous polynomial mapping from Fn to Fm.\nAssume that there exists a subspace L ⊂Pold\nhom(Fm) such that ker f ∗∩L =\n0.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Lema",
+        "numero": "5.5",
+        "contenido": "□\nExample 5.6.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Lema",
+        "numero": "5.5",
+        "contenido": "we shall\nexplain Raz’s proof of (s, d)-elusiveness of functions constructed in [12,\nLemma 4.1].",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Lema",
+        "numero": "5.5",
+        "contenido": "and Claim R yield\n(5.8)\nhf(r) ≥dim L ≥1\n2\n\u0012m\nr\n\u0013\n.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Lema",
+        "numero": "2.4",
+        "contenido": "]) A tuple Sk ∈(Fm)k of k points in\nFm is (s, r)-weakly elusive, if and only if Sk does not belong to the image of\nthe evaluation map\nEvr\ns,m,k : (Polr\nhom(Fs)∗)m × (Fs)k →Fmk,\n(5.10)\n[( ˜f ∗\n1 , · · · , ˜f ∗\nm), (a1, · · · , ak)] 7→( ˜f ∗\n1 (a1), · · · , ˜f ∗\nm(ak)).",
+        "secciones_relacionadas": []
+      }
+    ],
+    "algoritmos_identificados": [],
+    "contribuciones": [
+      "in computational complexity reﬂects, in\nparticular, interests I acquired in Moscow under the inﬂuence of Anatoly\nTimofeevich.",
+      "several algebraic methods for verifying\nwhether a homogeneous polynomial mapping is (s, r)-(weakly) elusive.",
+      "several\nalgebraic methods for proving the (s, r)-(weak) elusiveness of a polynomial\nmapping (Proposition 5."
+    ],
+    "aplicabilidad_propuesta9": {
+      "verificacion_circuitos": false,
+      "sintesis_parcial": false,
+      "bases_groebner": false,
+      "campos_finitos": true,
+      "integracion_sat": true,
+      "tiene_teoremas_utiles": true,
+      "tiene_algoritmos": false,
+      "cobertura_secciones": 0.15384615384615385
+    }
+  },
+  "3ea88cad99b8": {
+    "titulo": "An Algebraic Approach to Partial Synthesis of Arithmetic Circuits",
+    "autores": [
+      "Sampathkumar"
+    ],
+    "año": 2025,
+    "relevancia_total": 1.0,
+    "mapeo_secciones": {
+      "II.3": {
+        "titulo_seccion": "Síntesis Parcial y Rectificación",
+        "conceptos_encontrados": {
+          "patch": [
+            "in the field of rationals (Q). Techniques\nfrom commutative algebra are applied to compute internal patch\nfunctions as polynomials over Q. We describe how the care set\nand the don’t care conditions manifes",
+            "a target net xi.\nThen, PLS requires to solve the following problems: 1) To check\nif there exists a patch function U which can complete the partial\nimplementation at target net xi. If one exists, then subs",
+            "th the\ncare-set and the ODC set for U , so that logic optimization can be\nperformed to synthesize a patch function.\n\u0002\n\u0003\u0003\u0003\n\u0003\u0003\u0003\n\u0002\u0003\u0004\u0005\n\u0006\u0007\b\t\n\u0003\u0003\u0003\n\u0004\u0005\nFigure 1: A PLS framework: Miter M between Spec and Impl,\nwith"
+          ],
+          "care-set": [
+            "he observability don’t care (ODC)\nset for the net xi. The PLS model can be used to compute both the\ncare-set and the ODC set for U , so that logic optimization can be\nperformed to synthesize a patch function.",
+            "ently, we synthe-\nsize Boolean functions from such algebraically computed Uon,Udc,\nand optimize the care-set w.r.t. the ODC set.\nRationale for the algebraic approach: Interpolation based PLS\napproaches rely o",
+            "us our approach provides a\nmethod to compute not only the ODC-set, but also the off-set and\non-set (care-set) of the patch function:\n• Using Eqns. (7)-(12), compute polynomials hi,h′\ni.\n• Observability don’t"
+          ]
+        },
+        "relevancia": 0.4
+      },
+      "II.5": {
+        "titulo_seccion": "Extensión a Campos Finitos",
+        "conceptos_encontrados": {
+          "Nullstellensatz": [
+            "over Q (instead of\nover Z) is that many algebraic geometry results are valid over fields\n(e.g. the Nullstellensatz [3]), and the set Z does not form a field. How-\never, we leverage the fact that Z ⊂Q, and compute p"
+          ]
+        },
+        "relevancia": 0.25
+      },
+      "IV.5": {
+        "titulo_seccion": "Integración SAT/SMT",
+        "conceptos_encontrados": {
+          "SAT": [
+            "er various inte-\nger multiplier architectures which demonstrate the efficacy of our\napproach, where SAT/interpolation based techniques are infeasible.\nACM Reference Format:\nBhavani Sampathkumar1, Ritaja",
+            "ODC set.\nRationale for the algebraic approach: Interpolation based PLS\napproaches rely on proving UNSAT of a miter and then computing\na resolution proof. For arithmetic circuits, this is known to be\ninfe",
+            "stead of\nover Z) is that many algebraic geometry results are valid over fields\n(e.g. the Nullstellensatz [3]), and the set Z does not form a field. How-\never, we leverage the fact that Z ⊂Q, and compute"
+          ]
+        },
+        "relevancia": 0.25
+      }
+    },
+    "teoremas_identificados": [
+      {
+        "tipo": "Teorema",
+        "numero": "4.1",
+        "contenido": "(Rectification Theorem [24]). Given fspec, Impl C,\nderive RTTO > to represent the polynomials in F.",
+        "secciones_relacionadas": []
+      },
+      {
+        "tipo": "Lema",
+        "numero": "5.1",
+        "contenido": "Let the polynomialshi andh′\ni be computed in terms of\nvariables in the set Xj, where Xj < xi in RTTO. Let there exist a poly-\nnomial U that maps from {0, 1}|Xj | →{0, 1}.",
+        "secciones_relacionadas": []
+      }
+    ],
+    "algoritmos_identificados": [
+      {
+        "nombre": "1",
+        "descripcion": ".5.1 [1]).",
+        "tipo": "desconocido"
+      },
+      {
+        "nombre": "to",
+        "descripcion": "check rectifiability of C at target xi. Subsequently, we",
+        "tipo": "Verificación"
+      }
+    ],
+    "contribuciones": [
+      "We model the PLS problem for arithmetic circuits\nas ideal membership testing over polynomial rings with coefficients\nin the field of rationals: Q[x1, .",
+      "to two problems: 1) rectification of buggy\ninteger arithmetic (multiplier) circuits, and 2) to compute care sets\nand ODC sets at a few heuristically selected internal target nets to\nperform logic optimization for various multiplier circuits.",
+      "is orders of magnitude\nfaster, and also produces more optimized patch functions in terms\nof area and delay of the implementation.",
+      "to compute rectification\nfunctions and ODCs.",
+      "shows how to compute\nrectification polynomials Uon,Udc ∈Q[X]."
+    ],
+    "aplicabilidad_propuesta9": {
+      "verificacion_circuitos": false,
+      "sintesis_parcial": true,
+      "bases_groebner": false,
+      "campos_finitos": true,
+      "integracion_sat": true,
+      "tiene_teoremas_utiles": true,
+      "tiene_algoritmos": true,
+      "cobertura_secciones": 0.23076923076923078
+    }
+  },
+  "7e54b6ec3d06": {
+    "titulo": "Computer Algebraic Approach to Verification and Debugging of Galois Field Multipliers",
+    "autores": [
+      "Su"
+    ],
+    "año": 2018,
+    "relevancia_total": 0.72,
+    "mapeo_secciones": {
+      "IV.5": {
+        "titulo_seccion": "Integración SAT/SMT",
+        "conceptos_encontrados": {
+          "SAT": [
+            "gebra [7]. In this approach, the veri-\nﬁcation problem is solved by proving that the implementation satisﬁes\nthe speciﬁcation, where the speciﬁcation and the implementation are\nrepresented by polynomial"
+          ],
+          "SMT": [
+            "vlenko, M. Wedler, D. Stoffel, W. Kunz, A. Dreyer, F. Seelisch, and\nG. Greuel, “STABLE: A new QF-BV SMT solver for hard veriﬁcation\nproblems combining Boolean reasoning with computer algebra,” in\nDATE, 2"
+          ]
+        },
+        "relevancia": 0.5
+      }
+    },
+    "teoremas_identificados": [],
+    "algoritmos_identificados": [
+      {
+        "nombre": "1",
+        "descripcion": "Remainder Generation via Forward Rewriting",
+        "tipo": "desconocido"
+      }
+    ],
+    "contribuciones": [
+      "•\nUse forward variable order ”FO >” which enables performing\nveriﬁcation and debugging at the same time.",
+      "a novel approach to debugging of GF\narithmetic circuits based on forward rewriting."
+    ],
+    "aplicabilidad_propuesta9": {
+      "verificacion_circuitos": false,
+      "sintesis_parcial": false,
+      "bases_groebner": false,
+      "campos_finitos": false,
+      "integracion_sat": true,
+      "tiene_teoremas_utiles": false,
+      "tiene_algoritmos": true,
+      "cobertura_secciones": 0.07692307692307693
+    }
+  }
+}

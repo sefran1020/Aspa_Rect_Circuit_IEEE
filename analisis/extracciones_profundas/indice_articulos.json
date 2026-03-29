@@ -1,0 +1,301 @@
+[
+  {
+    "filename": "Aghapour Sabbagh y Alizadeh - 2024 - Automatic Correction of Arithmetic Circuits in the Presence of Multiple Bugs by Groebner Basis Modif.pdf",
+    "titulo": "Automatic Correction of Arithmetic Circuits in the Presence of Multiple Bugs by Groebner Basis Modif",
+    "autores": [
+      "Aghapour Sabbagh",
+      "Alizadeh"
+    ],
+    "año": 2024,
+    "num_teoremas": 0,
+    "num_definiciones": 3,
+    "num_algoritmos": 12,
+    "relevancia_sintesis": 0.5,
+    "relevancia_groebner": 0.875,
+    "relevancia_campos": 0.2857142857142857,
+    "contribuciones": [
+      "of this work are as follows: —Formulating the problem of arithmetic circuit correction by modifying the Groebner basis of I CIR .",
+      "to various signed and unsigned multipliers, with various sizes and numbers of suspicious and buggy gates.",
+      "with [ 34 ] and [ 36 ] in terms of the correction time."
+    ]
+  },
+  {
+    "filename": "Groote y Larsen - 2021 - Tools and Algorithms for the Construction and Analysis of Systems 27th International Conference, TA.pdf",
+    "titulo": "Tools and Algorithms for the Construction and Analysis of Systems 27th International Conference, TA",
+    "autores": [
+      "Groote",
+      "Larsen"
+    ],
+    "año": 2021,
+    "num_teoremas": 30,
+    "num_definiciones": 0,
+    "num_algoritmos": 15,
+    "relevancia_sintesis": 0.375,
+    "relevancia_groebner": 0.375,
+    "relevancia_campos": 0.2857142857142857,
+    "contribuciones": [
+      "”Directed Reachability for Infinite-State Systems” (2021).",
+      "To summarize, our paper makes the following contributions: a) a two-phase framework that combines dynamic and static analyses to condi- tionally verify the absence of floating-point special values and large roundoﬀ errors in kernels, b) a novel guided blackbox fuzzing technique to infer kernel range",
+      "of each algorithm to the virtual best in 600 sec."
+    ]
+  },
+  {
+    "filename": "Gupta et al. - 2019 - Rectification of Arithmetic Circuits with Craig Interpolants in Finite Fields.pdf",
+    "titulo": "Rectification of Arithmetic Circuits with Craig Interpolants in Finite Fields",
+    "autores": [
+      "Gupta"
+    ],
+    "año": 2019,
+    "num_teoremas": 30,
+    "num_definiciones": 0,
+    "num_algoritmos": 14,
+    "relevancia_sintesis": 0.625,
+    "relevancia_groebner": 0.75,
+    "relevancia_campos": 0.2857142857142857,
+    "contribuciones": [
+      "We address the problem of rectification of buggy finite field arithmetic circuits.",
+      "scalable, we further show how to exploit the topological structure of the given circuit to improve this computation.",
+      "is complete, as it can always compute a single-fix rectification function, if one exists."
+    ]
+  },
+  {
+    "filename": "Ito et al. - 2021 - An Algebraic Approach to Verifying Galois-Field Arithmetic Circuits with Multiple-Valued Characteris.pdf",
+    "titulo": "An Algebraic Approach to Verifying Galois-Field Arithmetic Circuits with Multiple-Valued Characteris",
+    "autores": [
+      "Ito"
+    ],
+    "año": 2021,
+    "num_teoremas": 1,
+    "num_definiciones": 0,
+    "num_algoritmos": 6,
+    "relevancia_sintesis": 0.125,
+    "relevancia_groebner": 0.375,
+    "relevancia_campos": 0.5714285714285714,
+    "contribuciones": [
+      "can complete the verification, even when a target circuit includes bugs.",
+      "compares the polynomials of the specification and canonical form every time each PO variable is reduced, and it immedi- ately ends when the diﬀerence is found.",
+      "should be comparable to that of the conventional method."
+    ]
+  },
+  {
+    "filename": "Kaufmann et al. - 2020 - Incremental column-wise verification of arithmetic circuits using computer algebra.pdf",
+    "titulo": "Incremental column-wise verification of arithmetic circuits using computer algebra",
+    "autores": [
+      "Kaufmann"
+    ],
+    "año": 2020,
+    "num_teoremas": 30,
+    "num_definiciones": 0,
+    "num_algoritmos": 12,
+    "relevancia_sintesis": 0.125,
+    "relevancia_groebner": 0.75,
+    "relevancia_campos": 0.14285714285714285,
+    "contribuciones": [
+      "we present an extension of our incremental column-wise verifi- cation approach, which can be used to incrementally derive the equivalence of two arbitrary gate-level circuits in a column-wise fashion.",
+      "we revise our engineering techniques and present a simple alternative method to define column-wise slices.",
+      "based on 123 52 Formal Methods in System Design (2020) 56:22–54 Table 6 Incremental column-wise equivalence checking with and without Adder-Rewriting mult n Lingeling [5] ABC [3] −Adder Rew."
+    ]
+  },
+  {
+    "filename": "Kaufmann et al. - 2024 - Practical algebraic calculus and Nullstellensatz with the checkers Pacheck and Pastèque and Nuss-Che.pdf",
+    "titulo": "Practical algebraic calculus and Nullstellensatz with the checkers Pacheck and Pastèque and Nuss-Che",
+    "autores": [
+      "Kaufmann"
+    ],
+    "año": 2024,
+    "num_teoremas": 26,
+    "num_definiciones": 0,
+    "num_algoritmos": 15,
+    "relevancia_sintesis": 0.125,
+    "relevancia_groebner": 0.75,
+    "relevancia_campos": 0.14285714285714285,
+    "contribuciones": [
+      "now a modified proof format, called LPAC (practical algebraic calculus + linear combinations).",
+      "and our experimental results demonstrate that we are able to generate compact NSS proofs."
+    ]
+  },
+  {
+    "filename": "Kaufmann y Berthomieu - 2025 - Extracting Linear Relations from Gröbner Bases for Formal Verification of And-Inverter Graphs.pdf",
+    "titulo": "Extracting Linear Relations from Gröbner Bases for Formal Verification of And-Inverter Graphs",
+    "autores": [
+      "Kaufmann",
+      "Berthomieu"
+    ],
+    "año": 2025,
+    "num_teoremas": 12,
+    "num_definiciones": 11,
+    "num_algoritmos": 4,
+    "relevancia_sintesis": 0.125,
+    "relevancia_groebner": 1.0,
+    "relevancia_campos": 0.2857142857142857,
+    "contribuciones": [
+      "is to derive the theoretical foundations of this observa- tion, including a technical theorem that proves its soundness and completeness.",
+      "is a practical algo- rithm that splits the computation of the Grobner basis into multiple smaller more manageable sub-problems.",
+      "is a theoretical theorem that shows how we can perform the ideal membership test of a specification polynomial using only linear polynomial operations."
+    ]
+  },
+  {
+    "filename": "Kaufmann y Biere - 2023 - Improving AMulet2 for verifying multiplier circuits using SAT solving and computer algebra.pdf",
+    "titulo": "Improving AMulet2 for verifying multiplier circuits using SAT solving and computer algebra",
+    "autores": [
+      "Kaufmann",
+      "Biere"
+    ],
+    "año": 2023,
+    "num_teoremas": 1,
+    "num_definiciones": 0,
+    "num_algoritmos": 0,
+    "relevancia_sintesis": 0.125,
+    "relevancia_groebner": 0.75,
+    "relevancia_campos": 0.14285714285714285,
+    "contribuciones": [
+      "[23], we apply a combination of SAT solv- ing and computer algebra."
+    ]
+  },
+  {
+    "filename": "Lê - 2017 - Lower bounds for the circuit size of partially homogeneous polynomials.pdf",
+    "titulo": "Lower bounds for the circuit size of partially homogeneous polynomials",
+    "autores": [
+      "Lê"
+    ],
+    "año": 2017,
+    "num_teoremas": 30,
+    "num_definiciones": 0,
+    "num_algoritmos": 0,
+    "relevancia_sintesis": 0.125,
+    "relevancia_groebner": 0.25,
+    "relevancia_campos": 0.14285714285714285,
+    "contribuciones": [
+      "in computational complexity reflects, in particular, interests I acquired in Moscow under the influence of Anatoly Timofeevich.",
+      "several algebraic methods for verifying whether a homogeneous polynomial mapping is (s, r)-(weakly) elusive.",
+      "several algebraic methods for proving the (s, r)-(weak) elusiveness of a polynomial mapping (Proposition 5."
+    ]
+  },
+  {
+    "filename": "Sampathkumar et al. - 2025 - An Algebraic Approach to Partial Synthesis of Arithmetic Circuits.pdf",
+    "titulo": "An Algebraic Approach to Partial Synthesis of Arithmetic Circuits",
+    "autores": [
+      "Sampathkumar"
+    ],
+    "año": 2025,
+    "num_teoremas": 0,
+    "num_definiciones": 0,
+    "num_algoritmos": 1,
+    "relevancia_sintesis": 0.875,
+    "relevancia_groebner": 1.0,
+    "relevancia_campos": 0.2857142857142857,
+    "contribuciones": [
+      "We model the PLS problem for arithmetic circuits as ideal membership testing over polynomial rings with coefficients in the field of rationals: Q[x1, .",
+      "to two problems: 1) rectification of buggy integer arithmetic (multiplier) circuits, and 2) to compute care sets and ODC sets at a few heuristically selected internal target nets to perform logic optimization for various multiplier circuits.",
+      "is orders of magnitude faster, and also produces more optimized patch functions in terms of area and delay of the implementation."
+    ]
+  },
+  {
+    "filename": "Su et al. - 2018 - Computer Algebraic Approach to Verification and Debugging of Galois Field Multipliers.pdf",
+    "titulo": "Computer Algebraic Approach to Verification and Debugging of Galois Field Multipliers",
+    "autores": [
+      "Su"
+    ],
+    "año": 2018,
+    "num_teoremas": 0,
+    "num_definiciones": 0,
+    "num_algoritmos": 1,
+    "relevancia_sintesis": 0.375,
+    "relevancia_groebner": 0.625,
+    "relevancia_campos": 0.5714285714285714,
+    "contribuciones": [
+      "• Use forward variable order ”FO >” which enables performing verification and debugging at the same time.",
+      "a novel approach to debugging of GF arithmetic circuits based on forward rewriting."
+    ]
+  },
+  {
+    "filename": "Faroß y Schwarz - 2025 - Gröbner Bases for Boolean Function Minimization.pdf",
+    "titulo": "Gröbner Bases for Boolean Function Minimization",
+    "autores": [
+      "Faroß",
+      "Schwarz"
+    ],
+    "año": 2025,
+    "num_teoremas": 10,
+    "num_definiciones": 3,
+    "num_algoritmos": 2,
+    "relevancia_sintesis": 0.8,
+    "relevancia_groebner": 1.0,
+    "relevancia_campos": 0.3,
+    "contribuciones": [
+      "Técnica novedosa usando bases de Gröbner para minimización multi-nivel de funciones booleanas",
+      "Embedding algebraico del problema de minimización",
+      "Reconstrucción de fórmulas booleanas compactas desde la base de Gröbner"
+    ],
+    "categoria": "groebner_boolean",
+    "es_nuevo_2026": true
+  },
+  {
+    "filename": "Horacek et al. - 2016 - Computing Boolean Border Bases.pdf",
+    "titulo": "Computing Boolean Border Bases",
+    "autores": [
+      "Horacek",
+      "Kreuzer",
+      "Poulisse"
+    ],
+    "año": 2016,
+    "num_teoremas": 8,
+    "num_definiciones": 4,
+    "num_algoritmos": 1,
+    "relevancia_sintesis": 0.6,
+    "relevancia_groebner": 0.7,
+    "relevancia_campos": 0.8,
+    "contribuciones": [
+      "Border Basis Algorithm optimizado para sistemas sobre F2",
+      "Combinación con SAT solvers",
+      "Comparación sparse vs dense para matrices de coeficientes"
+    ],
+    "categoria": "border_bases",
+    "es_nuevo_2026": true
+  },
+  {
+    "filename": "Azzouzi et al. - 2025 - Efficient Fine-Grained LuT-Based Optimization of AES MixColumns and InvMixColumns for FPGA Implement.pdf",
+    "titulo": "Efficient Fine-Grained LuT-Based Optimization of AES",
+    "autores": [
+      "Azzouzi",
+      "Saadane",
+      "Hamad"
+    ],
+    "año": 2025,
+    "num_teoremas": 0,
+    "num_definiciones": 0,
+    "num_algoritmos": 1,
+    "relevancia_sintesis": 0.4,
+    "relevancia_groebner": 0.1,
+    "relevancia_campos": 0.9,
+    "contribuciones": [
+      "Optimización de MixColumns AES con mapeo algebraico a LuTs",
+      "Simplificación algebraica a nivel polinomial de GF(2^8)",
+      "Extracción de subexpresiones compartidas"
+    ],
+    "categoria": "aes_implementation",
+    "es_nuevo_2026": true
+  },
+  {
+    "filename": "Khan et al. - 2020 - Formal Verification of Hardware Components in Critical Systems.pdf",
+    "titulo": "Formal Verification of Hardware Components in Critical Systems",
+    "autores": [
+      "Khan",
+      "Ahmad",
+      "Asif"
+    ],
+    "año": 2020,
+    "num_teoremas": 10,
+    "num_definiciones": 2,
+    "num_algoritmos": 0,
+    "relevancia_sintesis": 0.3,
+    "relevancia_groebner": 0.2,
+    "relevancia_campos": 0.1,
+    "contribuciones": [
+      "Verificación formal usando álgebra booleana y theorem provers",
+      "Aplicación a sistemas críticos de hardware"
+    ],
+    "categoria": "formal_verification",
+    "es_nuevo_2026": true
+  }
+]

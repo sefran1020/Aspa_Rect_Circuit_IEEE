@@ -1,0 +1,403 @@
+Sí tiene potencial de publicación, pero **todavía no en esta forma**.
+Mi dictamen sería: **prometedor técnicamente, pero con debilidades de consistencia interna, trazabilidad experimental y solidez inferencial en la sección de resultados**.
+
+## Veredicto general
+
+### Potencial actual
+
+* **Aporte publicable**: sí, porque la idea de combinar **verificación algebraica + síntesis automática de parches** es diferenciadora.
+* **Nivel actual del texto**: **borrador avanzado**, no versión final de envío.
+* **Riesgo principal**: que un revisor cuestione que varias afirmaciones fuertes están **más declaradas que demostradas**.
+
+## Qué está bien logrado
+
+### 1. La sección tiene narrativa experimental clara
+
+La estructura está bien organizada:
+
+* configuración experimental,
+* multiplicadores,
+* ISCAS’89,
+* escalabilidad,
+* comparación con estado del arte,
+* campos de Galois,
+* limitaciones.
+
+Eso ayuda mucho a la lectura y da sensación de trabajo serio.
+
+### 2. El foco de contribución está bien planteado
+
+La idea de que ASPA no solo verifica sino que además:
+
+* localiza el error,
+* identifica columnas afectadas,
+* sintetiza parches,
+* soporta GF((2^k)),
+
+es una propuesta con valor, sobre todo frente a trabajos que solo verifican o solo detectan fallo.
+
+### 3. Incluyes limitaciones
+
+Esto es positivo. La subsección de limitaciones mejora la credibilidad. No intenta vender una perfección irreal.
+
+---
+
+# Problemas de corrección y consistencia
+
+## 1. La afirmación de complejidad (O(n^{1.5})) no está suficientemente sustentada
+
+Este es el problema más delicado del fragmento.
+
+Dices:
+
+> “Los tiempos experimentales se ajustan mejor a una complejidad (O(n^{1.5}))…”
+
+Pero con los datos mostrados, esa conclusión **no queda demostrada**. De hecho, tal como está redactado, un revisor puede objetar:
+
+* el número de puntos es pequeño,
+* los datos tienen cambios abruptos,
+* no muestras el ajuste,
+* no reportas (R^2), error del ajuste, intervalo de confianza, ni procedimiento de regresión,
+* mezclas una inferencia asintótica fuerte con evidencia empírica limitada.
+
+Además, hay algo más importante: el salto de tiempos entre:
+
+* (8\times8 \to 16\times16): 0.03 a 1.0,
+* (16\times16 \to 32\times32): 1.0 a 32.1,
+
+es muy agresivo. Luego entre:
+
+* (32\times32 \to 40\times40): 32.1 a 41.3,
+* (40\times40 \to 48\times48): 41.3 a 43.4,
+
+el crecimiento se aplana. Esa forma no permite defender con seguridad una ley simple y limpia.
+
+### Qué hacer
+
+Cambia esa afirmación por algo como:
+
+> “Los resultados sugieren un crecimiento subcúbico en el rango evaluado, aunque se requiere una campaña experimental más amplia para caracterizar con precisión la complejidad empírica.”
+
+O, si vas a mantener (O(n^{1.5})), entonces debes añadir:
+
+* ecuación del ajuste,
+* (R^2),
+* metodología del ajuste,
+* discusión de por qué excluyes ciertos tamaños o consideras solo cierto régimen asintótico.
+
+---
+
+## 2. Hay inconsistencias entre el resumen y lo mostrado
+
+En la tabla resumen dices:
+
+* “Circuitos evaluados: 18”
+* “Incluye ISCAS’85 e ISCAS’89”
+
+Pero en el texto mostrado:
+
+* solo desarrollas explícitamente resultados de **5 circuitos ISCAS’89**,
+* no presentas resultados de ISCAS’85 en esta sección,
+* tampoco se ve el detalle del total 18.
+
+Eso genera una inconsistencia fuerte. Un revisor puede pensar:
+
+* o falta material,
+* o el resumen sobrevende,
+* o la sección está incompleta.
+
+### Qué hacer
+
+Debes resolver una de estas opciones:
+
+1. **Agregar la tabla completa** con los 18 circuitos.
+2. O **ajustar el resumen** a lo efectivamente presentado.
+3. O decir con precisión:
+
+   > “En esta subsección se reportan cinco casos representativos; el conjunto completo de 18 circuitos se presenta en el Apéndice X.”
+
+---
+
+## 3. “Verificación posterior sobre el espacio completo de entradas” necesita justificación
+
+Dices sobre c6288:
+
+> “La verificación posterior confirmó la correctitud funcional del circuito rectificado sobre el espacio completo de entradas.”
+
+Para un circuito de 32 entradas, eso significa (2^{32}) casos. Eso no es imposible si no se hace por simulación exhaustiva sino por método formal, pero debes **aclararlo explícitamente**.
+
+Ahora mismo el lector no sabe si:
+
+* fue exhaustivo por simulación,
+* fue formal por ideal algebraico,
+* fue por muestreo,
+* fue por equivalencia estructural.
+
+### Qué hacer
+
+Añade una frase metodológica exacta, por ejemplo:
+
+> “La verificación posterior no se realizó por enumeración explícita de entradas, sino mediante comprobación algebraica/formal del circuito rectificado respecto a la especificación.”
+
+Sin eso, la frase queda vulnerable.
+
+---
+
+## 4. El protocolo de inyección de errores es razonable, pero todavía demasiado estrecho
+
+Dices que en multiplicadores el error estándar es:
+
+* forzar a cero un producto parcial central.
+
+Eso está bien como caso controlado, pero es un **sesgo experimental importante**.
+Ese error está casi diseñado para favorecer el enfoque columnar, porque:
+
+* está en una región central,
+* produce propagación estructurada,
+* encaja muy bien con la lógica del método.
+
+Luego tú mismo admites como limitación que no cubres otros errores. Bien. Pero en resultados no basta con ponerlo en limitaciones; debes evitar sobre-generalizar.
+
+### Qué hacer
+
+No digas:
+
+> “ASPA rectifica circuitos aritméticos…”
+
+Mejor:
+
+> “ASPA rectifica exitosamente los tipos de fallas evaluadas…”
+
+Y convendría agregar, aunque sea en versión corta:
+
+* 1–2 experimentos con fallas fuera del caso central,
+* o una tabla con varios tipos de error: central, borde, carry-related, gate substitution.
+
+---
+
+## 5. La comparación con el estado del arte está útil, pero aún no es completamente justa
+
+La comparación con AMulet2 es interesante, pero tiene un problema metodológico:
+
+Tú mismo reconoces que:
+
+* AMulet2 hace verificación pura,
+* ASPA hace verificación + síntesis de parches.
+
+Entonces la comparación directa de tiempos no es “manzana con manzana”.
+
+### Qué hacer
+
+Debes separar dos niveles:
+
+#### Comparación funcional
+
+* ASPA ofrece una funcionalidad que otras no ofrecen.
+* Eso es una fortaleza real.
+
+#### Comparación temporal
+
+* Solo es válida si descompones el tiempo de ASPA en:
+
+  * detección/verificación,
+  * localización,
+  * síntesis del parche,
+  * verificación post-rectificación.
+
+Sin ese desglose, la tabla puede ser criticada por injusta o poco informativa.
+
+---
+
+## 6. Falta variabilidad experimental
+
+No se reporta:
+
+* número de repeticiones,
+* media y desviación estándar,
+* variabilidad por aleatoriedad,
+* sensibilidad al hardware,
+* impacto del muestreo.
+
+Esto es especialmente importante porque usas:
+
+* posiciones aleatorias en ISCAS’89,
+* muestreo,
+* entorno WSL2.
+
+Si un tiempo es reportado como un único número, un revisor puede preguntar si fue:
+
+* un solo run,
+* promedio de 10 runs,
+* mejor caso,
+* mediana.
+
+### Qué hacer
+
+Añade algo como:
+
+* cada experimento se repitió (k) veces,
+* se reporta media ± desviación estándar,
+* se fijó una semilla aleatoria,
+* se controló la variabilidad del entorno.
+
+---
+
+## 7. El uso de GPU aparece en el entorno, pero no se conecta con los resultados
+
+Mencionas una RTX 4050, pero no explicas si:
+
+* el método usa GPU,
+* Julia/Oscar/Nemo aprovechan GPU,
+* o es irrelevante.
+
+Eso puede distraer o parecer inflado.
+
+### Qué hacer
+
+Si la GPU no intervino, elimínala.
+Si sí intervino, debes decir:
+
+* qué parte del pipeline usa GPU,
+* cuánto acelera,
+* cómo se configuró.
+
+---
+
+# Aspectos que un revisor probablemente cuestionará
+
+## A. Falta de trazabilidad exacta de las cifras
+
+Ejemplo:
+
+* 25.1%, 12.6%, 6.3%...
+* 1683 ms, 1652 ms...
+* exponentes de escalabilidad.
+
+Todo eso se ve muy preciso, pero no explicas:
+
+* cuántas muestras se usaron,
+* cómo se calcularon,
+* si son promedios,
+* si son determinísticos.
+
+Cuando una cifra tiene un decimal o tres cifras exactas, el lector espera trazabilidad.
+
+## B. “Correlación entre tasa de error y complejidad del parche”
+
+Esto lo afirmas, pero no lo demuestras estadísticamente.
+Podría quedar como observación cualitativa, no como hallazgo fuerte.
+
+## C. “Única herramienta”
+
+La frase:
+
+> “ASPA es la única herramienta…”
+
+es peligrosa si no está muy bien sustentada con revisión bibliográfica exhaustiva y actualizada.
+Es mejor decir:
+
+> “Hasta donde alcanza nuestra revisión…”
+
+o
+
+> “Dentro de las herramientas comparadas…”
+
+---
+
+# Potencial de publicación real
+
+## Sí, pero depende de la revista o congreso
+
+### Más viable para:
+
+* conferencias o journals especializados en:
+
+  * formal verification,
+  * EDA,
+  * arithmetic circuits,
+  * computer algebra in hardware verification.
+
+### Menos viable en su estado actual para:
+
+* una revista de alto impacto muy exigente,
+  porque pedirán:
+* validación experimental más amplia,
+* comparación más sólida,
+* sustento cuantitativo más fuerte de la complejidad,
+* más diversidad de fallas y benchmarks.
+
+---
+
+# Mi evaluación por criterios
+
+## 1. Corrección interna del texto
+
+**6.5/10**
+
+Porque:
+
+* la narrativa es coherente,
+* pero hay afirmaciones que exceden la evidencia mostrada,
+* y hay inconsistencias de cobertura.
+
+## 2. Solidez experimental visible
+
+**6/10**
+
+Porque:
+
+* hay resultados concretos,
+* pero faltan repeticiones, dispersión, detalles del muestreo y trazabilidad.
+
+## 3. Novedad/aporte
+
+**8/10**
+
+La síntesis automática de parches sí parece ser el eje más fuerte.
+
+## 4. Potencial de publicación
+
+**7/10** como trabajo en desarrollo,
+**5.5/10** si se enviara tal como está.
+
+---
+
+# Qué deberías corregir antes de enviar
+
+## Prioridad alta
+
+1. **Reformular o justificar rigurosamente la complejidad (O(n^{1.5}))**.
+2. **Resolver la inconsistencia de los 18 circuitos y la referencia a ISCAS’85**.
+3. **Explicar con exactitud cómo se verificó la correctitud post-rectificación**.
+4. **Separar tiempos de verificación, localización y síntesis de parches**.
+5. **Aclarar número de corridas, semillas y variabilidad**.
+
+## Prioridad media
+
+6. Añadir más tipos de errores.
+7. Hacer comparación más justa con AMulet2.
+8. Moderar afirmaciones absolutas como “única herramienta”.
+9. Explicar el papel real de la GPU o eliminarla del entorno.
+
+## Prioridad baja
+
+10. Mejorar la precisión terminológica y el tono de algunas conclusiones para que suenen menos promocionales y más científicas.
+
+---
+
+# Redacción de conclusión más segura
+
+La última frase actual:
+
+> “...posiciona al framework como una contribución potencialmente útil...”
+
+está bien, pero aún puede afinarse. Una versión más publicable sería:
+
+> “En conjunto, los resultados sugieren que la combinación de verificación columnar e interpolación algebraica constituye una estrategia prometedora para la rectificación automática de circuitos aritméticos, especialmente en escenarios donde, además de detectar la falla, se requiere sintetizar una corrección funcional. No obstante, será necesaria una validación adicional sobre conjuntos más amplios de benchmarks, tipos de error más diversos y diseños de escala superior para establecer con mayor solidez su alcance práctico.”
+
+---
+
+# Dictamen final
+
+**Sí tiene potencial de publicación**, pero todavía necesita una **revisión metodológica y argumentativa importante** en la sección de resultados.
+El mayor riesgo no es que la idea sea débil, sino que **algunas afirmaciones fuertes todavía no están suficientemente demostradas con la evidencia mostrada**.

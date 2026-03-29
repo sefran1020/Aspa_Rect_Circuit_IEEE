@@ -1,0 +1,4 @@
+circuit,category,n_bits,search_space,run,n_errors,error_rate,n_terms,t_verify,t_synthesis,t_total,success
+GF2^4,gf,8,2^{8},1,148,0.578125,4,0.000380,0.049701,0.050517,true
+GF2^4,gf,8,2^{8},2,148,0.578125,4,0.000384,0.158253,0.159298,true
+GF2^4,gf,8,2^{8},3,148,0.578125,4,0.000337,0.046001,0.046779,true

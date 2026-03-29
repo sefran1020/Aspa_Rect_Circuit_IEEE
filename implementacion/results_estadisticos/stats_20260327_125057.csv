@@ -1,0 +1,2 @@
+circuit,category,n_bits,search_space,n_runs,n_successful,mean_total,std_total,ci95_total,median_total,min_total,max_total,cv_total,mean_verify,std_verify,mean_synthesis,std_synthesis,mean_error_rate,mean_terms
+GF2^4,gf,8,2^{8},3,3,0.085531,0.063911,0.158777,0.050517,0.046779,0.159298,0.7472,0.000367,0.000026,0.084652,0.063767,0.578125,4.0

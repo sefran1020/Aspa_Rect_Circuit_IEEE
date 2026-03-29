@@ -1,0 +1,176 @@
+{
+  "filename": "Kaufmann y Biere - 2023 - Improving AMulet2 for verifying multiplier circuits using SAT solving and computer algebra.pdf",
+  "titulo": "Improving AMulet2 for verifying multiplier circuits using SAT solving and computer algebra",
+  "autores": [
+    "Kaufmann",
+    "Biere"
+  ],
+  "año": 2023,
+  "abstract": "Verifying arithmetic circuits and most prominently multiplier circuits is an important problem which in practice is still considered to be challenging. One of the currently most successful verification techniques relies on algebraic reasoning. In this article, we present AMulet2, a fully automatic tool for verification of integer multipliers combining SAT solving and computer algebra. Our tool models multipliers given as and-inverter graphs as a set of polynomials and applies preprocessing techniques based on elimination theory of Grobner bases. Finally, it uses a polynomial reduction algorithm to verify the correctness of the given circuit. AMulet2 is a re-factorization and improved re-implementation of our previous verification tool AMulet1 and cannot only be used as a stand-alone tool but also serves as a polynomial reasoning framework. We present a novel XOR-based slicing approach and discuss improvements on the data structures including monomial sharing.",
+  "keywords": [
+    "Circuit veriﬁcation · Multipliers · Computer algebra · SAT solving · Gröbner basis · Proof certiﬁcates"
+  ],
+  "introduccion": "Formal verification of arithmetic circuits is important to pre- vent issues like the infamous Pentium FDIV bug [37]. Up to now, there have been many attempts to verify these circuits, but even today, the problem of fully automatic verification of arithmetic circuits, and especially multipliers, is still consid- ered to be hard. Methods based on decision diagrams [6] rely on manual structural decomposition of the multiplier. Approaches based on satisfiability checking (SAT) do not scale [3]. Recently, progress has been made using theorem provers [39]. How- ever, the multipliers have to be given as hierarchical SVL netlists, which rely on preservation of information of the circuits. For flattened gate-level multipliers, the currently This work is supported by the LIT AI Lab funded by the State of Upper Austria. B Daniela Kaufmann daniela.kaufmann@tuwien.ac.at Armin Biere biere@informatik.uni-freiburg.de",
+  "trabajos_relacionados": "RevSCA-2.0, RevSCA [34], DyPoSub [35], and ABC-based work [8] on multiplier veri- fication using computer algebra, where circuits are given as",
+  "metodologia": "",
+  "resultados": "",
+  "conclusiones": "We presented AMulet2, a fully automatic tool for ver- ifying multiplier circuits given as AIGs. AMulet2 is a re-factorization and re-implementation of our previous ver- ification tool AMulet1 [23,26] and successfully verifies a large set of multiplier architectures. We further discussed novelties in the maintained version AMulet2.1, which help to reduce the memory usage of AMulet2.0 significantly. In the future, we want to directly integrate a SAT solver into AMulet2 and provide language bindings, e.g., for Python. Funding Open access funding provided by TU Wien (TUW). Fig. 9 Verification time of large complex multipliers Fig. 10 Maximum memory usage of large complex multipliers Open Access This article is licensed under a Creative Commons Attribution 4.0 International License, which permits use, sharing, adap- tation, distribution and reproduction in any medium or format, as long as you give appropriate credit to the original author(s) and the source, provide a link to the Creative Commons licence, and indi- cate if changes were made. The images or other third party material in this article are included in the article’s Creative Commons licence, unless indicated otherwise in a credit line to the material. If material is not included in the article’s Creative Commons licence and your intended use is not permitted by statutory regulation or exceeds the permitteduse,youwillneedtoobtainpermissiondirectlyfromthecopy- right holder. To view a copy of this licence, visit http://crea",
+  "definiciones": [],
+  "teoremas": [
+    {
+      "tipo": "Theorem",
+      "numero": "1",
+      "enunciado": "(Thm. 5 of [23]) Let J(C) = ⟨G(C) ∪B0(C) ∪ {2n}⟩⊆Z[X]. Then, G(C) ∪B0(C) ∪{2n} is a D-Grobner basis of J(C) w.r.t. to a fixed reverse topological term order- ing.",
+      "hipotesis": [
+        "Let J(C) = ⟨G(C) ∪B0(C) ∪ {2n}⟩⊆Z[X]."
+      ],
+      "conclusion": "Then, G(C) ∪B0(C) ∪{2n} is a D-Grobner basis of J(C) w.",
+      "prueba": "Since G(C) has UMLT, G(C) ∪B0(C) ∪{2n} has UMLT and thus it holds by",
+      "conceptos": [],
+      "pagina": 0
+    }
+  ],
+  "algoritmos": [],
+  "formulas_clave": [
+    {
+      "descripcion": "https",
+      "formula": "//doi.org/10.1007/s10009-022-00688-6",
+      "contexto": "e Tools for Technology Transfer (2023) 25:133–144 https://doi.org/10.1007/s10009-022-00688-6 GENERAL Special Issue: TACAS 2021 Improving AMULE",
+      "pagina": 0
+    },
+    {
+      "descripcion": "Issue",
+      "formula": "TACAS 2021",
+      "contexto": "oi.org/10.1007/s10009-022-00688-6 GENERAL Special Issue: TACAS 2021 Improving AMULET2 for verifying multiplier circui",
+      "pagina": 0
+    },
+    {
+      "descripcion": "Accepted",
+      "formula": "4 November 2022 / Published online: 11 January 2023",
+      "contexto": "computer algebra Daniela Kaufmann1 · Armin Biere2 Accepted: 4 November 2022 / Published online: 11 January 2023 © The Author(s) 2022 Abstract Verifying arithmeti",
+      "pagina": 0
+    },
+    {
+      "descripcion": "Sn",
+      "formula": "−22n−1s2n−1 +",
+      "contexto": "r all inputs the specification Sn = 0 holds, where Sn = −22n−1s2n−1 + 2n−2  i=0 2isi −  −2n−1an−1 + n−2  i=0 2iai",
+      "pagina": 0
+    },
+    {
+      "descripcion": "groups",
+      "formula": "Either the carries are com-",
+      "contexto": ". Generally, adder circuits can be split into two groups: Either the carries are com- puted alongside the sum bits or they are calculat",
+      "pagina": 0
+    },
+    {
+      "descripcion": "j",
+      "formula": "e j for all j < i",
+      "contexto": "σ2 if and only if there exists an index i with d j = e j for all j < i, and di < ei. • For a polynomial p = cτ + · · · ,",
+      "pagina": 0
+    },
+    {
+      "descripcion": "p",
+      "formula": "cτ + · · ·",
+      "contexto": "j for all j < i, and di < ei. • For a polynomial p = cτ + · · · , the largest term τ (w.r.t. ≤) is called the lead",
+      "pagina": 0
+    },
+    {
+      "descripcion": "I",
+      "formula": "p + q ∈I and ∀p ∈Z[X] ∀q ∈I : pq ∈I. If",
+      "contexto": "A set I ̸= {} ⊆Z[X] is called an ideal if ∀p, q ∈I : p + q ∈I and ∀p ∈Z[X] ∀q ∈I : pq ∈I. If I ⊆Z[X] is an ideal, then a set P = {p1, . . . ,",
+      "pagina": 0
+    },
+    {
+      "descripcion": "I",
+      "formula": "{q1 p1+· · ·+qm pm | q1",
+      "contexto": "{p1, . . . , pm} ⊆Z[X] is called a basis of I if I = {q1 p1+· · ·+qm pm | q1, . . . , qm ∈ Z[X]}. We say I is generated by P a",
+      "pagina": 0
+    },
+    {
+      "descripcion": "P",
+      "formula": "lm(p) | lm(q).",
+      "contexto": "d a D-Grobner basis of I if and only if ∀q ∈I ∃p ∈P : lm(p) | lm(q). • Every ideal of Z[X] has a D-Grobner basis, and",
+      "pagina": 0
+    },
+    {
+      "descripcion": "r",
+      "formula": "q −mp. If m′ =",
+      "contexto": "e exists a monomial m′ in q with m′ = m lm(p) and r = q −mp. If m′ = lm(q), we say top-D-reduction. • The remainder r",
+      "pagina": 0
+    },
+    {
+      "descripcion": "P",
+      "formula": "{−x −y + 1",
+      "contexto": "further define B0(P) = B(X0(P)). Example 1 The set P = {−x −y + 1, −y + z} ⊆Z[x, y, z] has UMLT for the lexicograph",
+      "pagina": 0
+    },
+    {
+      "descripcion": "pv",
+      "formula": "= −y +z. D-reducing −x −y +1",
+      "contexto": "y + 1, −y + z} ⊆Z[x, y, z] and we remove v, i.e., pv := −y +z. D-reducing −x −y +1 by pv gives −x +z−1. We remove pv from G(C) and o",
+      "pagina": 0
+    },
+    {
+      "descripcion": "ci",
+      "formula": "(xi−1 ∧yi−1) ∨(ci−1 ∧pi−1) with cm+1 = cout and",
+      "contexto": "s ci are recursively generated using the equation ci = (xi−1 ∧yi−1) ∨(ci−1 ∧pi−1) with cm+1 = cout and 123 Improving AMulet2 for verifying multiplier",
+      "pagina": 0
+    },
+    {
+      "descripcion": "o",
+      "formula": "x1 ∨x2 ∨. . . ∨xn represent a sequence",
+      "contexto": "ach as the following example shows. Example 3 Let o = x1 ∨x2 ∨. . . ∨xn represent a sequence of n OR gates. Since o = x1 ∨x2 ∨. . . ∨xn ⇔¬o =",
+      "pagina": 0
+    },
+    {
+      "descripcion": "o",
+      "formula": "x1 ∨x2 ∨. . . ∨xn ⇔¬o =",
+      "contexto": ". . ∨xn represent a sequence of n OR gates. Since o = x1 ∨x2 ∨. . . ∨xn ⇔¬o = ¬x1∧¬x2∧. . .∧¬xn, we derive the corresponding al",
+      "pagina": 0
+    },
+    {
+      "descripcion": "o",
+      "formula": "1−(1−x1)(1−x2) . . . (1−xn) consisting",
+      "contexto": "derive the corresponding algebraic representation o = 1−(1−x1)(1−x2) . . . (1−xn) consisting of 2n −1 monomials. In AMulet, we identify whethe",
+      "pagina": 0
+    },
+    {
+      "descripcion": "i",
+      "formula": "pi ⊕ci and pi = xi ⊕yi. If we",
+      "contexto": "her the FSA is a GP adder, using the equations s′ i = pi ⊕ci and pi = xi ⊕yi. If we detect that the FSA is a GP adder, we substitute",
+      "pagina": 0
+    },
+    {
+      "descripcion": "f",
+      "formula": "0 is implied by G",
+      "contexto": "olynomials G, the aim is to show that an equation f = 0 is implied by G, i.e., f ∈⟨G⟩, using a sequence of proof steps. I",
+      "pagina": 0
+    },
+    {
+      "descripcion": "z",
+      "formula": "0. The algebraic encoding of the gates",
+      "contexto": "∧y, x = a ∧b, and y = a ⊕b, with the specification z = 0. The algebraic encoding of the gates is 1 -z+xy; 2 -x+ab; 3 -y+a+b-2ab; A proof in PAC",
+      "pagina": 0
+    }
+  ],
+  "num_paginas": 12,
+  "num_referencias": 78,
+  "fecha_extraccion": "2026-01-16T17:24:21.975807",
+  "relevancia_sintesis_parcial": 0.125,
+  "relevancia_groebner": 0.75,
+  "relevancia_campos_finitos": 0.14285714285714285,
+  "contribuciones_principales": [
+    "[23], we apply a combination of SAT solv- ing and computer algebra."
+  ],
+  "limitaciones": [
+    "only be used as a stand-alone tool but also serves as a polynomial reasoning framework.",
+    "identify XOR-skeletons, e."
+  ],
+  "trabajo_futuro": [
+    "heavily use the fol- lowing lemma in our application.",
+    "represent inputs of a circuit, and accordingly, B0(P) are the Boolean value con- straints only on its inputs.",
+    "be deleted again after the elimina- tion or the reduction step and we only keep the rewritten polynomials that are generated during variable elimination in memory, which reduces the size of the hash t",
+    "call in the following rewritten multiplier.",
+    "be written to <rewritten."
+  ]
+}

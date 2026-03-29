@@ -1,0 +1,4 @@
+circuit,category,n_bits,search_space,run,n_errors,error_rate,n_terms,t_verify,t_synthesis,t_total,success,mem_mb
+Mult_128x128,mult,256,2^{256},1,12430,0.248600,253,3.451255,0.044416,3.495671,true,939.9
+Mult_128x128,mult,256,2^{256},2,12562,0.251240,246,3.218038,0.042000,3.260038,true,1517.3
+Mult_128x128,mult,256,2^{256},3,12715,0.254300,272,3.046778,0.028574,3.075352,true,1888.9

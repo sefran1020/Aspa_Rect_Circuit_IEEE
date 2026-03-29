@@ -1,0 +1,95 @@
+\documentclass[11pt,a4paper]{article}
+
+% ============================================================
+% Paquetes básicos
+% ============================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{lmodern}
+
+% ============================================================
+% Geometría y formato
+% ============================================================
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+
+% ============================================================
+% Matemáticas
+% ============================================================
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Teorema}[section]
+
+% ============================================================
+% Tablas
+% ============================================================
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+
+% ============================================================
+% Figuras
+% ============================================================
+\usepackage{graphicx}
+\usepackage{float}
+\input{figuras}
+
+% ============================================================
+% Referencias
+% ============================================================
+\usepackage[
+    backend=biber,
+    style=ieee,
+    sorting=nyt
+]{biblatex}
+\addbibresource{referencias.bib}
+
+% ============================================================
+% Hipervínculos
+% ============================================================
+\usepackage[hidelinks]{hyperref}
+
+% ============================================================
+% Configuración de captions
+% ============================================================
+\usepackage[font=small,labelfont=bf]{caption}
+
+% ============================================================
+% Metadatos
+% ============================================================
+\title{ASPA: Algebraic Patch Synthesis for Automated Rectification of Arithmetic Circuits}
+\author{}
+\date{}
+
+% ============================================================
+% Documento
+% ============================================================
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Existing tools for formal verification of arithmetic circuits determine whether a design meets its specification, but do not provide corrections when verification fails. This paper presents ASPA (\textit{Algebraic Synthesis of Patches for Arithmetic circuits}), a framework that integrates verification with automatic synthesis of corrective patches. ASPA employs column-wise verification with stratified sampling to detect and localize errors in multipliers, and algebraic interpolation over $\mathbb{F}_2$ to synthesize corrective functions in algebraic normal form (ANF). Two complementary synthesis algorithms are used: Gaussian elimination over binary matrices for partial care-sets, and the M\"{o}bius transform for complete care-sets in $O(n \cdot 2^n)$. The framework extends to Galois field multipliers GF$(2^k)$ with exhaustive verification, using the AES irreducible polynomial for GF$(2^8)$. Experimental evaluation on 24 circuits---including integer multipliers up to $512 \times 512$ bits, ISCAS'85/89 benchmarks, adders, and Galois field multipliers---with 30 independent runs per circuit yields a rectification rate of 98.3\% (708/720 runs) with a median coefficient of variation of 6.8\%. Regression analysis over 13 multiplier sizes indicates linear-to-quadratic time growth ($R^2 = 0.997$), with memory scaling linearly at 0.66 MB per input bit. The verification is based on sampling rather than algebraic proof, which limits formal completeness guarantees. To our knowledge, no existing tool integrates algebraic verification with automatic synthesis of corrective patches in algebraic normal form within a unified pipeline.
+\end{abstract}
+
+\input{introduccion}
+\input{metodologia}
+\input{resultados}
+\input{discusion}
+
+\section{Conclusiones}
+
+Este trabajo ha presentado ASPA, un framework que integra verificación algebraica con síntesis automática de parches para circuitos aritméticos. El enfoque se basa en tres elementos técnicos: verificación columnar con muestreo estratificado, interpolación algebraica sobre $\mathbb{F}_2$ para la síntesis de parches en ANF, y extensión a campos de Galois mediante la transformada de Möbius.
+
+La evaluación experimental sobre 24 circuitos con 30 corridas independientes por circuito indica que el enfoque es viable para multiplicadores de array de hasta $512 \times 512$ bits, con tiempos del orden de segundos y uso de memoria compatible con estaciones de trabajo convencionales. La descomposición temporal instrumentada reveló que en multiplicadores la verificación columnar constituye el cuello de botella (más del 97\% del tiempo), mientras que en campos de Galois la síntesis domina (94.5\% para GF$(2^8)$). Esta observación orienta las optimizaciones futuras hacia la fase dominante de cada categoría de circuito.
+
+Los resultados también evidencian las limitaciones del enfoque. La verificación por muestreo no ofrece garantías formales de completitud, lo que la distingue de métodos basados en bases de Gröbner como AMulet2. La tasa de éxito del 83.3\% en el circuito c6288 señala sensibilidad a topologías densas e irregulares. La restricción a multiplicadores de array y errores de tipo stuck-at limita la generalización a flujos industriales donde las arquitecturas optimizadas y los modelos de falla realistas son la norma.
+
+Estas limitaciones definen las direcciones de trabajo futuro más inmediatas: la combinación de muestreo con verificación algebraica formal para obtener tanto eficiencia como garantías completas; la extensión a arquitecturas no regulares (Wallace, Booth); y la evaluación sobre un espectro más amplio de modelos de falla. La investigación del caso c6288, donde la tasa de éxito fue la menor del conjunto, podría clarificar si se trata de una limitación intrínseca de la técnica columnar o de un efecto del tamaño de muestra.
+
+En su estado actual, ASPA ofrece una capacidad ---la síntesis automática de parches correctivos--- que no se encuentra integrada en las herramientas de verificación algebraica existentes. El valor práctico de esta capacidad reside en la reducción de la intervención manual durante la depuración de circuitos aritméticos, tanto en la localización del error como en la generación de una corrección candidata.
+
+\printbibliography
+
+\end{document}

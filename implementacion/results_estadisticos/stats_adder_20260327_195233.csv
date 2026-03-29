@@ -1,0 +1,3 @@
+circuit,category,n_bits,search_space,n_runs,n_successful,mean_total,std_total,ci95_total,median_total,min_total,max_total,cv_total,mean_verify,std_verify,mean_synthesis,std_synthesis,mean_error_rate,mean_terms,mean_mem_mb,max_mem_mb
+Adder_8bit,adder,16,2^{16},30,30,0.301767,0.131017,0.048917,0.274513,0.262152,0.992415,0.4342,0.297459,0.131000,0.004308,0.001680,0.249547,10.0,363.9,364.0
+Adder_12bit,adder,24,2^{24},30,30,0.206300,0.009591,0.003581,0.209698,0.186890,0.218491,0.0465,0.190894,0.009686,0.015406,0.000367,0.250495,16.0,382.7,382.8

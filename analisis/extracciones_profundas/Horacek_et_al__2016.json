@@ -1,0 +1,64 @@
+{
+  "metadata": {
+    "autor": "Horacek et al.",
+    "año": "2016",
+    "archivo": "Horacek et al. - 2016 - Computing Boolean Border Bases.pdf",
+    "relevancia": "ALTA",
+    "razon_relevancia": "Border bases sobre F2, algoritmos para sistemas polinomiales booleanos",
+    "fecha_extraccion": "2026-01-17T00:21:02.451136"
+  },
+  "contenido": {
+    "abstract": "Given a 0-dimensional polynomial system in a\npolynomial ring over F2 having only F2-rational solutions, we\noptimize the Border Basis Algorithm (BBA) for solving this\nsystem by introducing a Boolean BBA. This algorithm is further\nimproved by optimizing the linear algebra steps. We discuss ways\nto combine it with SAT solvers, optimized methods for performing\nthe combinatorial steps involved in the algorithm, and various\napproaches to implement the linear algebra steps. Based on our\nC++ implementation, we provide some timings to compare sparse\nand dense representations of the coefﬁcient matrices.\nI.",
+    "keywords": [],
+    "teoremas": [
+      {
+        "tipo": "Proposition",
+        "numero": "4.2",
+        "contenido": "Let O be an order ideal in Tn, and let I"
+      },
+      {
+        "tipo": "Proposition",
+        "numero": "5.1",
+        "contenido": "In the above setting, let V0 be an LT-"
+      },
+      {
+        "tipo": "Proposition",
+        "numero": "",
+        "contenido": "directly to ﬁnd Vi. Instead, we can use this"
+      },
+      {
+        "tipo": "Proposition",
+        "numero": "",
+        "contenido": ", this improves the computation of the basis"
+      },
+      {
+        "tipo": "Proposition",
+        "numero": "",
+        "contenido": "shows how we can calculate cogenera-"
+      },
+      {
+        "tipo": "Proposition",
+        "numero": "7.4",
+        "contenido": "Let U be an order ideal in Tn, let C be"
+      },
+      {
+        "tipo": "Proposition",
+        "numero": ".",
+        "contenido": "Proposition 7.5: Let U be an order ideal in Sn, let O be"
+      },
+      {
+        "tipo": "Proposition",
+        "numero": "",
+        "contenido": "is easy to implement. Terms in the set D are produced by"
+      }
+    ],
+    "algoritmos": [],
+    "estadisticas": {
+      "paginas": 7,
+      "caracteres": 35371,
+      "refs_groebner": 0,
+      "refs_galois_field": 2,
+      "refs_circuit": 0
+    }
+  }
+}

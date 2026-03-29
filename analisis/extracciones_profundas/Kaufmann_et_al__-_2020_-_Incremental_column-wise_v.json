@@ -1,0 +1,748 @@
+{
+  "filename": "Kaufmann et al. - 2020 - Incremental column-wise verification of arithmetic circuits using computer algebra.pdf",
+  "titulo": "Incremental column-wise verification of arithmetic circuits using computer algebra",
+  "autores": [
+    "Kaufmann"
+  ],
+  "año": 2020,
+  "abstract": "Verifying arithmetic circuits and most prominently multiplier circuits is an important prob- lem which in practice still requires substantial manual effort. The currently most effective approach uses polynomial reasoning over pseudo boolean polynomials. In this approach a word-level specification is reduced by a Grobner basis which is implied by the gate-level representation of the circuit. This reduction returns zero if and only if the circuit is correct. We give a rigorous formalization of this approach including soundness and completeness arguments. Furthermore we present a novel incremental column-wise technique to verify gate-level multipliers. This approach is further improved by extracting full- and half-adder constraints in the circuit which allows to rewrite and reduce the Grobner basis. We also present a new technical theorem which allows to rewrite local parts of the Grobner basis. Optimizing the Grobner basis reduces computation time substantially. In addition we extend these algebraic techniques to verify the equivalence of bit-level multipliers without using a word-level specification. Our experiments show that regular multipliers can be verified efficiently by using off-the-shelf computer algebra tools, while more complex and optimized multipliers require more sophisticated techniques. We discuss in detail our complete verifi- cation approach including all optimizations.",
+  "keywords": [
+    "Arithmetic circuit veriﬁcation · Computer algebra · Gröbner basis"
+  ],
+  "introduccion": "Formal verification of arithmetic circuits is important to help to prevent issues like the famous Pentimum FDIV bug. Even more than 20years after detecting this bug the problem of ver- ifying arithmetic circuits and especially multiplier circuits is still considered to be hard. A common approach models the verification problem as a satisfiability (SAT) problem, in which the circuit is translated into a formula in conjunctive normal form (CNF) which is then passed on to SAT-solvers. In order to stimulate the development of fast SAT solving techniques for arithmetic circuit verification, a large set of these benchmarks was generated and the CNF encodings were submitted to the SAT 2016 competition. They are publicly available [4]. The competition results confirmed that miters of even small multipliers produce very hard SAT problems. The weak performance of SAT solvers on this benchmark set lead to the conjecture that verifying miters of multipliers and other ring properties after encoding them into CNF needs exponential sized resolution proofs [6], which would imply exponential run-time of CDCL SAT solvers. However, this conjecture was recently rebutted. In [2] it was shown that such ring properties do admit polynomial sized resolution proofs. But since proof search is non-deterministic, this theoretical result still needs to be transferred into practical SAT solving. Alternative verification techniques use decision diagrams [9,10], more specifically binary decision diagrams (BDDs) and binary moment diagrams (BMDs) are used for circuit verifi- cation. The drawback of BDDs is their high usage of memory for this kind of benchmarks [9]. This issue can be resolved by using BMDs which remain linear in the number of input bits of a multiplier. Actually BMDs and variants of them have been shown to be capable of detecting the Pentium FDIV bug. However, the BMD approach is not robust, it still requires explicit structural knowledge of the multipliers [14]. It is important to de",
+  "trabajos_relacionados": "",
+  "metodologia": "",
+  "resultados": "",
+  "conclusiones": "This article presents in detail our incremental column-wise verification approach to formally verify integer multiplier circuits, as introduced in [8,28,29]. We give a precise mathematical formalization of the theory of arithmetic circuit verifica- tion using computer algebra including rigorous soundness and completeness arguments. Our incremental column-wise checking algorithm has tremendously positive effects on computa- tion time. We discuss several optimizations which rewrite and simplify the Grobner basis. For these optimizations we introduce the necessary theory and present a technical theorem which allows to rewrite local parts of the Grobner basis based on [8]. Furthermore we show how our incremental verification algorithm can be extended to equivalence checking [29]. As a novel contribution we revise our engineering techniques and present a simple alternative method to define column-wise slices. We further improve computation times compared to [28] by changing the printing process of our tool. As future work, we want to extend our methods to more complex architectures, i.e., we want to efficiently verify multiplier architectures used in Table 5. We also want to consider overflow-semantics and negative numbers. Furthermore we want to investigate floating points and other word-level operators. Acknowledgements Open access funding provided by Austrian Science Fund (FWF). We would like to thank Paul Beame for sharing extended drafts of [2], then Mathias Soeken for helpin",
+  "definiciones": [],
+  "teoremas": [
+    {
+      "tipo": "Theorem",
+      "numero": "1",
+      "enunciado": "Let C be a circuit, and let G be as in Definition 6. Furthermore let ≤be a reverse topological lexicographic term order where the variables are ordered such that the variable of a gate output is always greater than the variables attached to the input edges of that gate. Then G is a Grobner basis with respect to the ordering ≤.",
+      "hipotesis": [
+        "Let C be a circuit, and let G be as in Definition 6.",
+        "let ≤be a reverse topological lexicographic term order where the variables are ordered such that the variable of a gate output is always greater than the variables attached to the input edges of that gate."
+      ],
+      "conclusion": "Then G is a Grobner basis with respect to the ordering ≤.",
+      "prueba": "By the restrictions on the term order and the form of Eq. 1, the leading term of each gate polynomial is simply the output variable of the corresponding gate. Furthermore, the leading terms of the input field polynomials ai(ai −1) and bi(bi −1) are a2 i and b2 i . Hence all leading terms are coprime and therefore, by",
+      "conceptos": [
+        "circuit",
+        "ring"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "2",
+      "enunciado": "For all acyclic circuits C, we have J(C) = I(C). Proof “⊆” (soundness): Immediately follows from the definition of J(C). “⊇” (completeness): Let p ∈R be a polynomial with p ∈I(C). We show that p ∈J(C). Since C is acyclic, we can order the variables according to the needs of",
+      "hipotesis": [
+        "leteness): Let p ∈R be a polynomial with p ∈I(C)."
+      ],
+      "conclusion": "we have J(C) = I(C).",
+      "prueba": "",
+      "conceptos": [
+        "polynomial",
+        "circuit"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "1.",
+      "enunciado": "Hence by Theorem 1 we can derive a Grobner basis G for J(C). Let r be the remainder of division 123 30 Formal Methods in System Design (2020) 56:22–54 a0 b0 a0 b1 a1 b0 a1 b1 a2 b0 a2 b1 p00 p01 p10 p11 p20 p21 c1 g1 g2 g0 c2 c3 s0 s1 s2 s3 s4 S0 S1 S2 S3 S4 s4 = c3 −s4 + c3, c3 = p21 ∧c2 −c3 + p21c2, s3 = p21 ⊕c2 −s3 + p21 + c2 −2p21c2, p21 = a2 ∧b1 −p21 + a2b1, c2 = g2 ∨g1 −c2 + g2 + g1 −g2g1, s2 = g0 ⊕c1 −s2 + g0 + c1 −2g0c1, g2 = g0 ∧c1 −g2 + g0c1, g1 = p20 ∧p11 −g1 + p20p11, g0 = p20 ⊕p11 −g0 + p20 + p11 −2p20p11, p20 = a2 ∧b0 −p20 + a2b0, p11 = a1 ∧b1 −p11 + a1b1, c1 = p10 ∧p01 −c1 + p10p01, s1 = p10 ⊕p01 −s1 + p10 + p01 −2p10p01, p10 = a1 ∧b0 −p10 + a1b0, p01 = a0 ∧b1 −p01 + a0b1, s0 = p00 −s0 + p00, p00 = a0 ∧b0 −p00 + a0b0, a2, a1, a0 ∈{0, 1} a2(1 −a2), a1(1 −a1), a0(1 −a0), b1, b0 ∈{0, 1} b1(1 −b1), b0(1 −b0) Fig. 2 A 3 × 2-bit gate-level multiplier circuit, gate constraints, and polynomials. Colored gates represent a full adder, cf. Sect. 5. Dashed lines depict column-wise slicing, cf. Sect. 7 of p by G. Thus p −r ∈J(C) by",
+      "hipotesis": [
+        "Let r be the remainder of division 123 30 Formal Methods in System Design (2020) 56:22–54 a0 b0 a0 b1 a1 b0 a1 b1 a2 b0 a2 b1 p00 p01 p10 p11 p20 p21 c1 g1 g2 g0 c2 c3 s0 s1 s2 s3 s4 S0 S1 S2 S3 S4 s4 = c3 −s4 + c3, c3 = p21 ∧c2 −c3 + p21c2, s3 = p21 ⊕c2 −s3 + p21 + c2 −2p21c2, p21 = a2 ∧b1 −p21 + a2b1, c2 = g2 ∨g1 −c2 + g2 + g1 −g2g1, s2 = g0 ⊕c1 −s2 + g0 + c1 −2g0c1, g2 = g0 ∧c1 −g2 + g0c1, g1 = p20 ∧p11 −g1 + p20p11, g0 = p20 ⊕p11 −g0 + p20 + p11 −2p20p11, p20 = a2 ∧b0 −p20 + a2b0, p11 = a1 ∧b1 −p11 + a1b1, c1 = p10 ∧p01 −c1 + p10p01, s1 = p10 ⊕p01 −s1 + p10 + p01 −2p10p01, p10 = a1 ∧b0 −p10 + a1b0, p01 = a0 ∧b1 −p01 + a0b1, s0 = p00 −s0 + p00, p00 = a0 ∧b0 −p00 + a0b0, a2, a1, a0 ∈{0, 1} a2(1 −a2), a1(1 −a1), a0(1 −a0), b1, b0 ∈{0, 1} b1(1 −b1), b0(1 −b0) Fig."
+      ],
+      "conclusion": "Hence by Theorem 1 we can derive a Grobner basis G for J(C).",
+      "prueba": "",
+      "conceptos": [
+        "polynomial",
+        "circuit"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "1",
+      "enunciado": "is used. Fourth, we do not need Z as coefficient ring if we use computer algebra systems, we can simply choose any field containing Z, e.g., Q, which actually improves computation, because Z is not a field and ideal theory over rings is harder than ideal theory over fields. In our experiments, using rational coefficients made a huge difference for Singular [17] (but did not show any effect in Mathematica [34]). Fifth, because the leading terms of G contain only one variable, computing a remainder with respect to G has the same effect as substituting each leading term with the corresponding tail until no further substitution is possible. Sixth, given a circuit C, checking whether an assignment of the inputs exists, which yields a certain value at an output is actually the same as (circuit) SAT, and hence is NP complete:",
+      "hipotesis": [
+        "if we use computer algebra systems, we can simply choose any field containing Z, e.",
+        "ifference for Singular [17] (but did not show any effect in Mathematica [34]).",
+        "ifth, because the leading terms of G contain only one variable, computing a remainder with respect to G has the same effect as substituting each leading term with the corresponding tail until no further substitution is possible."
+      ],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [
+        "ideal",
+        "circuit",
+        "field",
+        "ring"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "2",
+      "enunciado": ", where the “smallest” monomial m is evaluated, allows to determine a concrete choice of input assignments for which g does not vanish. In our application of multiplier verification these evaluations provide counter-examples, in case a circuit is determined not to be a multiplier. We claim that this section shows the first formalization of not only soundness but also completeness arguments for recent successful algebraic approaches [30,35]. In previous work soundness and completeness was formally shown too but only for other polynomial rings, i.e., over F2q to model circuits which implement Galois-field multipliers [24,27], or for polyno- mial rings over Z2q which model arithmetic circuit verification using overflow semantics [33]. In the work of [35] soundness and completeness is discussed too, but refers to [24,27] instead of showing",
+      "hipotesis": [
+        "ification these evaluations provide counter-examples, in case a circuit is determined not to be a multiplier.",
+        "leteness arguments for recent successful algebraic approaches [30,35].",
+        "leteness was formally shown too but only for other polynomial rings, i.",
+        "ification using overflow semantics [33]."
+      ],
+      "conclusion": "",
+      "prueba": "s, which as discussed above uses coefficients in F2q and not Z, the coefficient ring the approach [35] is actually working with. 4 Optimizations In this section we extend the “XOR-Rewriting”, “Common-Rewriting” and “Vanishing Con- straints” optimizations of [28] by the additional rewriting techniques of “Adder-Rewriting” and “Partial Product Elimination” [8,29]. Picking up the statement of",
+      "conceptos": [
+        "polynomial",
+        "circuit",
+        "verification",
+        "field",
+        "ring"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "3",
+      "enunciado": "[16] Given an ideal I ⊆Q[X] = Q[Y, Z]. Further let G be a Grobner basis of I with respect to an elimination order Y < Z. Then the set H = G ∩Q[Y] is a Grobner basis of the elimination ideal J = I ∩Q[Y], in particular ⟨H⟩= J. The requirements of",
+      "hipotesis": [
+        "Given an ideal I ⊆Q[X] = Q[Y, Z].",
+        "let G be a Grobner basis of I with respect to an elimination order Y < Z."
+      ],
+      "conclusion": "Then the set H = G ∩Q[Y] is a Grobner basis of the elimination ideal J = I ∩Q[Y], in particular ⟨H⟩= J.",
+      "prueba": "",
+      "conceptos": [
+        "ideal"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "3",
+      "enunciado": "demand that we need to calculate a new Grobner basis H w.r.t. to an elimination order Y < Z for our circuit C. In general this means that we really need to apply Buchberger’s",
+      "hipotesis": [],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [
+        "circuit"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "4",
+      "enunciado": "Theorem 4 Let G ⊆Q[X] = Q[Y, Z] be a Grobner basis with respect to some term order <. Let G A = G ∩Q[Y] and G B = G\\G A. Let <Z be an elimination order for Z which agrees with < for all terms that are free of Z, i.e., terms free of Z are equally ordered in < and <Z. Suppose that ⟨G B⟩has a Grobner basis HB with respect to <Z which is such that every leading term in HB is free of Z or free of Y. Let HB = HY ∪HZ, such that HZ consists of all polynomials with leading terms in Z and HY = HB\\HZ contains the remaining polynomials with leading terms in Y. Then 1. ⟨G⟩∩Q[Y] = (⟨G A⟩+ ⟨G B⟩) ∩Q[Y] = ⟨G A⟩+ (⟨G B⟩∩Q[Y]). 2. H = G A ∪HY is a Grobner basis for ⟨G A⟩+ (⟨G B⟩∩Q[Y]) w.r.t. the ordering <Z.",
+      "hipotesis": [
+        "Let G ⊆Q[X] = Q[Y, Z] be a Grobner basis with respect to some term order <.",
+        "Let G A = G ∩Q[Y] and G B = G\\G A.",
+        "Let <Z be an elimination order for Z which agrees with < for all terms that are free of Z, i.",
+        "Suppose that ⟨G B⟩has a Grobner basis HB with respect to <Z which is such that every leading term in HB is free of Z or free of Y.",
+        "Let HB = HY ∪HZ, such that HZ consists of all polynomials with leading terms in Z and HY = HB\\HZ contains the remaining polynomials with leading terms in Y."
+      ],
+      "conclusion": "Then 1.",
+      "prueba": "(1) The steps of the elimination process of this proof are depicted in Fig. 3. Since Y <Z Z, it follows that the polynomials in HY cannot contain any variable of Z. Furthermore by definition G A does not contain any polynomial containing Z-variables, hence variables of Z only occur in HZ. By",
+      "conceptos": [
+        "polynomial",
+        "ring"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "3",
+      "enunciado": "we receive (⟨G A⟩+ ⟨G B⟩) ∩Q[Y] = ⟨GB(G A ∪HY , <Z) ∪HZ⟩∩Q[Y] = ⟨GB(G A ∪HY , <Z)⟩. Since computation of a Grobner basis does not change the ideal, we have ⟨GB(G A ∪HY , <Z)⟩= ⟨G A ∪HY ⟩= ⟨G A⟩+ ⟨HY ⟩. Because the set HY does not contain any variable of Z, it follows ⟨HY ⟩= ⟨HB⟩∩Q[Y] = ⟨G B⟩∩Q[Y] Altogether by composing the derived results we obtain (⟨G A⟩+ ⟨G B⟩) ∩Q[Y] = ⟨G A⟩+ (⟨G B⟩∩Q[Y]). (2) We need to prove that for every term τ ∈[Y] which is also a leading term of a polynomial in ⟨G⟩it follows that there exists a polynomial f ∈G A ∪HY such that lt( f ) | τ. Let τ be such a term. Because G is a Grobner basis it holds that there exists a g ∈G with lt(g) | τ. Since G = G A ∪G B it consequently follows that either g ∈G A or g ∈G B: 1. g ∈G A: It immediately follows that g ∈G A ∪HY , hence f := g. 2. g ∈G B: Since ⟨G B⟩= ⟨HB⟩, there exists an element h ∈HB with lt(h) | lt(g). From this it follows that lt(h) | τ. Since τ ∈[Y] it further holds that lt(h) ∈[Y]. Hence h ∈HY and altogether h ∈G A ∪HY . In this case f := h. So for each g ∈G we find f ∈G A ∪HY whose leading term divides τ. ⊓⊔ The above",
+      "hipotesis": [
+        "Let τ be such a term."
+      ],
+      "conclusion": "we have ⟨GB(G A ∪HY , <Z)⟩= ⟨G A ∪HY ⟩= ⟨G A⟩+ ⟨HY ⟩.",
+      "prueba": "",
+      "conceptos": [
+        "ideal",
+        "polynomial"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "3",
+      "enunciado": "we need to find an elimination order <Z such that Y < Z. So far we used in Example 3 a lexicographic term ordering < with b0 < b1 < a0 < a1 < a2 < p00 < s0 < p01 < p10 < s1 < c1 < p11 < p20 < g0 < g1 < g2 < s2 < c2 < p21 < s3 < c3 < s4 We choose <Z such that < and <Z restricted on Y are equal, i.e., we move g0, g1, g2 to be the largest variables in the lexicographic ordering, but do not change the order of the remaining variables. We compute a Grobner basis HB w.r.t. <Z. During the computation we use the nota- tion f P−→r, meaning that r is the remainder f with respect to P. For simplification we immediately reduce higher powers without showing this reduction by the field polynomials explicitly. Initially HB contains: f1 := −g0 −2p20 p11 + p20 + p11, f2 := −g1 + p20 p11, f3 := −g2 + g0c1, f4 := −2c1g0 + g0 −s2 + c1, f5 := −g2g1 + g2 + g1 −c2 According to Buchberger’s",
+      "hipotesis": [
+        "ification we immediately reduce higher powers without showing this reduction by the field polynomials explicitly."
+      ],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [
+        "polynomial",
+        "field",
+        "ring"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "1.",
+      "enunciado": "However the choice of order has an influence on the number of monomials in the intermediate reduction result [35]. Hence, in addition to rewriting and reducing the Grobner basis G, choosing an appropriate term and hence reduction order has a tremendous effect on computation time. Given the two dimensional structure of multipliers, two orderings seem well fitted, namely a row-wise and a column-wise ordering. The idea in both approaches is to partition the gates of a circuit into slices, which are then totally ordered. The gates within a slice are ordered reverse topologically. The combined order of the variables has to be reverse topological, such that the requirements of",
+      "hipotesis": [
+        "Given the two dimensional structure of multipliers, two orderings seem well fitted, namely a row-wise and a column-wise ordering."
+      ],
+      "conclusion": "Hence, in addition to rewriting and reducing the Grobner basis G, choosing an appropriate term and hence reduction order has a tremendous effect on computation time.",
+      "prueba": "",
+      "conceptos": [
+        "circuit",
+        "ring"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "1",
+      "enunciado": "are fulfilled and hence the gate and input field polynomials form a Grobner basis. In the row-wise approach the gates are ordered according to their backward level. The ordering is abstractly depicted in the left circuit in Fig. 4, where the order of the full-adders in a clean carry-save-adder based (CSA) multiplier is given. Informally, a multiplier is clean when neither gate synthesis nor mapping is applied and where the XOR-gates, partial products and the half/full adders can easily be identified. Otherwise a multiplier is called dirty. In previous work the row-wise approach is widely used. In the approach of [35] the gates are ordered 123 40 Formal Methods in System Design (2020) 56:22–54 according on their logic level based on the circuit inputs. In [14] the row-wise order is used to derive a word-level specification for a CSA step in a clean CSA multiplier. Unfortunately, the variable order is only roughly discussed in [30]. In the column-wise order, cf. right side of Fig. 4, the multiplier is partitioned vertically such that each slice contains exactly one output bit. We will use this order to determine a more robust incremental checking approach. In Fig. 4 we also list the sum of the partial products which occur in the row-wise and column-wise slices. Assume we swap a1b2 and a2b1. In contrast to permuting partial products within a row, permuting partial products within a column does not affect the correctness of the multiplier. By exchanging a1b2 and a2b1 the given sums of partial products for the row-wise slices are not valid anymore, whereas in the column-wise slicing the sum of partial products is still correct, meaning we can uniquely identify the partial products in a column-wise slice. 7 Incremental column-wise checking The goal of an incremental checking",
+      "hipotesis": [
+        "ified.",
+        "ification for a CSA step in a clean CSA multiplier.",
+        "Assume we swap a1b2 and a2b1.",
+        "given sums of partial products for the row-wise slices are not valid anymore, whereas in the column-wise slicing the sum of partial products is still correct, meaning we can uniquely identify the partial products in a column-wise slice."
+      ],
+      "conclusion": "hence the gate and input field polynomials form a Grobner basis.",
+      "prueba": "",
+      "conceptos": [
+        "polynomial",
+        "circuit",
+        "specification",
+        "field",
+        "ring"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "5",
+      "enunciado": "Let C be a circuit where all carry recurrence relations are contained in I(C), i.e., C0, . . . , C2n define a carry sequence as in Definition 11. Then C is a multiplier in the sense of Definition 5, if and only if C0 −22nC2n ∈I(C).",
+      "hipotesis": [
+        "Let C be a circuit where all carry recurrence relations are contained in I(C), i.",
+        "if and only if C0 −22nC2n ∈I(C)."
+      ],
+      "conclusion": "Then C is a multiplier in the sense of Definition 5, if and only if C0 −22nC2n ∈I(C).",
+      "prueba": "By the condition of Definition 11, we have (modulo I(C)) 2n−1  i=0 2isi = 2n−1  i=0 2i (Pi + Ci −2Ci+1) = 2n−1  i=0 2i Pi + 2n−1  i=0  2iCi −2i+1Ci+1 C0 −22nC2n . 123 Formal Methods in System Design (2020) 56:22–54 41 FA FA FA FA FA FA FA FA FA 32s5 16s4 8s3 4s2 2s1 1s0 + + + + + 0 0 0 0 0 0 a0b0 a0b1 a0b2 a1b0 a1b1 a1b2 a2b0 a2b1 a2b2 (4a2 + 2a1 + 1a0) ∗(4b2 + 2b1 + 1b0) I0 I1 I2 I3 I4 I5 FA FA FA FA FA FA FA FA FA 32s5 16s4 8s3 4s2 2s1 1s0 + + + + + 0 0 0 0 0 0 a0b0 a0b1 a0b2 a1b0 a1b1 a1b2 a2b0 a2b1 a2b2 (4a2 + 2a1 + 1a0) ∗(4b2 + 2b1 + 1b0) S5 S4 S3 S2 S1 S0 Fig. 5 Deriving input cones (left) and slices (right) for a clean 3-bit CSA multiplier It remains to show 2n−1 i=0 2i Pi = n−1 i=0 2iai n−1 i=0 2ibi : 2n−1  i=0 2i Pi = 2n−1  i=0 2i k,l≤n−1  k+l=i k,l≥0 akbl = n−1  k=0 n−1  l=0 2k+lakbl = n−1  k=0 2kak  n−1  l=0 2lbl  Putting the above calculations together yields: 2n−1  i=0 2isi L =  C0 −22nC2n  L1 + n−1  k=0 2kak  n−1  l=0 2lbl  L2 Since all Ri ∈I(C), it holds that L −L1 −L2 ∈I(C). For soundness, we assume L1 ∈ I(C), thus conclude L −L2 ∈I(C), which proves that C is a multiplier. For completeness, let L −L2 ∈I(C) and thus L1 ∈I(C). ⊓⊔ For our incremental checking",
+      "conceptos": [
+        "circuit"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "1",
+      "enunciado": "are fulfilled. Corollary 3 The set Gi is a Grobner basis for the slice ideal ⟨Gi⟩.",
+      "hipotesis": [],
+      "conclusion": "",
+      "prueba": "Follows from Theorem 1 with C replaced by Si and G replaced by Gi. ⊓⊔ Since the ideal ⟨Gi⟩contains all the field polynomials Fi for the gate variables in Si, we may use them in the reduction process to eliminate exponents greater than 1 in the intermediate reduction results. Our incremental checking",
+      "conceptos": [
+        "ideal"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "6",
+      "enunciado": "Algorithm 2 returns true iff C is a multiplier. Proof By definition Ri := −Ci +2Ci+1+si −Pi ∈⟨Gi ∪Fi⟩. Let F denote the set of all field polynomials for the variables of C. Since Gi ⊆G and Fi ⊆F, we have Gi ∪Fi ⊆G ∪F. Furthermore ⟨G ∪F⟩= ⟨G⟩= J(C) and thus Ri ∈J(C) = I(C). We show inductively that Ci is reduced w.r.t. Ui, where Ui :=  j≥i(G j ∪Fj). This requires that si and Pi are reduced w.r.t. to Ui+1, which holds due to the construction of the sliced Grobner bases Gi. By U0 = G ∪F we can derive that the final remainder C0 is reduced w.r.t. G ∪F thus C0 = C0 −22nC2n ∈I(C) = J(C) iff C0 = 0, which concludes the",
+      "hipotesis": [
+        "iff C is a multiplier.",
+        "Let F denote the set of all field polynomials for the variables of C."
+      ],
+      "conclusion": "we have Gi ∪Fi ⊆G ∪F.",
+      "prueba": "using Theorem 5. ⊓⊔ Consequently Algorithm 2 returns false iff a multiplier is incorrect, i.e., C0 ̸= 0. As discussed in the final remark of Sect. 3 we can use C0 to receive a concrete counter-example. It also is possible to abort the",
+      "conceptos": [
+        "polynomial",
+        "field"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "7",
+      "enunciado": "Let C, C′ be two circuits and 0, . . . , m be a sequence of slice polynomials. Then C ≡C′ in the sense of Definition 13 iff 2mm −0 ∈I(C ∪C′).",
+      "hipotesis": [
+        "Let C, C′ be two circuits and 0, .",
+        "iff 2mm −0 ∈I(C ∪C′)."
+      ],
+      "conclusion": "Then C ≡C′ in the sense of Definition 13 iff 2mm −0 ∈I(C ∪C′).",
+      "prueba": "Using Definition 14 we obtain modulo I(C ∪C′) m−1  i=0 2i(si −s′ i) = m−1  i=0 2i(2i+1 −i) = 2mm −0. ⊓⊔ Before we can define our incremental equivalence checking",
+      "conceptos": [
+        "polynomial",
+        "circuit"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "1.",
+      "enunciado": "Further let ≤∪be such that ≤, ≤′ are contained in ≤∪. Then G ∪G′ is a Grobner basis for I(C ∪C′) w.r.t. ≤∪. 123 44 Formal Methods in System Design (2020) 56:22–54",
+      "hipotesis": [
+        "let ≤∪be such that ≤, ≤′ are contained in ≤∪."
+      ],
+      "conclusion": "Then G ∪G′ is a Grobner basis for I(C ∪C′) w.",
+      "prueba": "The set G ∪G′ consists of all gate polynomials of C, C′ and input field polynomials ai(ai −1), but no more. Since all variables of C, C′ apart from the input variables are unequal, G ∩G′ contains only the input field polynomials. Since the variables a0, . . . , al−1 are the smallest elements in ≤, ≤′ they are by definition also the smallest elements in ≤∪. Furthermore the term orderings for the gate polynomials of C and C′ are still valid in ≤∪. Hence by the constraints on ≤∪the leading term of a polynomial in G ∪G′ is either the output variable of a circuit gate or the square of an input variable. Thus by",
+      "conceptos": [],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "7",
+      "enunciado": "we define our incremental equivalence checking algorithm, cf. Alg 3. Setting the boundary 2mm to 0 we obtain the sequence of slice polynomials 0, . . . , m−1 recursively by computing each i as the remainder of 2i+1 + si −s′ i modulo the sliced Grobner bases Gi ∪Fi. This ensures that all Ei are contained in ⟨Gi ∪Fi⟩⊆I(C ∪C′). After computing 0, . . . , m−1 we have to check if 0 = 0. By similar arguments as in the",
+      "hipotesis": [
+        "if 0 = 0."
+      ],
+      "conclusion": "we have to check if 0 = 0.",
+      "prueba": "of Theorem 6 we show correctness of Algorithm 3. Algorithm 3: Equivalence Checking",
+      "conceptos": [
+        "polynomial"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "8",
+      "enunciado": "Algorithm 3 returns true iff (C ≡C′). Proof Itholdsbydefinitionthat Ei = −i+2i+1+(si−s′ i) ∈⟨Gi∪Fi⟩.By F wedenotethe set of all field polynomials of the variables of C, C′. We can derive that Gi ∪Fi ⊆G ∪G′∪F Therefore Ei ∈⟨G ∪G′ ∪F⟩= I(C ∪C′). We show inductively that i is reduced w.r.t. Ui :=  j≥i(G j ∪Fj). For the induction it is required that si and s′ i are reduced w.r.t. to Ui+1, which holds due to the definition of the sliced Grobner bases. With U0 = G ∪G′ ∪F we get 0 is reduced w.r.t. G ∪G′ ∪F thus 0 = 2mm −0 ∈J(C ∪C′) iff 0 = 0, concluding the",
+      "hipotesis": [
+        "iff (C ≡C′)."
+      ],
+      "conclusion": "Therefore Ei ∈⟨G ∪G′ ∪F⟩= I(C ∪C′).",
+      "prueba": "using Theorem 7. ⊓⊔ 9 Engineering In this section we present the outline of our tool AigMulToPoly [28], cf.",
+      "conceptos": [
+        "polynomial",
+        "field"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "2",
+      "enunciado": ", we can add these polynomials to the Grobner basis without violating the Grobner basis property. Partial Product Elimination is handled internally. We search for all n2 nodes which define a partial product in the AIG and check if they are correct. We exclude the original inputs from the AIG and treat these nodes as new inputs of the AIG. In the printing process we simply rewrite the specification in terms of these nodes. The polynomials of each slice together with computation instructions for the incremental checking",
+      "hipotesis": [
+        "if they are correct.",
+        "ification in terms of these nodes."
+      ],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [
+        "polynomial",
+        "specification"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Lemma",
+      "numero": "1",
+      "enunciado": "Every ideal I ⊆K[X] has a Grobner basis w.r.t. a fixed term order.",
+      "hipotesis": [],
+      "conclusion": "",
+      "prueba": "Corollary 6 in Chap. 2 §5 of [16]. ⊓⊔ The following",
+      "conceptos": [
+        "ideal"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Lemma",
+      "numero": "2",
+      "enunciado": "describes Buchberger’s Criterion, which states when a basis of an ideal is a Grobner basis. Given an arbitrary basis of an ideal, Buchberger’s",
+      "hipotesis": [],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [
+        "ideal"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Lemma",
+      "numero": "2",
+      "enunciado": "Let G ⊆K[X]\\{0} be a basis of an ideal I = ⟨G⟩. We define S-polynomials spol(p, q) := lcm(lt(p), lt(q))  p lm(p) − q lm(q)  for all p, q ∈K[X]\\{0}, with lcm the least common multiple. Then G is a Grobner basis of the ideal I if and only if the remainder of the division of spol(p, q) by G is zero for all pairs (p, q) ∈G × G. 123 26 Formal Methods in System Design (2020) 56:22–54",
+      "hipotesis": [
+        "Let G ⊆K[X]\\{0} be a basis of an ideal I = ⟨G⟩.",
+        "if and only if the remainder of the division of spol(p, q) by G is zero for all pairs (p, q) ∈G × G."
+      ],
+      "conclusion": "Then G is a Grobner basis of the ideal I if and only if the remainder of the division of spol(p, q) by G is zero for all pairs (p, q) ∈G × G.",
+      "prueba": "Thm. 6 in Chap. 2 §6 of [16]. ⊓⊔ To reduce the computation effort of Buchberger’s",
+      "conceptos": [
+        "ideal",
+        "polynomial"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Lemma",
+      "numero": "3",
+      "enunciado": "(Productcriterion) If p, q ∈K[X]\\{0}aresuchthattheleadingtermsarecoprime, i.e., lcm(lt(p), lt(q)) = lt(p) lt(q), then spol(p, q) reduces to zero mod {p, q}.",
+      "hipotesis": [
+        "If p, q ∈K[X]\\{0}aresuchthattheleadingtermsarecoprime, i."
+      ],
+      "conclusion": "then spol(p, q) reduces to zero mod {p, q}.",
+      "prueba": "Property 4 in Chap. 2 §9 of [16]. ⊓⊔ Since {p, q} ⊆G,",
+      "conceptos": [],
+      "pagina": 0
+    },
+    {
+      "tipo": "Lemma",
+      "numero": "3",
+      "enunciado": "suggests that if all leading terms of the polynomials in a basis G of an ideal I are coprime, i.e., we cannot find any pair of polynomials p, q ∈G such that lt(p) and lt(q) have any variable in common, then the product criterion holds for all pairs of polynomials of G and thus G is automatically a Grobner basis for the ideal I. To answer the question if a circuit is correct and hence fulfills its specification we need to check if the specification polynomial is contained in the ideal generated by the circuit relations, as we discuss in detail in Sect. 3. The theory of Grobner bases offers a decision procedure for this so-called ideal membership problem: Given a polynomial f ∈K[X] and an ideal I = ⟨G⟩⊆K[X], determine if f ∈I. Given an arbitrary basis G of the ideal I, it is not so obvious how to check whether the polynomial f belongs to the ideal I = ⟨G⟩. However, if G is a Grobner basis of I, then the membership question can be answered using a multivariate version of polynomial division with remainder, cf.",
+      "hipotesis": [
+        "if all leading terms of the polynomials in a basis G of an ideal I are coprime, i.",
+        "if a circuit is correct and hence fulfills its specification we need to check if the specification polynomial is contained in the ideal generated by the circuit relations, as we discuss in detail in Sect.",
+        "Given a polynomial f ∈K[X] and an ideal I = ⟨G⟩⊆K[X], determine if f ∈I.",
+        "Given an arbitrary basis G of the ideal I, it is not so obvious how to check whether the polynomial f belongs to the ideal I = ⟨G⟩.",
+        "if G is a Grobner basis of I, then the membership question can be answered using a multivariate version of polynomial division with remainder, cf."
+      ],
+      "conclusion": "then the product criterion holds for all pairs of polynomials of G and thus G is automatically a Grobner basis for the ideal I.",
+      "prueba": "",
+      "conceptos": [
+        "ideal",
+        "polynomial",
+        "circuit",
+        "specification"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Lemma",
+      "numero": "4",
+      "enunciado": "(Multivariate division with remainder) Let the set of terms be ordered according to a fixed order < and let P = (p1, . . . , ps) be an ordered list of polynomials in K[X]. Then every f ∈K[X] can be written as: f = h1 p1 + . . . + hs ps + r where h1, . . . , hs,r ∈K[X]. The remainder r is either zero or is a polynomial ∈K[X], such that no term in r is a multiple of some lt(pi). The complete division",
+      "hipotesis": [
+        "Let the set of terms be ordered according to a fixed order < and let P = (p1, ."
+      ],
+      "conclusion": "Then every f ∈K[X] can be written as: f = h1 p1 + .",
+      "prueba": "",
+      "conceptos": [
+        "polynomial"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Lemma",
+      "numero": "5",
+      "enunciado": "If G = {g1, . . . , gm} is a Grobner basis, then every f ∈K[X] has a unique remainder r with respect to G. Furthermore it holds that f −r ∈⟨G⟩.",
+      "hipotesis": [
+        "If G = {g1, ."
+      ],
+      "conclusion": "then every f ∈K[X] has a unique remainder r with respect to G.",
+      "prueba": "Property 1 in Chap. 2 §6 of [16]. ⊓⊔ 123 28 Formal Methods in System Design (2020) 56:22–54 Ultimately the following",
+      "conceptos": [],
+      "pagina": 0
+    },
+    {
+      "tipo": "Lemma",
+      "numero": "6",
+      "enunciado": "Let G = {g1, . . . , gm} ⊆K[X] be a Grobner basis, and let f ∈K[X]. Then f is contained in the ideal I = ⟨G⟩iff the remainder of f with respect to G is zero. Proof",
+      "hipotesis": [
+        "Let G = {g1, .",
+        "let f ∈K[X].",
+        "iff the remainder of f with respect to G is zero."
+      ],
+      "conclusion": "Then f is contained in the ideal I = ⟨G⟩iff the remainder of f with respect to G is zero.",
+      "prueba": "",
+      "conceptos": [
+        "ideal"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Lemma",
+      "numero": "3",
+      "enunciado": ", division of spol(p, q) by {p, q} has remainder zero for any choice p, q ∈G. Since {p, q} ⊆G for all p, q ∈G, division of spol(p, q) by G gives the remainder zero for all p, q ∈G, and then, by",
+      "hipotesis": [],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [],
+      "pagina": 0
+    },
+    {
+      "tipo": "Lemma",
+      "numero": "2",
+      "enunciado": ", the claim follows. ⊓⊔ Theorem 2 For all acyclic circuits C, we have J(C) = I(C).",
+      "hipotesis": [],
+      "conclusion": "we have J(C) = I(C).",
+      "prueba": "“⊆” (soundness): Immediately follows from the definition of J(C). “⊇” (completeness): Let p ∈R be a polynomial with p ∈I(C). We show that p ∈J(C). Since C is acyclic, we can order the variables according to the needs of",
+      "conceptos": [
+        "circuit"
+      ],
+      "pagina": 0
+    }
+  ],
+  "algoritmos": [
+    {
+      "numero": "1",
+      "nombre": ", as derivation procedure. It can be shown that whenever G",
+      "descripcion": "is a Grobner basis, then f belongs to the ideal generated by G if and only if the remainder of division of f by G is zero. In the following we will introduce this approach more formally.",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "1",
+      "nombre": ". We call the polynomials hi the co-factors of f and the polynomial r is called",
+      "descripcion": "the remainder of f with respect to P. Proof Thm. 3 in Chap. 2 §3 of [16]. ⊓⊔ Example 1 Figure 1 depicts several And-Inverter-Graphs (AIGs) [23]. A node in an AIG represents logical conjunction of the two inputs, depicted by edges on the lower half of the node. The output is depicted by an edge in the upper half of the node. An edge containing a marker negates the variable. Let K = Q. Hence for the AIG on the left of Fig. 1, we have the relation g = a(1 −b) for all a, b, g ∈{0, 1}. Furthermore, w",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "1",
+      "nombre": "Multivariate Division Algorithm [16]",
+      "descripcion": "Input : p1, . . . , ps, f Output: h1, . . . , hs,r 1 h1 = 0, . . . , hs = 0,r = 0; 2 p = f ; 3 while p ̸= 0 do 4 i = 1, division = false; 5 while i ≤s ∧division = false do 6 if lt(pi) | lt(p) then 7 hi = hi + lt(p)/ lt(pi); 8 p = p −pi · lt(p)/ lt(pi); 9 division = true; 10 else 11 i = i + 1; 12 if division = false then 13 r = r + lt(p); 14 p = p −lt(p); 15 return h1, . . . , hs,r a b a b a b c g s l r r t u v w Fig. 1 And-Inverter Graphs (AIGs) [23] used in Example 1 and later in Sect. 4 Multiv",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [
+        "As shown in this example, we can view an ideal I = ⟨G⟩⊆K[X] as an equational theory, where the basis G = {g1, . . . , gm} defines the set of axioms. The ideal I = ⟨G⟩contains exactly those polynomials f for which the equation “ f = 0” can be derived from the axioms “g1 = · · · = gm = 0” through repeated application of the rules u = 0 ∧v = 0 ⇒u + v = 0 and u = 0 ⇒uw = 0 (compare to Definition 2)."
+      ],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "2",
+      "nombre": ", works",
+      "descripcion": "as follows: We start at the last output bit s2n−1 and compute the polynomials Ci recursively 123 42 Formal Methods in System Design (2020) 56:22–54",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "2",
+      "nombre": "Multiplier Checking Algorithm",
+      "descripcion": "Input : Circuit C with sliced Grobner bases Gi Output: Determine whether C is a correct multiplier 1 C2n ←0; 2 for i ←2n −1 to 0 do 3 Ci ←Remainder (2Ci+1 + si −Pi, Gi ∪Fi ) 4 return C0 = 0 as the remainder of dividing 2Ci+1 + si −Pi by Gi ∪Fi. Hence a polynomial Ci is uniquely defined, given Pi and Ci+1. It remains to fix the boundary polynomial C2n, where we simply choose C2n = 0.",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [
+        "It remains to fix the boundary polynomial C2n, where we simply choose C2n = 0."
+      ],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "2",
+      "nombre": "returns true iff C is a multiplier.",
+      "descripcion": "Proof By definition Ri := −Ci +2Ci+1+si −Pi ∈⟨Gi ∪Fi⟩. Let F denote the set of all field polynomials for the variables of C. Since Gi ⊆G and Fi ⊆F, we have Gi ∪Fi ⊆G ∪F. Furthermore ⟨G ∪F⟩= ⟨G⟩= J(C) and thus Ri ∈J(C) = I(C). We show inductively that Ci is reduced w.r.t. Ui, where Ui :=  j≥i(G j ∪Fj). This requires that si and Pi are reduced w.r.t. to Ui+1, which holds due to the construction of the sliced Grobner bases Gi. By U0 = G ∪F we can derive that the final remainder C0 is reduced w.r.t.",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "2",
+      "nombre": "returns false iff a multiplier is incorrect, i.e., C0 ̸= 0. As",
+      "descripcion": "discussed in the final remark of Sect. 3 we can use C0 to receive a concrete counter-example. It also is possible to abort the",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "3",
+      "nombre": ".",
+      "descripcion": "Algorithm 3: Equivalence Checking Algorithm Input : Circuits C, C′ with sliced Grobner bases Gi Output: Decide if C and C′ are equivalent (C ≡C′) 1 m ←0; 2 for i ←m −1 to 0 do 3 i ←Remainder (2i+1 + si −s′ i, Gi ∪Fi) 4 return 0 = 0",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [
+        "Equivalence Checking Algorithm Input : Circuits C, C′ with sliced Grobner bases Gi Output: Decide if C and C′ are equivalent (C ≡C′) 1 m ←0; 2 for i ←m −1 to 0 do 3 i ←Remainder (2i+1 + si −s′ i, Gi ∪Fi) 4 return 0 = 0"
+      ],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "3",
+      "nombre": "returns true iff (C ≡C′).",
+      "descripcion": "Proof Itholdsbydefinitionthat Ei = −i+2i+1+(si−s′ i) ∈⟨Gi∪Fi⟩.By F wedenotethe set of all field polynomials of the variables of C, C′. We can derive that Gi ∪Fi ⊆G ∪G′∪F Therefore Ei ∈⟨G ∪G′ ∪F⟩= I(C ∪C′). We show inductively that i is reduced w.r.t. Ui :=  j≥i(G j ∪Fj). For the induction it is required that si and s′ i are reduced w.r.t. to Ui+1, which holds due to the definition of the sliced Grobner bases. With U0 = G ∪G′ ∪F we get 0 is reduced w.r.t. G ∪G′ ∪F thus 0 = 2mm −0 ∈J(C ∪C′) iff 0 ",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "4",
+      "nombre": ", and",
+      "descripcion": "present a novel approach to define column-wise slices. Our tool AigMulToPoly, which 123 Formal Methods in System Design (2020) 56:22–54 45",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "4",
+      "nombre": "Outline of our tool AigMulToPoly",
+      "descripcion": "Input : Circuit in AIG format Output: File f for computer algebra system 1 for i ←0 to 2n −1 do 2 Si ←Define-Cones-of-Influence(i); 3 Merge(Si); 4 Promote(Si); 5 Levelize(Si); 6 Apply-Rewriting(Si); 7 Identify-Vanishing Constraints(Si); 8 f ←Print to file; is implemented in C, takes a circuit given as an AIG in AIGER format [7] as input and returns a file which can be passed on to the computer algebra systems Mathematica [34] and Singular [17]. In AigMulToPolywedefinethecones-of-influence,whicha",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "2",
+      "nombre": "to a non-incremental verification approach, where the complete word-level specification",
+      "descripcion": "and since they can fully be 123 Formal Methods in System Design (2020) 56:22–54 51 Table 4 Enabling Adder-Rewriting and partial product elimination mult n Mathematica Singular +inc +Adder Rew. +inc +Adder Rew. +as +ppe −s +as +ppe −s btor 16 2 2 1 1 0 1 0 1 0 0 btor 32 14 15 2 2 2 10 11 1 1 1 btor 64 131 132 11 6 5 MO MO 14 9 5 btor 128 TO TO 101 47 40 EE EE EE EE EE sp-ar-rc 16 4 4 1 1 1 1 1 0 0 0 sp-ar-rc 32 30 30 2 2 1 28 28 2 1 1 sp-ar-rc 64 300 295 11 6 5 MO MO 16 10 5 sp-ar-rc 128 TO TO 10",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [],
+      "complejidad": "",
+      "pagina": 0
+    }
+  ],
+  "formulas_clave": [
+    {
+      "descripcion": "https",
+      "formula": "//doi.org/10.1007/s10703-018-00329-2",
+      "contexto": "Formal Methods in System Design (2020) 56:22–54 https://doi.org/10.1007/s10703-018-00329-2 Incremental column-wise verification of arithmetic",
+      "pagina": 0
+    },
+    {
+      "descripcion": "online",
+      "formula": "26 February 2019",
+      "contexto": "ufmann1 · Armin Biere1 · Manuel Kauers2 Published online: 26 February 2019 © The Author(s) 2019 Abstract Verifying arithmeti",
+      "pagina": 0
+    },
+    {
+      "descripcion": "p",
+      "formula": "cτ + · · · and lt(p) = τ",
+      "contexto": "call it the leading term of p and write lt(p). If p = cτ + · · · and lt(p) = τ, then lc(p) = c is called the leading coefficient",
+      "pagina": 0
+    },
+    {
+      "descripcion": "I",
+      "formula": "{q1 p1 + · · · + qm pm | q1",
+      "contexto": "{p1, . . . , pm} ⊆K[X] is called a basis of I if I = {q1 p1 + · · · + qm pm | q1, . . . , qm ∈K[X]}, i.e., if I consists of all th",
+      "pagina": 0
+    },
+    {
+      "descripcion": "I",
+      "formula": "⟨P⟩and say I",
+      "contexto": "pi with polynomial coefficients. We denote this by I = ⟨P⟩and say I is generated by P. In general, an ideal I has man",
+      "pagina": 0
+    },
+    {
+      "descripcion": "I",
+      "formula": "⟨G⟩. We define S-polynomials",
+      "contexto": "s. Lemma 2 Let G ⊆K[X]\\{0} be a basis of an ideal I = ⟨G⟩. We define S-polynomials spol(p, q) := lcm(lt(p), lt(q))  p lm(p) − q lm(",
+      "pagina": 0
+    },
+    {
+      "descripcion": "problem",
+      "formula": "Given a polynomial f ∈K[X] and",
+      "contexto": "ion procedure for this so-called ideal membership problem: Given a polynomial f ∈K[X] and an ideal I = ⟨G⟩⊆K[X], determine if f ∈I. Given a",
+      "pagina": 0
+    },
+    {
+      "descripcion": "I",
+      "formula": "⟨G⟩. However",
+      "contexto": "eck whether the polynomial f belongs to the ideal I = ⟨G⟩. However, if G is a Grobner basis of I, then the membershi",
+      "pagina": 0
+    },
+    {
+      "descripcion": "as",
+      "formula": "f = h1 p1 + . . . + hs ps + r",
+      "contexto": "omials in K[X]. Then every f ∈K[X] can be written as: f = h1 p1 + . . . + hs ps + r where h1, . . . , hs,r ∈K[X]. The remainder r is",
+      "pagina": 0
+    },
+    {
+      "descripcion": "K",
+      "formula": "Q. Hence for the AIG on the left of Fig. 1",
+      "contexto": "dge containing a marker negates the variable. Let K = Q. Hence for the AIG on the left of Fig. 1, we have the relation g = a(1 −b) for all a, b, g",
+      "pagina": 0
+    },
+    {
+      "descripcion": "g",
+      "formula": "a(1 −b) for",
+      "contexto": "e AIG on the left of Fig. 1, we have the relation g = a(1 −b) for all a, b, g ∈{0, 1}. Furthermore, we always have",
+      "pagina": 0
+    },
+    {
+      "descripcion": "I",
+      "formula": "⟨−g + a(1 −b)",
+      "contexto": ", b] is contained in the ideal I ⊆Q[g, a, b] with I = ⟨−g + a(1 −b), g(g −1), a(a −1), b(b −1)⟩. 123 Formal Methods",
+      "pagina": 0
+    },
+    {
+      "descripcion": "hi",
+      "formula": "hi + lt(p)/ lt(pi);",
+      "contexto": "s ∧division = false do 6 if lt(pi) | lt(p) then 7 hi = hi + lt(p)/ lt(pi); 8 p = p −pi · lt(p)/ lt(pi); 9 division = true; 1",
+      "pagina": 0
+    },
+    {
+      "descripcion": "p",
+      "formula": "p −pi · lt(p)/ lt(pi);",
+      "contexto": "lt(pi) | lt(p) then 7 hi = hi + lt(p)/ lt(pi); 8 p = p −pi · lt(p)/ lt(pi); 9 division = true; 10 else 11 i = i + 1; 12 if di",
+      "pagina": 0
+    },
+    {
+      "descripcion": "division",
+      "formula": "false then",
+      "contexto": "); 9 division = true; 10 else 11 i = i + 1; 12 if division = false then 13 r = r + lt(p); 14 p = p −lt(p); 15 return h1,",
+      "pagina": 0
+    },
+    {
+      "descripcion": "r",
+      "formula": "r + lt(p);",
+      "contexto": "else 11 i = i + 1; 12 if division = false then 13 r = r + lt(p); 14 p = p −lt(p); 15 return h1, . . . , hs,r a b a",
+      "pagina": 0
+    },
+    {
+      "descripcion": "p",
+      "formula": "p −lt(p);",
+      "contexto": "12 if division = false then 13 r = r + lt(p); 14 p = p −lt(p); 15 return h1, . . . , hs,r a b a b a b c g s l r",
+      "pagina": 0
+    },
+    {
+      "descripcion": "gb",
+      "formula": "0 in the left AIG of Fig. 1.",
+      "contexto": "0, with h2 = h3 = 0, and therefore gb ∈I and thus gb = 0 in the left AIG of Fig. 1. As shown in this example, we can view an ideal I",
+      "pagina": 0
+    },
+    {
+      "descripcion": "I",
+      "formula": "⟨G⟩⊆K[X] as an equational theory",
+      "contexto": "1. As shown in this example, we can view an ideal I = ⟨G⟩⊆K[X] as an equational theory, where the basis G = {g1, . . . , gm} defines the",
+      "pagina": 0
+    },
+    {
+      "descripcion": "I",
+      "formula": "⟨G⟩contains",
+      "contexto": ", . . . , gm} defines the set of axioms. The ideal I = ⟨G⟩contains exactly those polynomials f for which the equatio",
+      "pagina": 0
+    }
+  ],
+  "num_paginas": 33,
+  "num_referencias": 88,
+  "fecha_extraccion": "2026-01-16T17:24:20.511607",
+  "relevancia_sintesis_parcial": 0.125,
+  "relevancia_groebner": 0.75,
+  "relevancia_campos_finitos": 0.14285714285714285,
+  "contribuciones_principales": [
+    "we present an extension of our incremental column-wise verifi- cation approach, which can be used to incrementally derive the equivalence of two arbitrary gate-level circuits in a column-wise fashion.",
+    "we revise our engineering techniques and present a simple alternative method to define column-wise slices.",
+    "based on 123 52 Formal Methods in System Design (2020) 56:22–54 Table 6 Incremental column-wise equivalence checking with and without Adder-Rewriting mult n Lingeling [5] ABC [3] −Adder Rew.",
+    "to more complex architectures, i."
+  ],
+  "limitaciones": [
+    "find any pair of polynomials p, q ∈G such that lt(p) and lt(q) have any variable in common, then the product criterion holds for all pairs of polynomials of G and thus G is automatically a Grobner bas",
+    "provide any information of a basis of I(C), hence Grobner basis technology is not directly applicable.",
+    "occur, we can triangularize the above system using Gaussian elimination.",
+    "contain x can be written as a linear combination of the polynomials y + 3z + 2 and z + 1 which are free of x.",
+    "use it for our setting, but using Grobner bases theory we can extend the reasoning in the example above to systems of nonlinear equations."
+  ],
+  "trabajo_futuro": [
+    "heavily make use of the following optimization.",
+    "introduce this approach more formally.",
+    "see in Definition 5, using Q as base field allows us to describe the desired behavior of the circuit by connecting it to the multiplication in Q.",
+    "introduce this theory in Sect.",
+    "also add a polynomial representing the relation of s to the inputs a, b, i, because there are no restrictions on s."
+  ]
+}

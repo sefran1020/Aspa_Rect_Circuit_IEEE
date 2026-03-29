@@ -1,0 +1,24 @@
+\begin{table}[t]
+\centering
+\caption{Comparación entre categorías (Kruskal-Wallis con post-hoc Mann-Whitney)}
+\label{tab:kruskal_wallis}
+\small
+\begin{tabular}{llrrrl}
+\toprule
+\multicolumn{5}{l}{Kruskal-Wallis: $H=10.11$, $p=0.0386$} \\
+\midrule
+Categoría 1 & Categoría 2 & $U$ & $p_{raw}$ & $p_{Bonf}$ & Sig. \\
+\midrule
+Adders & Galois Field & 2 & 1.0000 & 1.0000 & ns \\
+Adders & ISCAS'85 & 4 & 0.3333 & 1.0000 & ns \\
+Adders & ISCAS'89 & 8 & 0.3810 & 1.0000 & ns \\
+Adders & Multipliers & 1 & 0.0381 & 0.3810 & ns \\
+Galois Field & ISCAS'85 & 3 & 0.6667 & 1.0000 & ns \\
+Galois Field & ISCAS'89 & 5 & 1.0000 & 1.0000 & ns \\
+Galois Field & Multipliers & 12 & 0.9333 & 1.0000 & ns \\
+ISCAS'85 & ISCAS'89 & 4 & 0.8571 & 1.0000 & ns \\
+ISCAS'85 & Multipliers & 0 & 0.0190 & 0.1905 & ns \\
+ISCAS'89 & Multipliers & 8 & 0.0140 & 0.1401 & ns \\
+\bottomrule
+\end{tabular}
+\end{table}

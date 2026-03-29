@@ -1,0 +1,41 @@
+\begin{table*}[t]
+\centering
+\caption{ASPA rectification results across fault models ($n=30$ runs per configuration). SA0: stuck-at-0, SA1: stuck-at-1, OR/XOR/NAND: gate substitution replacing the AND gate at the partial product.}
+\label{tab:fault_comparison}
+\small
+\begin{tabular}{llrrrrrr}
+\toprule
+Circuit & Fault Model & $\bar{t}_{total} \pm$ CI$_{95\%}$ (s) & CV (\%) & Error (\%) & Terms & Mem (MB) & Success \\
+\midrule
+Mult\_8x8 & SA0 & 0.268 \(\pm\)0.001 & 1.5 & 25.00 & 278 & 390 & 30/30 \\
+Mult\_8x8 & SA1 & 0.641 \(\pm\)0.082 & 34.2 & 74.96 & 418 & 404 & 30/30 \\
+Mult\_8x8 & gate\_sub\_OR & 0.456 \(\pm\)0.006 & 3.4 & 49.99 & 368 & 399 & 30/30 \\
+Mult\_8x8 & gate\_sub\_XOR & 0.653 \(\pm\)0.080 & 32.7 & 75.03 & 415 & 404 & 30/30 \\
+Mult\_8x8 & gate\_sub\_NAND & 0.831 \(\pm\)0.083 & 26.6 & 100.00 & 420 & 408 & 30/30 \\
+\midrule
+Mult\_16x16 & SA0 & 0.981 \(\pm\)0.080 & 21.9 & 24.99 & 979 & 460 & 30/30 \\
+Mult\_16x16 & SA1 & 2.248 \(\pm\)0.094 & 11.1 & 75.01 & 1126 & 484 & 30/30 \\
+Mult\_16x16 & gate\_sub\_OR & 1.598 \(\pm\)0.122 & 20.5 & 49.99 & 1078 & 479 & 30/30 \\
+Mult\_16x16 & gate\_sub\_XOR & 2.294 \(\pm\)0.143 & 16.7 & 75.01 & 1121 & 484 & 30/30 \\
+Mult\_16x16 & gate\_sub\_NAND & 3.190 \(\pm\)0.159 & 13.3 & 100.00 & 1175 & 497 & 30/30 \\
+\midrule
+Mult\_32x32 & SA0 & 0.821 \(\pm\)0.008 & 2.8 & 25.02 & 888 & 474 & 30/30 \\
+Mult\_32x32 & SA1 & 2.506 \(\pm\)0.147 & 15.8 & 75.00 & 1050 & 509 & 30/30 \\
+Mult\_32x32 & gate\_sub\_OR & 1.629 \(\pm\)0.090 & 14.7 & 49.98 & 998 & 504 & 30/30 \\
+Mult\_32x32 & gate\_sub\_XOR & 2.432 \(\pm\)0.124 & 13.7 & 75.01 & 1047 & 510 & 30/30 \\
+Mult\_32x32 & gate\_sub\_NAND & 3.197 \(\pm\)0.126 & 10.5 & 100.00 & 1091 & 530 & 30/30 \\
+\midrule
+Mult\_64x64 & SA0 & 1.201 \(\pm\)0.081 & 18.0 & 25.02 & 478 & 484 & 30/30 \\
+Mult\_64x64 & SA1 & 3.422 \(\pm\)0.105 & 8.2 & 74.97 & 554 & 574 & 30/30 \\
+Mult\_64x64 & gate\_sub\_OR & 2.368 \(\pm\)0.117 & 13.2 & 50.02 & 524 & 546 & 30/30 \\
+Mult\_64x64 & gate\_sub\_XOR & 3.500 \(\pm\)0.132 & 10.1 & 74.99 & 555 & 575 & 30/30 \\
+Mult\_64x64 & gate\_sub\_NAND & 4.671 \(\pm\)0.166 & 9.5 & 100.00 & 566 & 631 & 30/30 \\
+\midrule
+Mult\_128x128 & SA0 & 3.431 \(\pm\)0.138 & 10.8 & 25.01 & 252 & 512 & 30/30 \\
+Mult\_128x128 & SA1 & 6.950 \(\pm\)0.222 & 8.5 & 75.02 & 288 & 630 & 30/30 \\
+Mult\_128x128 & gate\_sub\_OR & 5.241 \(\pm\)0.201 & 10.3 & 49.99 & 274 & 630 & 30/30 \\
+Mult\_128x128 & gate\_sub\_XOR & 7.079 \(\pm\)0.215 & 8.1 & 75.04 & 286 & 630 & 30/30 \\
+Mult\_128x128 & gate\_sub\_NAND & 8.765 \(\pm\)0.239 & 7.3 & 100.00 & 302 & 687 & 30/30 \\
+\bottomrule
+\end{tabular}
+\end{table*}

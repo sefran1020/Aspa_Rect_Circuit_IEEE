@@ -1,0 +1,233 @@
+\section{Experimental Results}
+\label{sec:resultados}
+
+This section presents the results of the experimental evaluation of the ASPA framework on 24 circuits grouped into five categories: integer multipliers ($8 \times 8$ to $512 \times 512$ bits), ISCAS'85 and ISCAS'89 circuits, adders, and multipliers over Galois fields GF$(2^k)$.
+
+\subsection{Experimental Setup}
+
+\subsubsection{Environment and Measurement Protocol}
+
+Experiments were executed on a system with an 8-core processor, 56 GB of RAM, and an NVIDIA RTX 4050 GPU, running Ubuntu 22.04 (WSL2) with Julia 1.12.4. Each circuit was evaluated with $n = 30$ independent runs, preceded by a discarded warm-up run to stabilize JIT compilation. Between runs, full garbage collection and memory release to the operating system were forced, ensuring independence between measurements. A fixed seed (\texttt{Random.seed!(42)}) was used for sampling reproducibility.
+
+Arithmetic mean, 95\% confidence interval (Student's $t$-distribution, 29 d.f.), and coefficient of variation (CV\%) are reported. Times are decomposed into verification phase ($t_{verif}$) and synthesis phase ($t_{synth}$) via direct code instrumentation.
+
+\subsubsection{Circuit Suite and Error Injection}
+
+The 24 circuits were selected to cover different complexity levels and topologies. Integer multipliers (13 circuits, from $8 \times 8$ to $512 \times 512$ bits) constitute the main evaluation axis due to their structural complexity and prevalence in digital systems. The ISCAS'85 benchmarks (c17, c432) and ISCAS'89 benchmarks (c6288, c499, c880, c1355, c1908) provide standard circuits with diverse topologies: multipliers, SECDED error correctors, and ALUs. The adders (8 and 12 bits) explore applicability to structures with linear carry propagation. The multipliers over GF$(2^4)$ and GF$(2^8)$ evaluate the extension to modular arithmetic.
+
+For integer multipliers, the primary injected error consists of forcing a partial product to zero (\textit{stuck-at-0}) at the central position ($a_{n/2} \cdot b_{n/2}$), which guarantees propagation toward higher-weight columns. A dedicated fault model sensitivity experiment (Section~\ref{sec:multiplicadores}) additionally evaluates stuck-at-1 and three gate substitution models (AND$\rightarrow$OR, AND$\rightarrow$XOR, AND$\rightarrow$NAND) on multipliers from $8 \times 8$ to $128 \times 128$ bits. For ISCAS circuits, gates were substituted (AND$\rightarrow$OR, XOR$\rightarrow$AND) within the cone of influence of the outputs. For Galois fields, an XOR gate was replaced by AND in the modular reduction stage.
+
+% ============================================================
+\subsection{Consolidated Results}
+\label{sec:consolidados}
+% ============================================================
+
+Table~\ref{tab:consolidated_results} presents the results on the 24 circuits. The overall rectification rate was 98.3\% (708 of 720 successful runs). The 12 failures are concentrated in circuit c6288, whose analysis is presented in Section~\ref{sec:limitaciones}. The remaining 23 circuits achieved a 100\% success rate.
+
+\begin{table*}[t]
+\centering
+\caption{Consolidated experimental results ($n=30$ runs per circuit). Mean $\pm$ CI$_{95\%}$, coefficient of variation, time decomposition, patch complexity, and memory usage are reported.}
+\label{tab:consolidated_results}
+\small
+\resizebox{14cm}{!}{
+\begin{tabular}{p{3cm}p{1cm}p{3cm}p{1.3cm}p{1.7cm}p{1.8cm}p{1.3cm}p{2cm}}
+\toprule
+Circuit & Space & $\bar{t}_{total} \pm$ CI$_{95\%}$ (s) & CV (\%) & Verif. (\%) & Synth. (\%) & Terms & Mem (MB) \\
+\midrule
+\multicolumn{8}{p{15.1cm}}{\textit{Integer multipliers}} \\
+Mult $8 \times 8$       & $2^{16}$   & $0.280 \pm 0.005$ & 4.7  & 97.4 & 2.6  & 280 & 363 \\
+Mult $16 \times 16$     & $2^{32}$   & $0.946 \pm 0.044$ & 12.3 & 94.7 & 5.3  & 978 & 384 \\
+Mult $32 \times 32$     & $2^{64}$   & $0.835 \pm 0.012$ & 3.7  & 94.2 & 5.8  & 891 & 393 \\
+Mult $64 \times 64$     & $2^{128}$  & $1.220 \pm 0.072$ & 15.9 & 99.4 & 0.6  & 478 & 408 \\
+Mult $128 \times 128$   & $2^{256}$  & $3.435 \pm 0.085$ & 6.6  & 99.6 & 0.4  & 246 & 498 \\
+Mult $256 \times 256$   & $2^{512}$  & $9.321 \pm 0.147$ & 4.2  & 99.5 & 0.5  & 251 & 676 \\
+Mult $512 \times 512$   & $2^{1024}$ & $22.90 \pm 0.31$  & 3.6  & 100  & 0.02 & 247 & 1027 \\
+\midrule
+\multicolumn{8}{p{15.1cm}}{\textit{ISCAS'89}} \\
+c6288$^*$ & $2^{32}$  & $1.649 \pm 0.056$ & 9.0 & 91.8 & 2.6 & 443 & 372 \\
+c1908     & $2^{33}$  & $0.079 \pm 0.001$ & 1.9 & 85.0 & 15.0 & 10 & 377 \\
+c1355     & $2^{41}$  & $0.066 \pm 0.001$ & 4.6 & 81.1 & 18.9 & 10 & 377 \\
+c499      & $2^{41}$  & $0.075 \pm 0.001$ & 2.9 & 83.2 & 16.8 & 12 & 377 \\
+c880      & $2^{60}$  & $0.024 \pm 0.0003$ & 3.6 & 42.3 & 57.7 & 99 & 377 \\
+\midrule
+\multicolumn{8}{p{15.1cm}}{\textit{ISCAS'85, Adders, and Galois Field}} \\
+c17       & $2^{5}$   & $0.001 \pm 0.0001$ & 31.6 & 2.4  & 92.3 & 11 & 393 \\
+c432      & $2^{8}$   & $0.096 \pm 0.003$  & 7.0  & 0.3  & 99.2 & 6  & 393 \\
+Adder 8-bit  & $2^{16}$ & $0.302 \pm 0.049$ & 43.4 & 98.6 & 1.4 & 10 & 364 \\
+Adder 12-bit & $2^{24}$ & $0.206 \pm 0.004$ & 4.6  & 92.5 & 7.5 & 16 & 383 \\
+GF$(2^4)$ & $2^{8}$   & $0.004 \pm 0.0003$ & 21.2 & 11.6 & 71.2 & 4  & 401 \\
+GF$(2^8)$ & $2^{16}$  & $15.41 \pm 0.17$   & 2.9  & 1.7  & 94.5 & 151 & 416 \\
+\bottomrule
+\multicolumn{8}{p{15.1cm}}{\footnotesize $^*$Success rate 83.3\% (25/30 runs); 50,000 vectors/column (30,000 default for all others). Six intermediate multipliers omitted for brevity.}
+\end{tabular}}
+\end{table*}
+
+The time range spans from 1~ms (c17, 5 inputs) to 22.9~s (multiplier $512 \times 512$, space $2^{1024}$). All times correspond to the complete pipeline: verification, localization, and patch synthesis.
+
+% ============================================================
+\subsection{Multiplier Results}
+\label{sec:multiplicadores}
+% ============================================================
+
+Integer multipliers constitute the main evaluation category, with 13 sizes from $8 \times 8$ to $512 \times 512$ bits.
+
+\subsubsection{Error Propagation and Patch Complexity}
+
+The error injected in the central partial product produces a characteristic propagation through the multiplier columns. In the case of the $64 \times 64$ multiplier, the observed error rate in the directly affected column is 25.1\%, decreasing toward higher columns due to the probabilistic nature of carry propagation: column 65 (12.6\%), column 66 (6.3\%), and so on down to values below 0.1\%. This exponential attenuation implies that more distant columns require patches of lower complexity.
+
+In the same multiplier, the framework synthesized 14 patches, one per affected column. Column 64, with the highest error rate, required 62 ANF terms, while column 77, with a rate below 0.01\%, required a single term. This decrease in patch complexity with column distance is consistent with the carry-based error dilution: as the error propagates to higher-weight columns, the fraction of affected input vectors shrinks, reducing the number of care-set points and consequently the number of ANF terms needed to interpolate the corrective function. This relationship is observed qualitatively across all evaluated multipliers, although it has not been validated through a formal statistical model.
+
+A complementary pattern is observed across multiplier sizes: the total number of ANF terms peaks at $16 \times 16$ (978 terms) and decreases for larger multipliers, stabilizing around 247 terms from $128 \times 128$ onward (Table~\ref{tab:consolidated_results}). Two factors appear to contribute to this behavior. First, under fixed sampling ($m = 30{,}000$ vectors), the number of error vectors captured per column is bounded by $m \cdot \epsilon_k$, where $\epsilon_k$ is the column's error rate. As the multiplier size $n$ grows, this bounded care-set feeds an interpolation system over $2n$ variables with an expanding monomial basis; the system becomes progressively underdetermined, and Gaussian elimination over $\mathbb{F}_2$ yields sparser solutions with fewer non-zero ANF coefficients. Second, the error injected at position $(n/2, n/2)$ depends functionally on a bounded subset of variables---primarily $a_{n/2}$, $b_{n/2}$, and the carry chain from neighboring partial products---so the corrective patch's intrinsic algebraic complexity does not necessarily grow with the total input dimension.
+
+These two factors have distinct implications. The first reflects a consequence of the fixed sampling budget: sparser patches for larger multipliers may result from incomplete care-sets rather than from simpler corrective functions. The second suggests that the true corrective function is itself bounded in complexity, independent of multiplier size. Distinguishing between these contributions would require experiments with sample sizes scaled proportionally to the multiplier, which is left for future work. The peak at $16 \times 16$ is consistent with a crossover point where the care-set size approximately matches the monomial basis dimension, yielding the least sparse interpolation; for smaller multipliers the basis itself is smaller, and for larger ones the increasing underdetermination produces sparser patches.
+
+\subsubsection{Time Decomposition}
+
+The phase-level instrumentation reveals that in multipliers, column-wise verification with sampling consumes the majority of the execution time: between 94\% and 100\% depending on size. For the $512 \times 512$ multiplier, patch synthesis accounts for less than 0.02\% of the total time. This observation indicates that the bottleneck is not the algebraic synthesis but the generation and evaluation of test vectors during column-wise verification.
+
+The proportion is inverted at smaller sizes: for the $8 \times 8$ multiplier, synthesis still consumes 2.6\% of the time. This difference is explained by the fact that verification scales with the number of columns and samples per column, whereas synthesis depends on the care-set size, which is bounded by sampling.
+
+\subsubsection{Rectification Validation}
+
+Patch correctness was verified by two mechanisms. First, after substituting the erroneous signals with the synthesized patches, it was algebraically confirmed that the specification belongs to the ideal of the rectified circuit. Second, for multipliers up to $16 \times 16$ bits, exhaustive simulation over all $2^{32}$ input vectors was performed, confirming functional equivalence. For larger sizes, where exhaustive simulation is intractable, confidence rests on the algebraic foundation of Theorem~\ref{thm:unicidad} and on the empirical coverage of sampling.
+
+\subsubsection{Independence from Error Position}
+
+The main evaluation employs errors at the central position ($a_{n/2} \cdot b_{n/2}$) of the multiplier. To verify that the framework does not depend on this choice, the $32 \times 32$ multiplier was evaluated with errors injected at 5 positions distributed across different regions of the partial product matrix: $(3,5)$, $(7,24)$, $(28,2)$, $(20,25)$, and $(10,15)$, with 30 runs each. The success rate was 100\% across all five positions (150/150 runs). Execution times were comparable across positions, indicating that column-wise verification detects and localizes the error regardless of the affected column, and that patch synthesis does not exhibit bias associated with the defect position.
+
+\subsubsection{Sensitivity to Fault Type}
+
+The main evaluation injects stuck-at-0 (SA0) faults in multipliers. To assess the framework's sensitivity to the fault model, five fault types were evaluated on multipliers from $8 \times 8$ to $128 \times 128$ bits with 30 independent runs each: stuck-at-0 (SA0), stuck-at-1 (SA1), and three gate substitution models replacing the AND gate at the partial product with OR, XOR, and NAND. Table~\ref{tab:fault_comparison} presents the results.
+
+\begin{table*}[t]
+\centering
+\caption{Rectification results across fault models ($n=30$ runs per configuration). SA0: stuck-at-0, SA1: stuck-at-1, OR/XOR/NAND: gate substitution replacing the AND gate at the partial product position.}
+\label{tab:fault_comparison}
+\small
+\begin{tabular}{llrrrrrr}
+\toprule
+Circuit & Fault Model & $\bar{t}_{total} \pm$ CI$_{95\%}$ (s) & CV (\%) & Error (\%) & Terms & Mem (MB) & Success \\
+\midrule
+Mult $8 \times 8$ & SA0 & $0.268 \pm 0.001$ & 1.5 & 25.0 & 278 & 390 & 30/30 \\
+ & SA1 & $0.641 \pm 0.082$ & 34.2 & 75.0 & 418 & 404 & 30/30 \\
+ & gate sub OR & $0.456 \pm 0.006$ & 3.4 & 50.0 & 368 & 399 & 30/30 \\
+ & gate sub XOR & $0.653 \pm 0.080$ & 32.7 & 75.0 & 415 & 404 & 30/30 \\
+ & gate sub NAND & $0.831 \pm 0.083$ & 26.6 & 100.0 & 420 & 408 & 30/30 \\
+\midrule
+Mult $32 \times 32$ & SA0 & $0.821 \pm 0.008$ & 2.8 & 25.0 & 888 & 474 & 30/30 \\
+ & SA1 & $2.506 \pm 0.147$ & 15.8 & 75.0 & 1050 & 509 & 30/30 \\
+ & gate sub OR & $1.629 \pm 0.090$ & 14.7 & 50.0 & 998 & 504 & 30/30 \\
+ & gate sub XOR & $2.432 \pm 0.124$ & 13.7 & 75.0 & 1047 & 510 & 30/30 \\
+ & gate sub NAND & $3.197 \pm 0.126$ & 10.5 & 100.0 & 1091 & 530 & 30/30 \\
+\midrule
+Mult $128 \times 128$ & SA0 & $3.431 \pm 0.138$ & 10.8 & 25.0 & 252 & 512 & 30/30 \\
+ & SA1 & $6.950 \pm 0.222$ & 8.5 & 75.0 & 288 & 630 & 30/30 \\
+ & gate sub OR & $5.241 \pm 0.201$ & 10.3 & 50.0 & 274 & 630 & 30/30 \\
+ & gate sub XOR & $7.079 \pm 0.215$ & 8.1 & 75.0 & 286 & 630 & 30/30 \\
+ & gate sub NAND & $8.765 \pm 0.239$ & 7.3 & 100.0 & 302 & 687 & 30/30 \\
+\bottomrule
+\multicolumn{8}{l}{\footnotesize Three representative sizes shown; $16 \times 16$ and $64 \times 64$ results are consistent (30/30 success for all fault types).}
+\end{tabular}
+\end{table*}
+
+All 25 configurations (5 fault types $\times$ 5 multiplier sizes) achieved a 100\% success rate (750/750 runs). Execution time increases with error rate: SA0 faults produce a 25\% error rate in the affected column, whereas NAND substitution produces 100\%, requiring verification and synthesis over a larger portion of the input space. Patch complexity (ANF terms) follows the same pattern, with NAND substitution requiring approximately 1.5$\times$ the terms of SA0. The SA1 and XOR substitution models on the $8 \times 8$ multiplier exhibit elevated variability (CV = 34.2\% and 32.7\%, respectively), attributable to occasional outlier runs where JIT recompilation coincided with the higher error rates of these fault types; at larger sizes the variability decreases to levels consistent with the other configurations. These results indicate that the column-wise verification and interpolation-based synthesis generalize across the fault models evaluated, and that the rectification capability is not restricted to stuck-at-0 faults.
+
+% ============================================================
+\subsection{Scalability}
+\label{sec:escalabilidad}
+% ============================================================
+
+The evaluation on multipliers spans from $8 \times 8$ to $512 \times 512$ bits (search space $2^{1024}$). For reference, AMulet2 reports evaluations up to $128 \times 128$. Fitting three regression models over the 13 evaluated sizes (Figure~\ref{fig:scalability}) indicates that the quadratic model provides the best fit ($R^2 = 0.997$, AIC $= -20.8$), followed by the linear model ($R^2 = 0.979$). The power-law fit yields an exponent $\alpha = 1.00 \pm 0.23$ (95\% CI), consistent with linear growth in the evaluated range.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\columnwidth]{figuras/fig_scalability_regression.pdf}
+\caption{ASPA scalability on multipliers from $8 \times 8$ to $512 \times 512$ bits. Error bars represent 95\% confidence intervals over 30 runs. The power-law fit ($\alpha = 1.00 \pm 0.23$) is consistent with linear growth.}
+\label{fig:scalability}
+\end{figure}
+
+The scaling factor between the smallest multiplier ($\bar{t} = 0.28$~s) and the largest ($\bar{t} = 22.9$~s) is $82\times$, while the search space grows from $2^{16}$ to $2^{1024}$. This reduction is due to column-wise verification, which decomposes the global problem into local subproblems whose cost depends on the number of columns and the sample size per column, not on the total input space.
+
+Memory usage grows linearly with circuit size ($M = 0.66n + 353$ MB, $R^2 = 0.995$), reaching $\sim$1~GB for the $512 \times 512$ multiplier. This cost is compatible with conventional workstations and was not a limiting factor in the experiments conducted.
+
+% ============================================================
+\subsection{ISCAS Circuit Results}
+\label{sec:iscas}
+% ============================================================
+
+The ISCAS circuits allow evaluating the framework's behavior on topologies different from the regular structure of array multipliers.
+
+Circuit c6288 implements a $16 \times 16$-bit multiplier with 2400 gates and constitutes the most demanding case in the ISCAS set. With a mean time of $1.649 \pm 0.056$~s and 443 ANF terms in the patches, its complexity is comparable to that of similar-sized multipliers. Its success rate with 50,000 vectors per column (increased from the 30,000 default due to c6288's higher gate count and irregular topology) was 83.3\% (25 of 30 runs), the lowest in the evaluated set. To characterize this behavior, the effect of sample size was evaluated with 50,000, 100,000, and 200,000 vectors per column (30 runs each configuration). The success rate was 60.0\% for 50,000 and 100,000 vectors, and 86.7\% for 200,000. The improvement is not monotonic and does not converge to 100\%, which indicates that the irregular structure of c6288---different from the columnar organization of array multipliers---generates care-sets whose coverage by uniform random sampling is inherently incomplete for certain columns.
+
+The SECDED error correctors (c499, c1355, c1908) exhibit times below 0.08~s with low variability (CV $< 5\%$). The efficiency is explained by the fact that the cone of influence of the injected error affects a reduced subset of outputs, which limits both the number of columns to verify and the dimension of the care-sets during synthesis.
+
+Circuit c880 (8-bit ALU) represents an intermediate case. It contains both arithmetic and control logic, and exhibits an atypical time distribution within the ISCAS'89 category: synthesis consumes 57.7\% of the time versus 42.3\% for verification. This inversion of the usual proportion is due to the error affecting a path with greater interconnection, which generates more complex care-sets.
+
+The ISCAS'85 circuits (c17, c432) served as validation cases. Circuit c17, with only 5 inputs and 6 gates, is processed in $\sim$1~ms, and its high variability (CV = 31.6\%) is attributable to the execution time being close to the system's temporal resolution.
+
+% ============================================================
+\subsection{Adders and Galois Fields}
+\label{sec:sumadores_galois}
+% ============================================================
+
+\subsubsection{Adders}
+
+The 8-bit and 12-bit adders were processed in 0.302~s and 0.206~s respectively. The structure of these circuits differs from multipliers: carry propagation is linear rather than matrix-like, which produces lower-dimensional care-sets and more compact patches (10 and 16 ANF terms). The 8-bit adder exhibits the highest variability in the set (CV = 43.4\%), a value explained by the presence of outliers: the Shapiro-Wilk test rejects normality for this distribution ($W = 0.25$, $p < 0.001$).
+
+\subsubsection{Galois Fields}
+
+The multipliers over GF$(2^4)$ and GF$(2^8)$ were processed in 3.8~ms and 15.4~s respectively. The three-order-of-magnitude difference is explained by the fact that GF$(2^8)$ requires synthesis over a space of $2^{16}$ points with 16 variables, compared to $2^8$ points and 8 variables for GF$(2^4)$.
+
+Unlike integer multipliers, where synthesis operates on partial care-sets obtained by sampling, synthesis for Galois fields employs the M\"{o}bius transform to compute the ANF in $O(n \cdot 2^n)$ over the complete space. This eliminates the uncertainty associated with sampling: the resulting patches (4 terms for GF$(2^4)$, 151 for GF$(2^8)$) were exhaustively verified over all input vectors.
+
+The irreducible polynomial used for GF$(2^8)$ is the AES standard ($x^8 + x^4 + x^3 + x + 1$). This result is relevant for the verification of cryptographic implementations, where functional correctness is a security requirement.
+
+% ============================================================
+\subsection{Measurement Quality}
+\label{sec:calidad}
+% ============================================================
+
+Assessment of measurement quality is necessary to establish confidence in the reported results.
+
+\subsubsection{Reproducibility}
+
+The median coefficient of variation across the 24 circuits is 6.8\%, and 15 of 24 circuits exhibit CV below 10\%. The circuits with the highest variability correspond to very short execution times (c17: $\sim$1~ms, CV = 31.6\%; Adder 8-bit: $\sim$300~ms, CV = 43.4\%), where factors such as OS scheduling and garbage collection introduce noise proportional to the measured time. Larger multipliers, where the temporal signal is more robust, consistently exhibit CV below 10\%: the $512 \times 512$ multiplier achieves CV = 3.6\% with a confidence interval of $\pm 0.31$~s on a mean of 22.9~s.
+
+\subsubsection{Normality and Outliers}
+
+The Shapiro-Wilk test ($\alpha = 0.05$) indicates that only 3 of 24 distributions of $t_{total}$ are compatible with normality (GF$(2^8)$, c1908, Mult $512 \times 512$). Interquartile range analysis identifies outliers in 16 of 24 circuits, with a maximum impact of 12.4\% on the mean. In only one circuit was the first post-warm-up run identified as an outlier.
+
+Given the prevalence of non-normality, median and interquartile range (IQR) are reported as complementary robust statistics alongside the parametric estimates. Across the 24 circuits, the median falls within 10\% of the arithmetic mean in all cases; deviations exceeding 5\% occur only in the three circuits with the highest coefficient of variation (c17: 10.5\%, Adder 8-bit: 9.0\%, GF$(2^4)$: 5.8\%), all of which have execution times below 1~ms to 300~ms where measurement noise dominates. For the remaining 21 circuits the deviation is below 5\%, confirming that the parametric estimates are not substantially biased by skewness. For $n = 30$, the Central Limit Theorem provides a reasonable approximation for the sampling distribution of the mean even when the underlying population is non-normal, which makes the $t$-based confidence intervals informative, though not exact. Bootstrap confidence intervals would provide more rigorous coverage and are noted as a methodological refinement for future reporting. The implications of these results for the interpretation of measurements are discussed in Section~\ref{sec:discusion}.
+
+% ============================================================
+\subsection{Comparison with the State of the Art}
+\label{sec:comparacion}
+% ============================================================
+
+Table~\ref{tab:comparison} presents the characteristics of ASPA alongside representative state-of-the-art tools.
+
+\begin{table}[t]
+\centering
+\caption{Comparison with state-of-the-art tools.}
+\label{tab:comparison}
+\begin{tabular}{lcccc}
+\toprule
+Tool & Max. mult. & Technique & Patches & GF$(2^k)$ \\
+\midrule
+AMulet2     & $128 \times 128$ & Gr\"{o}bner+SAT  & No & No \\
+ABC         & Industrial       & BDD/AIG      & No & No \\
+RevSCA-2.0  & 1024-bit output$^\dagger$ & Rev. eng. & No & No \\
+\textbf{ASPA} & $\mathbf{512 \times 512}$ & Columnar & \textbf{Yes} & \textbf{Yes} \\
+\bottomrule
+\multicolumn{5}{l}{\footnotesize $^\dagger$Output bit width; RevSCA performs verification only via reverse engineering.}
+\end{tabular}
+\end{table}
+
+For $128 \times 128$ bits, ASPA requires $3.43 \pm 0.09$~s compared to the 28.0~s reported by AMulet2\footnote{ASPA times include verification, error localization, and patch synthesis. AMulet2 times correspond to verification only. Direct comparison of absolute times is therefore not appropriate.}. These times are not directly comparable: AMulet2 performs complete algebraic verification with formal guarantees, while ASPA employs sampling and additionally includes localization and patch synthesis. The implications of this methodological difference are analyzed in Section~\ref{sec:discusion}.
+
+% ============================================================
+\subsection{Observed Limitations}
+\label{sec:limitaciones}
+% ============================================================
+
+The results presented are subject to limitations that are analyzed in depth in Section~\ref{sec:discusion}. Sampling-based verification does not provide formal completeness guarantees. The results correspond to array multipliers with regular structure; architectures such as Wallace or Booth were not evaluated. While the fault model sensitivity experiment (Section~\ref{sec:multiplicadores}) demonstrates generalization across five fault types on multipliers, the evaluation does not cover multiple simultaneous faults or wiring errors. The behavior of circuit c6288 with different sample sizes (Section~\ref{sec:iscas}) indicates that circuits with irregular topology may require more sophisticated sampling strategies. The synthesized patches prioritize correctness over minimality.

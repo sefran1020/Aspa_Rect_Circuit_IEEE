@@ -1,0 +1,703 @@
+{
+  "filename": "Kaufmann et al. - 2024 - Practical algebraic calculus and Nullstellensatz with the checkers Pacheck and Pastèque and Nuss-Che.pdf",
+  "titulo": "Practical algebraic calculus and Nullstellensatz with the checkers Pacheck and Pastèque and Nuss-Che",
+  "autores": [
+    "Kaufmann"
+  ],
+  "año": 2024,
+  "abstract": "rules of PC into a concrete proof format, i.e., we define a format based on PC, which is logically equivalent but more detailed. In principle a proof in PC can be seen as a finite sequence of polynomials derived from the initial constraint set and previously inferred polynomials by applying either an addition or multiplication rule. To ensure correctness of each proof step it is of course necessary to know which rule was used, to check that it was applied correctly, and in particular which given or previously derived polynomials are involved. During proof generation these polynomials are usually known and thus we require that all of this information is part of a rule in our concrete PAC proof format to simplify proof checking. A proof rule contains four components o : v, w, p; The first component o denotes the operator which is either ‘+’ for addition or ‘*’ for multi- plication. The next two components v, w specify the two (antecedent) polynomials used to 123",
+  "keywords": [
+    "Algebraic proof systems · Nullstellensatz proofs · Polynomial calculus ·"
+  ],
+  "introduccion": "Formal verification aims to guarantee the correctness of a given system with respect to a certain specification. However, the verification process might not be error-free and return incorrect results, even in well-known systems such as Mathematica [15]. In order to guarantee the correctness of the outcome, one would have to formally verify the verification tool, e.g., using a theorem prover, which typically is a demanding task and for complex software it is often infeasible. Thus, a more common technique to increase the trust in verification results is to generate proof certificates, which monitor steps of the verification process and enables reproducing the proof. These certificates can be checked by a simple stand-alone proof checker. For example, many applications of formal verification use satisfiability (SAT) solving and various resolution or clausal proof formats [20], such as DRUP [57, 58], DRAT [22], and LRAT [14] are available to validate the verification results. In the annual SAT competition it is even required to provide certificates since 2013. However, in certain applications SAT solving cannot be applied successfully. For instance formal verification of arithmetic circuits, more precisely of multiplier circuits, is considered to be hard for SAT solving. Automated reasoning based on computer algebra has a long history [27–29] with renewed recent interest. The general idea of this approach is to reformulate a problem as a question about sets of multivariate polynomials, then do Grobner bases [8] computations and use properties of Grobner bases to answer the question. Formal verification using computer algebra provides one of the state-of-the-art techniques in verifying gate-level multipliers [11, 34, 46, 47]. In this approach the circuit is modeled as a set of polynomials and it is shown that the specification, also encoded as a polynomial, is implied by the polynomials that are induced by the circuit. More precisely, for each log- ical gate in the circ",
+  "trabajos_relacionados": "",
+  "metodologia": "",
+  "resultados": "",
+  "conclusiones": "polynomial. Nullstellensatz proofs are concise, as the core proof only consists of the ordered sequence of the co-factors, which has equal length of the constraint set. Thus the corresponding proof files are typically orders of magnitude smaller than PAC proofs, e.g., compare the proofs in Examples 6 and 8. However, because proof checking an NSS proof consists of calculating the linear combination and comparing it to the target polynomial, it is impossible to locate a possible error in the proof. Furthermore, the extensions of PAC are not directly portable to core NSS proofs. To take the best of both worlds we propose now a modified proof format, called LPAC (practical algebraic calculus + linear combinations). It includes a rule to merge the addi- tion and multiplication rule to a single proof rule, which represents linear combination of polynomials. The syntax is given in Fig. 2. Thus we gain the following semantics. Let P denote a sequence of polynomials, which can be accessed via indices. The initial state is (X = Var (G ∪{ f }), P) where P maps indices to polynomials of G. [LinComb (i, ( j1, . . . , jn), (q1, . . . , qn), p)] (X, P) ⇒(X, P(i →p)) provided that P( j1) ̸= ⊥, . . ., P( jn) ̸= ⊥, P(i) = ⊥, p, q1, . . . , qn ∈R[X], n ≥1, and p = (q1 · P( j1) + . . . + qn · P( jn)) mod ⟨B(X)⟩. [Deletion (i)] (X, P) ⇒(X, P(i →⊥)) [Ext (i, v, p)] (X, P) ⇒(X∪{v}, P(i →−v+p)) provided that P(i) = ⊥and v /∈X and p ∈R[X], and p2 −p ∈⟨B(X)⟩. Our new LPAC format allows us to simulate ",
+  "definiciones": [],
+  "teoremas": [
+    {
+      "tipo": "Theorem",
+      "numero": "1",
+      "enunciado": "Let K be an algebraically closed field and G ⊆K[X], f ∈K[X]. It holds G ⊢+ f ⇐⇒G |K f .",
+      "hipotesis": [
+        "Let K be an algebraically closed field and G ⊆K[X], f ∈K[X]."
+      ],
+      "conclusion": "",
+      "prueba": "It follows from Hilbert’s Nullstellensatz [13, Chap. 4§1 Thms. 1 and 2] that the set of all models of G is nonempty if and only if 1 /∈⟨G⟩, and furthermore we have G ⊢+ f ⇐⇒ G |K f . ⊓⊔ We are able to derive from",
+      "conceptos": [
+        "field"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "1",
+      "enunciado": "that the extended PC including the radical rule is correct (“⇒”) and complete (“⇐”). Also the extended calculus ⊢+ is decidable. It can be reduced to ⊢using the so-called Rabinowitsch trick [13, Chap. 4§2 Prop. 8], which says f ∈  ⟨G⟩⇐⇒1 ∈⟨G ∪{y f −1}⟩ or G ⊢+ f ⇐⇒G ∪{y f −1} ⊢1, depending whether you prefer algebraic or logic notation. In both cases, y is a new variable and the ideal/theory on the right hand sides is understood as an ideal/theory of the extended ring K[X, y].",
+      "hipotesis": [
+        "lete (“⇐”)."
+      ],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [
+        "ideal",
+        "ring"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "1",
+      "enunciado": "we consider models u ∈Kl. For our applications, only models u ∈{0, 1}l = Bl ⊆Kl matter. Using basic properties of ideals [13, Chap. 4§3 Thm. 4], it is easy to show for G ⊆K[X], f ∈K[X] that G |B f ⇐⇒G ∪B(X) |K f . Recall from Definition 1 that G |B f ⇐⇒∀u ∈Bl : ∀g ∈G : g(u) = 0 ⇒f (u) = 0. Furthermore, the equivalence G ∪B(X) ⊢+ f ⇐⇒ G ∪B(X) |K f holds even when K is not algebraically closed, because changing from K to its algebraic closure K will not have any effect on the models in Bl. Finally, let us remark that the finiteness of Bl also implies that G ∪B(X) ⊢+ f ⇐⇒G ∪B(X) ⊢f . This follows from Seidenberg’s",
+      "hipotesis": [
+        "let us remark that the finiteness of Bl also implies that G ∪B(X) ⊢+ f ⇐⇒G ∪B(X) ⊢f ."
+      ],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [
+        "ideal"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "1",
+      "enunciado": ", we are only able to derive that G ⊬+ f ⇒G ̸|K f . This means that in general an ideal membership test is not sufficient for verification and we would need to involve the stronger radical membership test to prove non-existence of models. Using the Rabinowitsch trick, cf.",
+      "hipotesis": [
+        "ification and we would need to involve the stronger radical membership test to prove non-existence of models."
+      ],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [
+        "ideal",
+        "verification"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "1",
+      "enunciado": ", cf. Corollary 2. First, we relax on K being algebraically closed, because we are only considering a finite number of models Bl. Second, because of the finiteness of Bl, G ∪B(X) is a zero-dimensional ideal, and using Seidenbergs’s",
+      "hipotesis": [],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [
+        "ideal",
+        "ring"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "1",
+      "enunciado": "by an ideal membership test. Example 1 This example shows that the output c of an XOR gate over an input a and its negation b = ¬a is always true, i.e., c = 1 or equivalently −c + 1 = 0. We apply the polynomial calculus over the ring R[X] = K[X] = Q[c, b, a]. Over Q a NOT gate x = ¬y G ∪B(X) = { −b + 1 −a, −c + a + b −2ab, a2 −a, b2 −b, c2 −c} a c b −c + a + b −2ab −b + 1 −a −c + 1 −2ab −b + 1 −a 2ab −2a + 2a2 −c + 1 −2a + 2a2 a2 −a −2a2 + 2a −c + 1 Fig. 1 The circuit, polynomial representation of the gates and",
+      "hipotesis": [],
+      "conclusion": "",
+      "prueba": "for Example 1 123 80 Formal Methods in System Design (2024) 64:73–107 is modeled by the polynomial −x + 1 −y and an XOR gate z = x ⊕y is modeled by the polynomial−z+x+y−2xy. Because X = {a, b, c}, we have B(X) = {a2−a, b2−b, c2−c}. The corresponding circuit representation, the constraint set G∪B(X), and a polynomial proof tree are shown in Fig. 1. 2.1.2 Polynomial calculus over commutative rings with unity For certain sets of polynomials G we are further able to generalize the soundness and com- pleteness arguments for rings R, which not necessarily have to be fields, e.g., R = Z. Let now R denote a commutative ring with unity. By R× we denote the set of multiplicatively invertible elements of R. The rules of PC remain unaffected. Definition 5 Let G ⊆R[X]. If for a certain term order, all leading terms of G only consist of a single variable with exponent 1 and are unique and further lc(g) ∈R× for all g ∈G, then we say G has unique monic leading terms (UMLT). Let X0(G) ⊆X be the set of all variables that do not occur as leading terms in G. Example 2 The set G = {−x + 2y, y −z} ⊆Z[x, y, z] has UMLT for the lexicographic term order x > y > z. In this case X0(G) = {z}. Definition 6 Let ϕ : X →B ⊆R denote an assignment of all variables X. We extend ϕ to an evaluation of polynomials in the natural way, i.e., ϕ : R[X] →R.",
+      "conceptos": [
+        "ideal",
+        "polynomial",
+        "circuit",
+        "ring"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "2",
+      "enunciado": "(Soundness) Let G ⊆R[X] be a finite set of polynomials and f ∈R[X], then G ∪B(X) ⊢f ⇒G |B f .",
+      "hipotesis": [
+        "Let G ⊆R[X] be a finite set of polynomials and f ∈R[X], then G ∪B(X) ⊢f ⇒G |B f ."
+      ],
+      "conclusion": "then G ∪B(X) ⊢f ⇒G |B f .",
+      "prueba": "If G ∪B(X) ⊢f then f ∈⟨G⟩+ ⟨B(X)⟩by definition. This means there are u1, . . . , um ∈R[X] and v1, . . . , vr ∈R[X] with f = u1g1+· · ·+umgm +v1b1+· · ·+vrbr, where gi ∈G and bi = xi(xi −1) ∈B(X) for i = 1 . . .r. Any assignment ϕ in the sense of Definition 6 vanishes on B(X), i.e., ϕ(bi) = 0. If ϕ is also a model of G then ϕ(gi) = 0 too and as a consequence ϕ( f ) = 0. Therefore G |B f , as claimed. ⊓⊔ Completeness is less obvious. Consider for instance that {2x} |B x but x /∈⟨2x⟩in Z[X]. Requiring G to have UMLT turns out to be essential (which {2x} does not have in Z[X], because 2 /∈Z×). Additionally, we will require the considered ring R to be an integral domain, which satisfies the property that the product of any two nonzero elements is nonzero [13].",
+      "conceptos": [
+        "polynomial"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "3",
+      "enunciado": "(Completeness) Let R be an integral domain and let G ⊆R[X] be a finite set of polynomials with UMLT. Suppose further that ∀g ∈G : (lc(g)−1 tail(g))2 + (lc(g)−1 tail(g)) ∈⟨B(X)⟩. Then for every f ∈R[X] we have G |B f ⇒ G ∪B(X) ⊢f .",
+      "hipotesis": [
+        "leteness) Let R be an integral domain and let G ⊆R[X] be a finite set of polynomials with UMLT.",
+        "Suppose further that ∀g ∈G : (lc(g)−1 tail(g))2 + (lc(g)−1 tail(g)) ∈⟨B(X)⟩."
+      ],
+      "conclusion": "Then for every f ∈R[X] we have G |B f ⇒ G ∪B(X) ⊢f .",
+      "prueba": "Suppose we have G |B f . Then our goal is to show f ∈⟨G⟩+ ⟨B(X)⟩. First, by applying",
+      "conceptos": [
+        "polynomial"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "2",
+      "enunciado": "we derive G |B p and accordingly G |B f −p = r by",
+      "hipotesis": [],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "3",
+      "enunciado": "is missing, the theorem is wrong, as can be seen in the following examples. First, let G = {xyz + xy −x −y} ⊆Z[x, y, z] and f = x −y ∈Z[x, y, z]. The ring R = Z is an integral domain and we have (xy −x −y)2 + xy −x −y ∈⟨B(X)⟩. However G does not have UMLT, because the leading term of xyz + xy −x −y consists of more than one variable. We have G |B f with the models (x, y, z) = (0, 0, 0), (0, 0, 1), and (1, 1, 1), but G ∪B(X) ⊬f because r = x −y. Next, consider G = {−x + 2y} ⊆Z[x, y] and f = y ∈Z[x, y]. The polynomials in G have UMLT and Z is an integral domain. However, for the polynomial −x + 2y we have 4y2 −2y /∈⟨B(X)⟩. We have G |B f with the model (x, y) = (0, 0) but G ∪B(X) ⊬f because r = y. Finally, let G = {x + 4y} ⊆Z10[x, y] and f = y ∈Z10[x, y]. The polynomial in G has UMLT, and we have (4y)2 + 4y = 6y2 −6y ∈⟨B(X)⟩. However the ring R = Z10 is not an integral domain as 5 · 2 = 0. We have G |B f with the model (x, y) = (0, 0), but G ∪B(X) ⊬f because r = y. Although the previous example shows that the assumption that R is an integral domain cannot simply be dropped from",
+      "hipotesis": [
+        "let G = {xyz + xy −x −y} ⊆Z[x, y, z] and f = x −y ∈Z[x, y, z].",
+        "let G = {x + 4y} ⊆Z10[x, y] and f = y ∈Z10[x, y]."
+      ],
+      "conclusion": "we have (xy −x −y)2 + xy −x −y ∈⟨B(X)⟩.",
+      "prueba": "",
+      "conceptos": [
+        "polynomial",
+        "ring"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "3",
+      "enunciado": ", it is somewhat stronger than necessary. What really enters through",
+      "hipotesis": [],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [],
+      "pagina": 0
+    },
+    {
+      "tipo": "Theorem",
+      "numero": "3",
+      "enunciado": "is the assumption that R is a ring in which the formula ∀x ∈R : x(x −1) = 0 ⇒x = 0 ∨x = 1 is true. This holds in every integral domain, but also in some rings that are not integral domains, for example in rings Z2k for k > 1. In our use case of algebraic circuit verification, which we introduce in Sect. 4.1, we choose R = Z2k for k ≥1 to admit modular reasoning [34]. In the following",
+      "hipotesis": [
+        "ification, which we introduce in Sect."
+      ],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [
+        "circuit",
+        "verification",
+        "ring"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Lemma",
+      "numero": "8.13",
+      "enunciado": "] and generalizes Thm. 1 of [12]. Corollary 2 Let G ⊆K[X], f ∈K[X], for any field K. Then the following holds: G∪B(X) ⊢ f ⇐⇒G |B f . Let us briefly put the results of this section into context on the use case of formal verifi- cation. In algebraic verification the set G denotes the initial constraint set, e.g., for verifying circuits G contains all polynomials induced by a given circuit. The polynomial f encodes the specification. The goal of verification is to derive, whether f is implied by G, meaning that all common roots of the polynomials in G are roots of f , i.e. G |K f . From G ⊢f it trivially follows that G |K f . However, the other direction G ⊬f ⇒G ̸|K f does not hold in general. From Hilbert’s Nullstellensatz, cf.",
+      "hipotesis": [
+        "Let G ⊆K[X], f ∈K[X], for any field K.",
+        "Let us briefly put the results of this section into context on the use case of formal verifi- cation.",
+        "ification the set G denotes the initial constraint set, e.",
+        "ifying circuits G contains all polynomials induced by a given circuit.",
+        "ification.",
+        "ification is to derive, whether f is implied by G, meaning that all common roots of the polynomials in G are roots of f , i."
+      ],
+      "conclusion": "Then the following holds: G∪B(X) ⊢ f ⇐⇒G |B f .",
+      "prueba": "",
+      "conceptos": [
+        "polynomial",
+        "circuit",
+        "verification",
+        "specification",
+        "field"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Lemma",
+      "numero": "1",
+      "enunciado": "If G |B p and G |B q then G |B q ± p. Lemma 2 Let G ⊆R[X] be a finite set of polynomials with UMLT. Then for all q ∈R[X] there exist p ∈⟨G⟩+ ⟨B(X)⟩and r ∈R[X0(G)] with q = p + r, such that the variables in the monomials in r have only exponents 1.",
+      "hipotesis": [
+        "If G |B p and G |B q then G |B q ± p.",
+        "Let G ⊆R[X] be a finite set of polynomials with UMLT."
+      ],
+      "conclusion": "then G |B q ± p.",
+      "prueba": "We construct p and r by division of q by the polynomials in G ∪B(X) until no term in r is divisible by any leading term of G ∪B(X). First, we reduce q by the polynomials of G. Let g1 ∈G. Using polynomial division we are able to calculate f1,r1 ∈R[X] such that q = f1g1 + r1 and no term in r1 is a multiple of the leading term of g1. We continuously divide the remainder by polynomials of G and derive q = f1g1 + · · · + fmgm + rm for gi ∈G, fi,rm ∈R[X]. 123 Formal Methods in System Design (2024) 64:73–107 81 This process has to terminate because the tail of a polynomial contains only smaller variables and the number of variables in G is finite. Since G has UMLT, rm contains only variables in X0(G) which do not occur as leading terms, i.e, rm ∈R[X0(G)]. If any of these variables occurs with exponent larger than one we can use B(X) to reduce their exponent to 1. Hence, we are able to derive q = f1g1+· · ·+ fmgm +v1b1+· · ·+vlbl +r, where gi ∈G, bi ∈B(X), and fi, vi ∈R[X] and define p = f1g1 + · · · + fmgm + v1b1 + · · · + vlbl. ⊓⊔ Example 3 Let G ⊆Z[x, y, z]beasinExample2andassumeq = 2x2+xy+z2 ∈Z[x, y, z]. Consequently p = (−2x−5y)(−x+2y) + (10y+10z)(y −z) −11(−z2+z) = 2x2 + xy + z2 −11z ∈⟨G⟩+ ⟨B(X)⟩and r = 11z ∈Z[X0(G)].",
+      "conceptos": [
+        "polynomial"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Lemma",
+      "numero": "3",
+      "enunciado": "Assume that R is an integral domain. Let p ∈R[X] with p2 −p ∈⟨B(X)⟩= ⟨{x2 −x | x ∈X}⟩. Further let ϕ be an assignment in the sense of Definition 6. Then ϕ(p) ∈ B = {0, 1}.",
+      "hipotesis": [
+        "Assume that R is an integral domain.",
+        "Let p ∈R[X] with p2 −p ∈⟨B(X)⟩= ⟨{x2 −x | x ∈X}⟩.",
+        "let ϕ be an assignment in the sense of Definition 6."
+      ],
+      "conclusion": "Then ϕ(p) ∈ B = {0, 1}.",
+      "prueba": "Since p2 −p ∈⟨B(X)⟩there are fi ∈R[X] with p2 −p =  i fi · (x2 i −xi). Thus, ϕ(p2 −p) = 0, as ϕ vanishes on B(X). Assume now ϕ(p) = ϵ with ϵ ∈R. Then ϕ(p2 −p) = ϕ(p)2 −ϕ(p) = ϵ2 −ϵ = ϵ(ϵ −1). As R is an integral domain, only ϵ ∈B yields ϕ(p2 −p) = 0. ⊓⊔",
+      "conceptos": [],
+      "pagina": 0
+    },
+    {
+      "tipo": "Lemma",
+      "numero": "2",
+      "enunciado": ", we obtain p ∈⟨G⟩+ ⟨B(X)⟩and r ∈R[X0(G)] with f = p + r. Thus G ∪B(X) ⊢p by definition. Using",
+      "hipotesis": [],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [],
+      "pagina": 0
+    },
+    {
+      "tipo": "Lemma",
+      "numero": "1.",
+      "enunciado": "Now assume r ̸= 0 and let m be a monomial of r which contains the smallest number of variables. Consider the assignment ϕ that maps x ∈X0(G) to 1 if it appears in m and to 0 otherwise. Therefore ϕ(r) ̸= 0 since the coefficient of m is unequal to 0. This assignment on X0(G) admits a unique extension to X which vanishes on G. First, we consider the polynomial αx + t ∈G, where α ∈R× and t = tail(g), with the smallest leading term x. For this polynomial all variables in t are already considered in ϕ. Since αx + t = 0 ⇔x = −α−1t and we require (lc(g)−1 tail(g))2 + (lc(g)−1 tail(g)) = (α−1t)2 + (α−1t) = (−α−1t)2 −(−α−1t) ∈⟨B(X)⟩, we have ϕ(−α−1t) ∈{0, 1} by",
+      "hipotesis": [
+        "assume r ̸= 0 and let m be a monomial of r which contains the smallest number of variables.",
+        "if it appears in m and to 0 otherwise."
+      ],
+      "conclusion": "Therefore ϕ(r) ̸= 0 since the coefficient of m is unequal to 0.",
+      "prueba": "",
+      "conceptos": [
+        "polynomial"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Lemma",
+      "numero": "3.",
+      "enunciado": "We extend the assignment ϕ to x by choosing ϕ(x) = ϕ(−α−1t). We continue in this fashion until all leading terms of G are assigned. Since G has UMLT we are able to derive suchanassignmentϕ,whichcontradicts G |B r.Thusr = 0 and f = p+r ∈⟨G⟩+⟨B(X)⟩. ⊓⊔ In an earlier version of the manuscript, as well as in the conference paper [34, Thm. 2], the assumptions “∀g ∈G : (lc(g)−1 tail(g))2 + (lc(g)−1 tail(g)) ∈⟨B(X)⟩” and “R is an integral domain” were missing. We thank one of the referees for making us aware of these 123 82 Formal Methods in System Design (2024) 64:73–107 bugs. If any of the three assumptions of",
+      "hipotesis": [],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [],
+      "pagina": 0
+    },
+    {
+      "tipo": "Lemma",
+      "numero": "3",
+      "enunciado": "into the proof of Theorem 3 is the assumption that R is a ring in which the formula ∀x ∈R : x(x −1) = 0 ⇒x = 0 ∨x = 1 is true. This holds in every integral domain, but also in some rings that are not integral domains, for example in rings Z2k for k > 1. In our use case of algebraic circuit verification, which we introduce in Sect. 4.1, we choose R = Z2k for k ≥1 to admit modular reasoning [34]. In the following",
+      "hipotesis": [
+        "ification, which we introduce in Sect."
+      ],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [
+        "circuit",
+        "verification",
+        "ring"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Lemma",
+      "numero": "4",
+      "enunciado": "Let k ∈N \\ {0}, let ϕ be an assignment in the sense of Definition 6, and let p ∈Z2k[X] be such that p2 −p ∈⟨B(X)⟩. Then ϕ(p) ∈B = {0, 1}.",
+      "hipotesis": [
+        "Let k ∈N \\ {0}, let ϕ be an assignment in the sense of Definition 6, and let p ∈Z2k[X] be such that p2 −p ∈⟨B(X)⟩."
+      ],
+      "conclusion": "Then ϕ(p) ∈B = {0, 1}.",
+      "prueba": "Proof by induction over k. Base case k = 1: For k = 1 the ring Z2 is a field. Since every field is an integral domain the base case follows by",
+      "conceptos": [],
+      "pagina": 0
+    },
+    {
+      "tipo": "Lemma",
+      "numero": "3.",
+      "enunciado": "Induction step k →k + 1: Assume p ∈Z2k+1[X] with ϕ(p2 −p) = 0 mod 2k+1. Let now ϕ(p) = ϵ with ϵ ∈Z2k+1. Since ϵ ∈{0, . . . , 2k+1 −1} we can write ϵ = 2kϵ1 + ϵ0 for ϵ1 ∈{0, 1}, ϵ0 ∈{0, . . . , 2k −1}: ϕ(p2 −p) = ϕ(p)2 −ϕ(p) = ϵ(ϵ −1) = 0 mod 2k+1 ⇒ (2kϵ1 + ϵ0)(2kϵ1 + ϵ0 −1) = 0 mod 2k+1 ⇒ 22kϵ2 1 + 2kϵ1(ϵ0 −1) + 2kϵ1ϵ0 + ϵ0(ϵ0 −1) = 0 mod 2k+1 First, since k ≥1, we have 22k = 0 mod 2k+1. Second, it follows that ϵ0(ϵ0 −1) = 0 mod 2k. Thus by the induction hypothesis we have ϵ0 ∈{0, 1} and the equation above simplifies to 22kϵ2 1 + 2kϵ1(ϵ0 −1) + 2kϵ1ϵ0 + ϵ0(ϵ0 −1) = 0 mod 2k+1 ⇒ 2kϵ1(ϵ0 −1) + 2kϵ1ϵ0 = 0 mod 2k+1 ⇒ ϵ1(ϵ0 −1) + ϵ1ϵ0 = 2ϵ1ϵ0 −ϵ1 = ϵ1 = 0 mod 2 ⇒ ϵ1 = 0 Hence ϕ(p) = ϵ = ϵ0 ∈{0, 1}. ⊓⊔",
+      "hipotesis": [
+        "Assume p ∈Z2k+1[X] with ϕ(p2 −p) = 0 mod 2k+1.",
+        "Let now ϕ(p) = ϵ with ϵ ∈Z2k+1.",
+        "ifies to 22kϵ2 1 + 2kϵ1(ϵ0 −1) + 2kϵ1ϵ0 + ϵ0(ϵ0 −1) = 0 mod 2k+1 ⇒ 2kϵ1(ϵ0 −1) + 2kϵ1ϵ0 = 0 mod 2k+1 ⇒ ϵ1(ϵ0 −1) + ϵ1ϵ0 = 2ϵ1ϵ0 −ϵ1 = ϵ1 = 0 mod 2 ⇒ ϵ1 = 0 Hence ϕ(p) = ϵ = ϵ0 ∈{0, 1}."
+      ],
+      "conclusion": "we have 22k = 0 mod 2k+1.",
+      "prueba": "",
+      "conceptos": [],
+      "pagina": 0
+    },
+    {
+      "tipo": "Corollary",
+      "numero": "1",
+      "enunciado": "Let K be an algebraically closed field and assume G ⊆K[X], f ∈K[X], and y /∈X. We have G ∪{y f −1} ⊢1 ⇐⇒G |K f . The Rabinowitsch trick is therefore used to replace a radical",
+      "hipotesis": [
+        "Let K be an algebraically closed field and assume G ⊆K[X], f ∈K[X], and y /∈X."
+      ],
+      "conclusion": "We have G ∪{y f −1} ⊢1 ⇐⇒G |K f .",
+      "prueba": "(⊢+) by a PC refutation and we can therefore decide the existence of models and furthermore produce certificates 123 Formal Methods in System Design (2024) 64:73–107 79 for the non-existence of models using only the basic version of PC. Thus, we do not have to consider the radical rule in practice. In",
+      "conceptos": [
+        "field"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Corollary",
+      "numero": "2",
+      "enunciado": "Let G ⊆K[X], f ∈K[X], for any field K. Then the following holds: G∪B(X) ⊢ f ⇐⇒G |B f . Let us briefly put the results of this section into context on the use case of formal verifi- cation. In algebraic verification the set G denotes the initial constraint set, e.g., for verifying circuits G contains all polynomials induced by a given circuit. The polynomial f encodes the specification. The goal of verification is to derive, whether f is implied by G, meaning that all common roots of the polynomials in G are roots of f , i.e. G |K f . From G ⊢f it trivially follows that G |K f . However, the other direction G ⊬f ⇒G ̸|K f does not hold in general. From Hilbert’s Nullstellensatz, cf.",
+      "hipotesis": [
+        "Let G ⊆K[X], f ∈K[X], for any field K.",
+        "Let us briefly put the results of this section into context on the use case of formal verifi- cation.",
+        "ification the set G denotes the initial constraint set, e.",
+        "ifying circuits G contains all polynomials induced by a given circuit.",
+        "ification.",
+        "ification is to derive, whether f is implied by G, meaning that all common roots of the polynomials in G are roots of f , i."
+      ],
+      "conclusion": "Then the following holds: G∪B(X) ⊢ f ⇐⇒G |B f .",
+      "prueba": "",
+      "conceptos": [
+        "polynomial",
+        "circuit",
+        "verification",
+        "specification",
+        "field"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Corollary",
+      "numero": "1",
+      "enunciado": ", allows us to replace the radical proof by an ideal membership test. If all variables are Boolean, which is often the case in algebraic verification, we can further simplify",
+      "hipotesis": [],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [
+        "ideal",
+        "verification"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Corollary",
+      "numero": "2.",
+      "enunciado": "First, we relax on K being algebraically closed, because we are only considering a finite number of models Bl. Second, because of the finiteness of Bl, G ∪B(X) is a zero-dimensional ideal, and using Seidenbergs’s",
+      "hipotesis": [],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [
+        "ideal",
+        "ring"
+      ],
+      "pagina": 0
+    },
+    {
+      "tipo": "Corollary",
+      "numero": "3",
+      "enunciado": "(Completeness for Z2k) Let R = Z2k for k ≥1 and let G ⊆R[X] be a finite set of polynomials with UMLT. 123 Formal Methods in System Design (2024) 64:73–107 83",
+      "hipotesis": [
+        "leteness for Z2k) Let R = Z2k for k ≥1 and let G ⊆R[X] be a finite set of polynomials with UMLT."
+      ],
+      "conclusion": "",
+      "prueba": "",
+      "conceptos": [
+        "polynomial"
+      ],
+      "pagina": 0
+    }
+  ],
+  "algoritmos": [
+    {
+      "numero": "1",
+      "nombre": "Proof-Checking(G ∪B(X), R, f )",
+      "descripcion": "d need to verify that each polynomial is derived using one of the PC rules, which is hard, because we do not have information on the antecedents. For practical proof checking we translate the abstract rules of PC into a concrete proof format, i.e., we define a format based on PC, which is logically equivalent but more detailed. In principle a proof in PC can be seen as a finite sequence of polynomials derived from the initial constraint set and previously inferred polynomials by applying either ",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "1",
+      "nombre": ". Checking each step allows pinpointing the first",
+      "descripcion": "rmal Methods in System Design (2024) 64:73–107 Fig. 2 Syntax of input polynomials, target, and proofs in the LPAC-format Furthermore, we are able to generate hybrid proofs, which are not as concise as a single linear combination, but also not as fine-grained as an extended PAC proof. For example, in multiplier verification we apply polynomial reductions which always consist of a multipli- cation and addition of polynomials. In the LPAC proof format we are able to combine these two operations in ",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "2",
+      "nombre": "Reduction(p, pv, v)",
+      "descripcion": "Input : Polynomials p, pv ∈Z[X], lm(pv) = −v Output: Polynomials h, r ∈Z[X] such that p + hpv = r 1 t ←p,r ←p, h ←0; 2 while t ̸= 0 do 3 if v ∈lt(t) then 4 h = h + lm(t)/v; 5 r = r + pv lm(t)/v mod ⟨B(X)⟩; 6 t = t −lm(t); 7 return h,r The semantics of each AIG node implies a polynomial relation, cf., Fig. 3. Let G(C) ⊆ Z[X] be the set of polynomials that contains for each AIG node of C the corresponding polynomial relation. The polynomials in G(C) ∪B(X) are ordered according to a lexicographic o",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [
+        "Let G(C) ⊆ Z[X] be the set of polynomials that contains for each AIG node of C the corresponding polynomial relation. The polynomials in G(C) ∪B(X) are ordered according to a lexicographic order, such that the output variable of a gate is always greater than the inputs of the gate, also called reverse topological term order (RTTO) [44]. Using this variable ordering leads to G(C) having UMLT. Let J(C) = ⟨G(C) ∪B(X)⟩⊆Z[X] be the ideal generated by G(C) ∪B(X). The circuit fulfills its specification if and only if we can derive that L ∈J(C), which can be established by reducing L by the polynomials G(C)∪B(X) and checking whether the result is zero [34]. The"
+      ],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "2",
+      "nombre": ". We again treat B(X) implicitly, thus we never explicitly reduce by a polynomial",
+      "descripcion": "from B(X), but always cancel exponents greater than one to one, which is included in line 5. As a reduction order we follow the same order that is established for the variables. However, simply reducing the specification by G(C) leads to large intermediate results [45]. Hence, we eliminate variables in G(C) prior to reduction to yield a more compact poly- nomial representation of the circuit [34]. In the preprocessing step, we repeatedly eliminate selected variables v ∈X \\ X0 from G(C), cf. Sect",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [
+        "As a reduction order we follow the same order that is established for the variables. However, simply reducing the specification by G(C) leads to large intermediate results [45]. Hence, we eliminate variables in G(C) prior to reduction to yield a more compact poly- nomial representation of the circuit [34]. In the preprocessing step, we repeatedly eliminate selected variables v ∈X \\ X0 from G(C), cf. Sect. 4.2. in [36]. Let pv ∈G(C) such that lt(pv) = v. Since G(C) has UMLT and v /∈X0, such a pv exists. All polynomials p, with v ∈tail(p) are reduced by pv to remove v from G using"
+      ],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "2",
+      "nombre": ".",
+      "descripcion": "In contrast to more general polynomial division/reduction",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "2",
+      "nombre": "that lm(pv) = −v. Because of the UMLT property and the fact that all leading",
+      "descripcion": "coefficients of G(C) are -1, Algorithm 2 essentially boils down to substituting v = lt(pv) by tail(pv) in p in the case of circuit verification.",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "2",
+      "nombre": "returns polynomials h,r ∈Z[X] such that p+hpv = r mod ⟨B(X)⟩∈Z[X].",
+      "descripcion": "We replace the polynomial p by the calculated remainderr [34]. To keep track of the rewriting steps we want to store information on the derivation of the rewritten polynomial r. 4.2 Generating PAC proofs AMulet 2.0 generates PAC proofs as follows. The set of polynomials G(C) determines the initialconstraintset.Thespecification Ldefinesthetargetpolynomialoftheproof.Proofsteps have to be generated whenever polynomials are manipulated, that is during preprocessing for variable elimination and durin",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "2",
+      "nombre": ". Note that p and pv are both contained in G(C) and",
+      "descripcion": "b1*a0; l16 = l14 ∧l12 4 -l16 + l14*l12; l18 = ¬l14 ∧¬l12 5 -l18 + l14*l12-l14-l12+1; l20 = ¬l18 ∧¬l16 6 -l20 + l18*l16-l18-l16+1; l22 = b1 ∧a1 7 -l22 + b1*a1; l24 = l22 ∧l16 8 -l24 + l22*l16; l26 = ¬l22 ∧¬l16 9 -l26 + l22*l16-l22-l16+1; l28 = ¬l26 ∧¬l24 10 -l28 + l26*l24-l26-l24+1; s0 = l10 11 -s0 + l10; s1 = l20 12 -s1 + l20; s2 = l28 13 -s2 + l28; s3 = l24 14 -s3 + l24; Fig. 3 AIG of a simple 2 bit multiplier in AIGER format (left) with induced constraint set (right) thus appear earlier in the",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "2",
+      "nombre": ").",
+      "descripcion": "h node we introduce the corresponding polynomial equation. These polynomials are shown on the right side of Fig. 3 and define the initial constraint set. The multiplier is correct if we derive that the gate polynomialsimplythespecification−8s3−4s2−2s1−s0+4a1b1+2a1b0+2a0b1+a0b0 = 0. The corresponding PAC proof can be seen in Fig. 4. Steps 15–22 are generated during preprocessing. The remaining steps are generated during reduction of the specification by G(C)′. The result of step 43 matches the ci",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [
+        "The corresponding PAC proof can be seen in Fig. 4. Steps 15–22 are generated during preprocessing. The remaining steps are generated during reduction of the specification by G(C)′. The result of step 43 matches the circuit specification. 123 Formal Methods in System Design (2024) 64:73–107 91 15 * 5, l16 -1, -l18*l16+l18+l16*l14*l12 -l16*l14 -l16*l12+l16 -l14*l12+l14+l12 -1; 16 + 6, 15, -l20+l16*l14*l12 -l16*l14 -l16*l12 -l14*l12+l14+l12; 17 * 4, l14*l12 -l14 -l12 , -l16*l14*l12+l16*l14+l16*l12 -l14*l12; 18 + 16, 17, -l20 -2* l14*l12+l14+l12; 19 * 9, l24 -1, -l26*l24+l26+l24*l22*l16 -l24*l22 -l24*l16+l24 -l22*l16+l22+l16 -1; 20 + 10, 19, -l28+l24*l22*l16 -l24*l22 -l24*l16 -l22*l16+l22+l16; 21 * 8, l22*l16 -l22 -l16 , -l24*l22*l16+l24*l22+l24*l16 -l22*l16; 22 + 20, 21, -l28 -2* l22*l16+l22+l16; 23 * 14, 8, -8*s3 +8* l24; 24 * 13, 4, -4*s2 +4* l28; 25 * 22, 4, -4*l28 -8* l22*l16 +4* l22 +4* l16; 26 + 25, 24, -4*s2 -8* l22*l16 +4* l22 +4* l16; 27 * 8, 8, -8*l24 +8* l22*l16; 28 * 7, 4, -4*l22 +4* b1*a1; 29 + 28, 27, -8*l24 +8* l22*l16 -4* l22 +4* b1*a1; 30 + 29, 26, -4*s2 -8* l24 +4* l16 +4* b1*a1; 31 + 30, 23, -8*s3 -4* s2+4* l16 +4*b1*a1; 32 * 12, 2, -2*s1 +2* l20; 33 * 18, 2, -2*l20 -4* l14*l12 +2* l14 +2* l12; 34 + 32, 33, -2*s1 -4* l14*l12 +2* l14 +2* l12; 35 * 4, 4, -4*l16 +4* l14*l12; 36 * 3, 2, -2*l14 +2* b1*a0; 37 + 35, 36, -4*l16 +4* l14*l12 -2* l14 +2* b1*a0; 38 + 37, 34, -2*s1 -4* l16 +2* l12 +2* b1*a0; 39 * 2, 2, -2*l12 +2* b0*a1; 40 + 38, 39, -2*s1 -4* l16 +2*b1*a0+2* b0*a1; 41 + 1, 11, -s0+b0*a0; 42 + 40, 41, -2*s1 -s0 -4* l16 +2* b1*a0 +2* b0*a1+b0*a0; 43 + 42, 31, -8*s3 -4*s2 -2*s1 -s0 +4* b1*a1 +2* b1*a0+2*b0*a1+b0*a0; Fig. 4 Generating PAC steps during multiplier verification"
+      ],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "3",
+      "nombre": "Add-to-basis-representation( f , h, base(r))",
+      "descripcion": "Input : Polynomials f , h ∈Z[X], basis representation base(r) Output: Updated base(r) such that ( f , h) is included 1 if base( f ) = {( f , 1)} then 2 if ( f , hi) ∈base(r) for any hi then 3 base(r) ←(base(r) \\ {( f , hi)}) ∪{( f , hi + h)}; 4 else 5 base(r) ←base(r) ∪{( f , h)}; 6 else 7 foreach ( f ′ i , h′ i) ∈base( f ) do 8 base(r) ←Add-to-basis-representation( f ′ i , hh′ i, base(r)) 9 return base(r) 4.3 Generating NSS proofs In this section we discuss how NSS proofs are generated in our v",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [
+        "We introduced in the previous section that we distinguish two phases during verification of multipliers. In the preprocessing step we eliminate variables from G(C) to gain a simpler polynomial representation G(C)′. In the second step the specification is reduced by G(C)′ to determine whether the given circuit is correct. Both phases have to be included in the NSS proof to yield a representation of the specification L as a linear combination of the original gate polynomials G(C) ∈Z[X]. Definition 7 For a given set of polynomials G ⊂Z[X], let base(r) = {(pi, qi) | pi ∈G, qi ∈Z[X]}. We call base(r) a basis representation of r ∈Z[X] in terms of G, if there exist polynomials v1, . . . vl with r =  (pi,qi) ∈base(r) qi pi + l i=1 vi(x2 i −xi). 123 92 Formal Methods in System Design (2024) 64:73–107 To derive a NSS proof for L we aim to find a basis representation of L in terms of G(C). For all polynomials g ∈G(C) it holds that base(g) = {(g, 1)} is a basis representation in terms of G(C). As discussed in Sect. 4.1, we rewrite G(C) by replacing polynomials of G(C) by rewritten polynomials r that are derived using"
+      ],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "2",
+      "nombre": ". To keep track of the rewriting steps we",
+      "descripcion": "store information on the derivation of the rewritten polynomial r, i.e., we derive a basis representation of r in terms of G(C). That is, we include the tuples (p, 1), (pv, h) as used in",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "2",
+      "nombre": "in base(r).",
+      "descripcion": "Algorithm3showshowweupdatebase(r)byaddingatuple( f , h).Iftheinputpolynomial f of",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "3",
+      "nombre": "is an element of G(C), i.e. base( f ) = {( f , 1)}, we add the tuple ( f , h)",
+      "descripcion": "to base(r). If f does not occur in any tuple in base(r), we simply add ( f , h) to base(r). Otherwise base(r) contains a tuple ( f , hi) that has to be updated to ( f , hi + h), which corresponds to merging common factors in base(r). If the polynomial f is not an original gate polynomial, f can be written as a linear combination f = h′ 1 f1 + · · · + h′ l fl for some original polynomials fi and h′ i ∈Z[X]. Thus the tuple ( f , h) corresponds to h f = hh′ 1 f1 + · · · + hh′ l fl. We traverse thro",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [
+        "The expanded polynomial representation of yk contains 2k+2 monomials. These sequences of OR-gates are common in carry-lookahead adders, which occur in complex multiplier architectures. This lead to the conjecture [31], which we stated in the introduction of this article. However, our previous verification approach [34] to tackle com- plex multipliers also relies on SAT solving. We substitute complex final-stage adders in multipliers by simple ripple-carry adders that do not rely on large OR-gates. Thus this blow- up does not occur in our experiments with our implementation (Sect. 6) for arithmetic circuit verification. Example 12 We demonstrate a sample run of"
+      ],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "3",
+      "nombre": ". Let G(C) = {p1, p2, p3} ⊆Z[X]",
+      "descripcion": "and x, y, z ∈Z[X]. Assume q1 = p1 + xp2, q2 = p3 + yp2, and their basis representations base(q1) = {(p1, 1), (p2, x)} and base(q2) = {(p2, y), (p3, 1)}. Let p = q1 + zq2. We receive the basis representation of p in terms of G(C) by adding (q1, 1) and (q2, z) to base(p). (q1, 1): Since q1 /∈G(C), we add each tuple of base(q1) = {(p1, 1), (p2, x)} with co- factors multiplied by 1 to base(p). (q2, z):Weconsiderbase(q2) = {(p2, y), (p3, 1)}andadd(p2, yz)and(p3, z)tobase(p). Since p3 is not yet conta",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [
+        "We receive the basis representation of p in terms of G(C) by adding (q1, 1) and (q2, z) to base(p). (q1, 1): Since q1 /∈G(C), we add each tuple of base(q1) = {(p1, 1), (p2, x)} with co- factors multiplied by 1 to base(p). (q2, z):Weconsiderbase(q2) = {(p2, y), (p3, 1)}andadd(p2, yz)and(p3, z)tobase(p). Since p3 is not yet contained in the ancestors of p, we directly add (p3, z) to base(p). The polynomial p2 is already contained in base(p), thus we add yz to the co-factor x of p2 and we derive base(p) = {(p1, 1), (p2, x + yz), (p3, z)}. After preprocessing is completed, we repeatedly apply"
+      ],
+      "complejidad": "",
+      "pagina": 0
+    },
+    {
+      "numero": "2",
+      "nombre": "and reduce the spec-",
+      "descripcion": "ification polynomial L by G(C)′. We generate the final NSS proof by deriving a basis representation for L. Therefore we add after each reduction step the tuple (g, h), where 123 Formal Methods in System Design (2024) 64:73–107 93 s r o t c a f - o C t e s t n i a r t s n o C ; 1 0 a * 0 b + 0 1 l - ; 2 1 a * 0 b + 2 1 l - ; 2 0 a * 1 b + 4 1 l - ; 4 + 2 1 l * 2 - 4 1 l * 2 - 2 1 l * 4 1 l * 2 2 1 l * 4 1 l + 6 1 l - -l18 + l14*l12 - l14 - l12 + 1 2*l16 -2; -l20 + l18*l16 - l18 - l16 + 1 2; ; 4 1",
+      "input_desc": "",
+      "output_desc": "",
+      "pasos": [],
+      "complejidad": "",
+      "pagina": 0
+    }
+  ],
+  "formulas_clave": [
+    {
+      "descripcion": "https",
+      "formula": "//doi.org/10.1007/s10703-022-00391-x",
+      "contexto": "Formal Methods in System Design (2024) 64:73–107 https://doi.org/10.1007/s10703-022-00391-x Practical algebraic calculus and Nullstellensatz",
+      "pagina": 0
+    },
+    {
+      "descripcion": "Received",
+      "formula": "1 March 2021 / Accepted: 8 March 2022 / Published online: 11 April 2022",
+      "contexto": "· Mathias Fleury1 · Armin Biere2 · Manuel Kauers3 Received: 1 March 2021 / Accepted: 8 March 2022 / Published online: 11 April 2022 © The Author(s) 2022 Abstract Automated reasoning",
+      "pagina": 0
+    },
+    {
+      "descripcion": "that",
+      "formula": "“In a correct NSS proof we would also need to express the",
+      "contexto": "pplication of multiplier circuit verification [31] that: “In a correct NSS proof we would also need to express the rewritten polynomials as a linear combination of",
+      "pagina": 0
+    },
+    {
+      "descripcion": "j",
+      "formula": "e j for all j < i",
+      "contexto": "e have σ1 < σ2 iff there exists an index i with d j = e j for all j < i, and di < ei. We have σ1 = σ2 iff d j = e j for a",
+      "pagina": 0
+    },
+    {
+      "descripcion": "j",
+      "formula": "e j for all 1 ≤j ≤l.",
+      "contexto": "for all j < i, and di < ei. We have σ1 = σ2 iff d j = e j for all 1 ≤j ≤l. – For a polynomial p = cτ + · · · the largest ter",
+      "pagina": 0
+    },
+    {
+      "descripcion": "p",
+      "formula": "cτ + · · · the largest term τ (w.r.t. ≤) is called the leading term",
+      "contexto": "iff d j = e j for all 1 ≤j ≤l. – For a polynomial p = cτ + · · · the largest term τ (w.r.t. ≤) is called the leading term lt(p) = τ. The leading coefficient lc(p) = c and l",
+      "pagina": 0
+    },
+    {
+      "descripcion": "f",
+      "formula": "0. In our setting all variables represent Boolean variables",
+      "contexto": "e zero, we take the freedom to write f instead of f = 0. In our setting all variables represent Boolean variables, i.e., we are only interested in solutions where",
+      "pagina": 0
+    },
+    {
+      "descripcion": "x",
+      "formula": "0 for all variables x. The set",
+      "contexto": "0 or 1. We can therefore impose the equations x2 −x = 0 for all variables x. The set B(X) = {x2 −x | x ∈X} ⊂R[X] is called the set of",
+      "pagina": 0
+    },
+    {
+      "descripcion": "G",
+      "formula": "g(u) = g(u1",
+      "contexto": "is a point u = (u1, . . . , ul) ∈Rl such that ∀g ∈G : g(u) = g(u1, . . . , ul) = 0. Here, by g(u1, . . . , ul) we m",
+      "pagina": 0
+    },
+    {
+      "descripcion": "xl",
+      "formula": "ul. Given S ⊆R a set",
+      "contexto": "ed by evaluating the polynomial g for x1 = u1, …, xl = ul. Given S ⊆R a set G ⊆R[X] and a polynomial f ∈R[X], we write G |S",
+      "pagina": 0
+    },
+    {
+      "descripcion": "Sl",
+      "formula": "∀g ∈G : g(u) = 0 ⇒f (u) = 0.",
+      "contexto": "G is also a model for { f }, i.e., G |S f ⇐⇒∀u ∈Sl : ∀g ∈G : g(u) = 0 ⇒f (u) = 0. Algebraic proof systems typically reason about po",
+      "pagina": 0
+    },
+    {
+      "descripcion": "f",
+      "formula": "0 is implied by the constraints g = 0",
+      "contexto": "and f ∈R[X], the aim is to show that an equation f = 0 is implied by the constraints g = 0 123 Formal Methods in System Design (2024) 64:7",
+      "pagina": 0
+    },
+    {
+      "descripcion": "I",
+      "formula": "u + v ∈I and",
+      "contexto": "empty subset I ⊆R[X] is called an ideal if ∀u, v ∈I : u + v ∈I and ∀w ∈R[X], ∀u ∈I : wu ∈I. If G = {g1, . . . , gm}",
+      "pagina": 0
+    },
+    {
+      "descripcion": "I",
+      "formula": "wu ∈I. If G = {g1",
+      "contexto": "an ideal if ∀u, v ∈I : u + v ∈I and ∀w ∈R[X], ∀u ∈I : wu ∈I. If G = {g1, . . . , gm} ⊆R[X], then the ideal generated by G",
+      "pagina": 0
+    },
+    {
+      "descripcion": "redH",
+      "formula": "K[X] →K[X] such",
+      "contexto": "a Grobner basis H, there is a computable function redH : K[X] →K[X] such that ∀p ∈K[X] : redH(p) = 0 ⇐⇒p ∈⟨H⟩. • Moreover,",
+      "pagina": 0
+    },
+    {
+      "descripcion": "r",
+      "formula": "q1h1 + · · · + qmhm",
+      "contexto": "hen there exist q1, . . . , qm ∈K[X] such that p −r = q1h1 + · · · + qmhm, and such co-factors qi can be computed. In [12]",
+      "pagina": 0
+    },
+    {
+      "descripcion": "l",
+      "formula": "Bl ⊆Kl matter. Using basic properties of ideals [13",
+      "contexto": "u ∈Kl. For our applications, only models u ∈{0, 1}l = Bl ⊆Kl matter. Using basic properties of ideals [13, Chap. 4§3 Thm. 4], it is easy to show for G ⊆K[X",
+      "pagina": 0
+    },
+    {
+      "descripcion": "Bl",
+      "formula": "∀g ∈G : g(u) = 0 ⇒f (u) = 0.",
+      "contexto": "K f . Recall from Definition 1 that G |B f ⇐⇒∀u ∈Bl : ∀g ∈G : g(u) = 0 ⇒f (u) = 0. Furthermore, the equivalence G ∪B(X) ⊢+ f ⇐⇒ G ∪B",
+      "pagina": 0
+    },
+    {
+      "descripcion": "b",
+      "formula": "¬a is always true",
+      "contexto": "c of an XOR gate over an input a and its negation b = ¬a is always true, i.e., c = 1 or equivalently −c + 1 = 0. We apply",
+      "pagina": 0
+    },
+    {
+      "descripcion": "c",
+      "formula": "1 or equivalently −c + 1 = 0. We apply the",
+      "contexto": "t a and its negation b = ¬a is always true, i.e., c = 1 or equivalently −c + 1 = 0. We apply the polynomial calculus over the ring R[X] = K[X] = Q",
+      "pagina": 0
+    }
+  ],
+  "num_paginas": 35,
+  "num_referencias": 81,
+  "fecha_extraccion": "2026-01-16T17:24:21.817687",
+  "relevancia_sintesis_parcial": 0.125,
+  "relevancia_groebner": 0.75,
+  "relevancia_campos_finitos": 0.14285714285714285,
+  "contribuciones_principales": [
+    "now a modified proof format, called LPAC (practical algebraic calculus + linear combinations).",
+    "and our experimental results demonstrate that we are able to generate compact NSS proofs."
+  ],
+  "limitaciones": [
+    "be applied successfully.",
+    "be deduced by the rules of PC from G, then there exists a common root of the polynomials G where f does not evaluate to zero, i.",
+    "have in Z[X], because 2 /∈Z×).",
+    "have UMLT, because the leading term of xyz + xy −x −y consists of more than one variable.",
+    "simply be dropped from Theorem 3, it is somewhat stronger than necessary."
+  ],
+  "trabajo_futuro": [
+    "to determine whether lifting one of these restrictions can lead to shorter proofs.",
+    "is to bridge the gap between C and Isabelle, either by imperative code or by verifying the C code directly.",
+    "most likely lead to an exponential blow-up of monomials in the NSS proof.",
+    "have a stronger PAC, a hybrid, or a stronger NSS flavor (Sect.",
+    "only consider polynomial equations with right hand side zero, we take the freedom to write f instead of f = 0."
+  ]
+}

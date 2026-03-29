@@ -1,0 +1,29 @@
+\begin{table*}[t]
+\centering
+\caption{ASPA rectification results across fault models ($n=30$ runs per configuration). SA0: stuck-at-0, SA1: stuck-at-1, OR/XOR/NAND: gate substitution replacing the AND gate at the partial product.}
+\label{tab:fault_comparison}
+\small
+\begin{tabular}{llrrrrrr}
+\toprule
+Circuit & Fault Model & $\bar{t}_{total} \pm$ CI$_{95\%}$ (s) & CV (\%) & Error (\%) & Terms & Mem (MB) & Success \\
+\midrule
+Mult\_8x8 & SA0 & 0.279 \(\pm\)0.014 & 2.0 & 25.03 & 282 & 391 & 3/3 \\
+Mult\_8x8 & SA1 & 0.611 \(\pm\)0.034 & 2.2 & 74.94 & 425 & 404 & 3/3 \\
+Mult\_8x8 & gate\_sub\_OR & 0.435 \(\pm\)0.008 & 0.7 & 49.91 & 358 & 399 & 3/3 \\
+Mult\_8x8 & gate\_sub\_XOR & 0.607 \(\pm\)0.038 & 2.5 & 74.96 & 421 & 404 & 3/3 \\
+Mult\_8x8 & gate\_sub\_NAND & 0.797 \(\pm\)0.121 & 6.1 & 100.00 & 419 & 408 & 3/3 \\
+\midrule
+Mult\_16x16 & SA0 & 0.996 \(\pm\)0.064 & 2.6 & 24.97 & 990 & 456 & 3/3 \\
+Mult\_16x16 & SA1 & 2.751 \(\pm\)1.549 & 22.7 & 75.07 & 1110 & 480 & 3/3 \\
+Mult\_16x16 & gate\_sub\_OR & 1.650 \(\pm\)0.199 & 4.9 & 49.98 & 1094 & 477 & 3/3 \\
+Mult\_16x16 & gate\_sub\_XOR & 2.322 \(\pm\)0.399 & 6.9 & 74.99 & 1122 & 483 & 3/3 \\
+Mult\_16x16 & gate\_sub\_NAND & 3.526 \(\pm\)1.361 & 15.5 & 100.00 & 1177 & 495 & 3/3 \\
+\midrule
+Mult\_32x32 & SA0 & 0.857 \(\pm\)0.053 & 2.5 & 25.09 & 888 & 475 & 3/3 \\
+Mult\_32x32 & SA1 & 2.517 \(\pm\)0.070 & 1.1 & 75.01 & 1073 & 508 & 3/3 \\
+Mult\_32x32 & gate\_sub\_OR & 1.650 \(\pm\)0.071 & 1.7 & 50.09 & 986 & 501 & 3/3 \\
+Mult\_32x32 & gate\_sub\_XOR & 2.877 \(\pm\)1.487 & 20.8 & 75.00 & 1070 & 509 & 3/3 \\
+Mult\_32x32 & gate\_sub\_NAND & 3.227 \(\pm\)0.203 & 2.5 & 100.00 & 1100 & 529 & 3/3 \\
+\bottomrule
+\end{tabular}
+\end{table*}

@@ -1,0 +1,7 @@
+circuit,category,n_bits,search_space,run,n_errors,error_rate,n_terms,t_verify,t_synthesis,t_total,success,mem_mb
+Adder_8bit,adder,16,2^{16},1,24920,0.249200,10,0.282607,0.004032,0.286639,true,363.8
+Adder_8bit,adder,16,2^{16},2,24886,0.248860,10,0.267980,0.004251,0.272231,true,363.8
+Adder_8bit,adder,16,2^{16},3,24977,0.249770,10,0.266431,0.004316,0.270747,true,363.8
+Adder_12bit,adder,24,2^{24},1,12471,0.249420,16,0.178215,0.015813,0.194028,true,382.6
+Adder_12bit,adder,24,2^{24},2,12289,0.245780,16,0.179946,0.015905,0.195851,true,382.6
+Adder_12bit,adder,24,2^{24},3,12606,0.252120,16,0.183798,0.016363,0.200161,true,382.6

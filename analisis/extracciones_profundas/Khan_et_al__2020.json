@@ -1,0 +1,76 @@
+{
+  "metadata": {
+    "autor": "Khan et al.",
+    "año": "2020",
+    "archivo": "Khan et al. - 2020 - Formal Verification of Hardware Components in Critical Systems.pdf",
+    "relevancia": "MEDIA",
+    "razon_relevancia": "Verificación formal de hardware con álgebra booleana",
+    "fecha_extraccion": "2026-01-17T00:21:02.536126"
+  },
+  "contenido": {
+    "abstract": "",
+    "keywords": [
+      "Inductive as shown in Listing 2 (line 1). -e two"
+    ],
+    "teoremas": [
+      {
+        "tipo": "Theorem",
+        "numero": "",
+        "contenido": "s of Boolean algebra, (2) formally deﬁne the algebraic manipulation (step-by-step procedure of"
+      },
+      {
+        "tipo": "Theorem",
+        "numero": "",
+        "contenido": "s and postulates of Boolean algebra. To the best"
+      },
+      {
+        "tipo": "Theorem",
+        "numero": "",
+        "contenido": "prover and hence their correctness cannot"
+      },
+      {
+        "tipo": "Theorem",
+        "numero": "",
+        "contenido": "prover are the following: (a) all the"
+      },
+      {
+        "tipo": "Theorem",
+        "numero": "",
+        "contenido": "s of Boolean algebra are carried out. In the"
+      },
+      {
+        "tipo": "Theorem",
+        "numero": "",
+        "contenido": "provers that are restricted by well-"
+      },
+      {
+        "tipo": "Theorem",
+        "numero": "",
+        "contenido": "proving (ITP) [43–45] approach. In the"
+      },
+      {
+        "tipo": "Theorem",
+        "numero": "",
+        "contenido": "proving, it is hard to get insights when a"
+      },
+      {
+        "tipo": "Theorem",
+        "numero": "",
+        "contenido": "provers, on the other hand, require human support"
+      },
+      {
+        "tipo": "Theorem",
+        "numero": "",
+        "contenido": "prover by providing proof commands and"
+      }
+    ],
+    "algoritmos": [],
+    "estadisticas": {
+      "paginas": 15,
+      "caracteres": 74574,
+      "refs_groebner": 0,
+      "refs_galois_field": 0,
+      "refs_circuit": 154
+    }
+  }
+}

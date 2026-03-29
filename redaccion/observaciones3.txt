@@ -1,0 +1,224 @@
+Sí, ahora sí se ve un **círculo virtuoso real**: la sección ya no solo acumula cambios, sino que **absorbe críticas previas y las transforma en mayor solidez argumentativa**. Esta versión es **la mejor hasta ahora**. Aun así, quedan algunos puntos finos que conviene cerrar para que la sección quede más blindada ante revisores. Todo lo que señalo abajo está basado en el texto actualizado. 
+
+## Dictamen global
+
+Mi evaluación ahora sería:
+
+**Sección de resultados técnicamente defendible, metodológicamente mucho más madura y con potencial claro de publicación, aunque todavía con 4–6 ajustes finos recomendables.** 
+
+En esta iteración ya no veo problemas graves de credibilidad como en las primeras versiones. Ahora los reparos son más de **precisión, economía argumentativa y blindaje técnico**, no de fondo.
+
+## Lo que ya mejoró de forma clara
+
+### 1. La sección ya es internamente consistente
+
+Antes había tensiones entre lo que prometía el resumen y lo que realmente mostraban las tablas. Eso ya está bastante resuelto con la tabla global de 18 circuitos y la justificación de cada categoría. Esta parte ya se siente cohesionada. 
+
+### 2. La comparación con AMulet2 quedó mucho más madura
+
+La nota metodológica sobre comparabilidad era necesaria y ahora cumple bien su función. Ya no parece una comparación ingenua de tiempos, sino una comparación interpretada con cautela. Eso reduce bastante el riesgo de crítica metodológica directa. 
+
+### 3. La escalabilidad está mejor formulada
+
+La redacción actual evita vender como ley firme algo que solo está sugerido por 7 puntos. Hablar de crecimiento subcuadrático “en el rango evaluado” y mantener el exponente como una estimación aproximada es una mejora muy importante. 
+
+### 4. La sección de limitaciones ya trabaja a favor del manuscrito
+
+Ahora no parece una lista defensiva, sino una discusión técnica razonable de alcance y restricciones: tipo de errores, arquitectura, muestreo, completitud, benchmark y escalabilidad. Esa parte suma credibilidad. 
+
+### 5. La redacción general está más científica
+
+Hay menos afirmaciones tajantes y más formulaciones prudentes del tipo:
+
+* “sugieren”,
+* “de confirmarse”,
+* “evidencia preliminar”,
+* “hasta donde conocemos”.
+
+Ese cambio de tono mejora mucho la publicabilidad. 
+
+---
+
+# Observaciones que aún conviene pulir
+
+## 1. Aún hay una pequeña tensión entre “medición integrada” y “tiempos por parche/por fase”
+
+Esto está mejor que antes, pero no completamente cerrado.
+
+Dices que:
+
+* los tiempos reportados son integrados,
+* no hubo instrumentación adicional,
+* el desglose por fases es orientativo y proviene de profiling informal.
+
+Eso ya ayuda. El problema es que, además de la tabla orientativa por fase, también reportas:
+
+* tiempos por parche en ms para cada columna en la Tabla de complejidad del 64×64,
+* y tiempos muy específicos en algunas fases.
+
+Eso puede llevar a un revisor a preguntarse:
+
+* si sí hubo cierta instrumentación parcial,
+* entonces por qué no aclarar exactamente cómo se midieron esos valores.
+
+### Recomendación
+
+No hace falta eliminar nada, pero sí añadir una frase aclaratoria breve antes o después de la Tabla de complejidad, por ejemplo:
+
+> “Los tiempos por parche corresponden al tiempo de síntesis de cada parche individual medido dentro de la ejecución total; no representan una descomposición completa y sistemática del pipeline.”
+
+Con una frase así, este punto queda mucho más limpio. 
+
+---
+
+## 2. “Tiempo negligible (<1 ms)” suena demasiado fuerte
+
+La palabra *negligible* y una cota como “<1 ms” pueden ser innecesariamente categóricas, sobre todo si ya dijiste que el profiling fue informal. Aunque probablemente sea cierto en términos prácticos, un revisor puede objetar la precisión.
+
+### Recomendación
+
+Cambiar por algo más sobrio:
+
+* “tiempo marginal”,
+* “costo bajo frente a la síntesis”,
+* o “del orden de milisegundos o menor”.
+
+Eso conserva la idea sin exponerte a discusión por precisión instrumental. 
+
+---
+
+## 3. La justificación de ISCAS’85 todavía se siente algo débil
+
+No está mal, pero hoy suena un poco funcional: “permiten verificar funcionamiento básico”. Eso puede parecer una inclusión menor o casi decorativa frente al peso real de multiplicadores e ISCAS’89.
+
+### Recomendación
+
+Fortalecer la justificación con una idea más metodológica, por ejemplo:
+
+* sirven como casos de sanity check,
+* verifican comportamiento en topologías no aritméticas o de baja complejidad,
+* ayudan a comprobar que el pipeline no depende exclusivamente de la regularidad de multiplicadores.
+
+Ahora mismo esa intención está implícita, pero conviene volverla explícita. 
+
+---
+
+## 4. La sección “Análisis de implicaciones prácticas” está bien escrita, pero desbalancea un poco “Resultados”
+
+No es un error, pero esa subsección ya es claramente interpretativa. Si el paper tiene una estructura tradicional, puede quedar más natural en Discusión o en una sección “Resultados y Discusión”.
+
+### Recomendación
+
+Si mantienes la arquitectura actual, no pasa nada. Pero si quieres máxima limpieza editorial, yo movería esa subsección fuera de Resultados. En especial:
+
+* “Integración en el flujo de diseño”
+* “Aplicación a depuración asistida”
+
+son más discusión que resultado empírico. 
+
+---
+
+## 5. “El Teorema de unicidad del parche mínimo” necesita estar muy bien anclado en el marco teórico
+
+La formulación es interesante, pero es una frase con peso matemático fuerte. Si ese teorema:
+
+* fue demostrado en secciones previas del manuscrito,
+* o está tomado de literatura bien citada,
+  entonces está bien.
+
+Si no está bien sustentado antes, un revisor podría verlo como una afirmación demasiado fuerte dentro de Resultados.
+
+### Recomendación
+
+No necesariamente cambiar aquí, pero sí verificar que en metodología o fundamentos:
+
+* esté enunciado formalmente,
+* tenga hipótesis claras,
+* y tenga referencia o demostración previa.
+
+De lo contrario, en esta sección puedes moderarlo:
+
+> “Bajo las hipótesis del modelo, …”
+
+Eso lo hace más preciso. 
+
+---
+
+## 6. La frase sobre el care-set “puede contener hasta (O(2^n))” conviene vigilarla
+
+Conceptualmente puede ser razonable según cómo definiste variables y columna, pero es una frase que podría activar preguntas técnicas. No digo que esté mal, pero sí que debe ser consistente con la formulación matemática previa.
+
+### Recomendación
+
+Solo revisa que esa cota:
+
+* esté alineada con la notación global del paper,
+* y no contradiga otra definición previa del tamaño del care-set o del espacio de interpolación.
+
+Es un punto de coherencia matemática más que de estilo. 
+
+---
+
+# Observaciones ya casi cerradas
+
+Estos puntos, en mi opinión, ya no requieren cambios mayores:
+
+### A. GPU
+
+Ahora sí está bien presentada: secundaria, limitada a muestreo, sin atribuirle el núcleo del rendimiento. Eso quedó mucho más serio. 
+
+### B. Complejidad subcuadrática
+
+Ahora está suficientemente prudente. Ya no la veo como un problema importante. 
+
+### C. “Única herramienta”
+
+La formulación “Hasta donde conocemos…” ya es bastante segura. 
+
+### D. Cobertura del benchmark
+
+No es exhaustiva, pero ya está reconocida como evidencia preliminar y no como validación universal. Eso está bien. 
+
+---
+
+# Lo que más me gusta de esta versión
+
+Lo más valioso ahora no es solo el contenido técnico, sino la **madurez del tono científico**. Esta versión:
+
+* no exagera,
+* no oculta límites,
+* distingue evidencia formal de evidencia empírica,
+* y contextualiza mejor lo que realmente demuestra.
+
+Eso es exactamente lo que suele hacer que un manuscrito pase de “prometedor pero frágil” a “discutible, pero serio”.
+
+---
+
+# Evaluación actual
+
+## Corrección argumentativa
+
+**8.5/10**
+
+## Solidez experimental visible
+
+**7.8/10**
+
+## Potencial de publicación
+
+**8/10**, con posibilidad de subir si el resto del manuscrito mantiene este nivel. 
+
+---
+
+# Ajustes prioritarios finales
+
+Yo cerraría esta sección con estos cambios mínimos:
+
+1. aclarar la relación entre tiempos integrados, profiling informal y tiempos por parche;
+2. reemplazar “negligible (<1 ms)” por una formulación menos tajante;
+3. fortalecer un poco la justificación de ISCAS’85;
+4. considerar mover “implicaciones prácticas” a Discusión;
+5. revisar consistencia formal de “teorema de unicidad” y del crecimiento del care-set.
+
+---
+

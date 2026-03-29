@@ -1,0 +1,41 @@
+======================================================================
+REPORTE DE ANÁLISIS ESTADÍSTICO — ASPA Benchmarks
+======================================================================
+
+Dataset: 720 observaciones, 24 circuitos, 5 categorías
+Corridas por circuito: 30
+Tasa de éxito global: 98.3%
+
+HALLAZGOS CLAVE:
+----------------------------------------
+1. Normalidad: 3/24 circuitos muestran distribución normal en t_total (Shapiro-Wilk, α=0.05)
+2. Escalabilidad: t ∝ n^1.0017 (IC95: ±0.2325), R²=0.7949
+3. Reproducibilidad: CV% mediana = 6.8%
+   15 circuitos con CV < 10% (excelente)
+4. Outliers: 16/24 circuitos con outliers (IQR)
+   Run 1 como outlier: 1 circuitos (efecto JIT)
+5. Rango temporal: 0.000980s — 22.90s
+
+ARCHIVOS GENERADOS:
+----------------------------------------
+  Tabla: tab_consolidated_results.tex
+  Tabla: tab_correlations.tex
+  Tabla: tab_effect_sizes.tex
+  Tabla: tab_kruskal_wallis.tex
+  Tabla: tab_memory.tex
+  Tabla: tab_normality.tex
+  Tabla: tab_outliers.tex
+  Tabla: tab_reproducibility.tex
+  Tabla: tab_scalability_regression.tex
+  Tabla: tab_time_decomposition.tex
+  Figura: fig_boxplot_all.pdf
+  Figura: fig_boxplot_by_category.pdf
+  Figura: fig_correlation_heatmap.pdf
+  Figura: fig_cv_by_circuit.pdf
+  Figura: fig_effect_sizes_heatmap.pdf
+  Figura: fig_memory_scaling.pdf
+  Figura: fig_qq_plots.pdf
+  Figura: fig_scalability_regression.pdf
+  Figura: fig_terms_vs_error.pdf
+  Figura: fig_time_decomposition.pdf
+  Figura: fig_violin_mult_large.pdf
