@@ -7,7 +7,7 @@ __pycache__/
 *.egg-info/
 
 # ==============================================================
-# LaTeX build artifacts
+# LaTeX build artifacts (NOT tracked)
 # ==============================================================
 *.aux
 *.bbl
@@ -25,6 +25,20 @@ __pycache__/
 *.nav
 *.snm
 *.vrb
+
+# Compiled PDFs (build output, not source)
+*.pdf
+
+# Exception: manuscript figures are tracked so the paper compiles
+# directly from the repo without running the Python analysis scripts.
+!redaccion/figuras/*.pdf
+!redaccion/autores/*.png
+!redaccion/autores/*.jpeg
+!redaccion/autores/*.jpg
+
+# IEEEtran class file — must be obtained from IEEE or TeX Live.
+# See: https://www.ctan.org/pkg/ieeetran
+IEEEtran.cls
 
 # ==============================================================
 # OS-specific
@@ -48,3 +62,10 @@ Thumbs.db
 *.jl.cov
 *.jl.mem
 Manifest.toml
+
+# ==============================================================
+# Temporary / scratch files
+# ==============================================================
+*.tmp
+*.tmp.*
+redaccion/observaciones*.txt

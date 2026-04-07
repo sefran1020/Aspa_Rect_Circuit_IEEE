@@ -1,133 +1,185 @@
 # ASPA: Algebraic Patch Synthesis for Automated Rectification of Arithmetic Circuits
 
-> **Status**: Preprint manuscript -- not yet submitted to a journal.
+> **Status**: Manuscript submitted to *IEEE Transactions on Computer-Aided Design
+> of Integrated Circuits and Systems* (TCAD). Formatted with `IEEEtran`.
+
+**Authors:**
+- Segundo Francisco Segura-Altamirano — Universidad Nacional Pedro Ruiz Gallo,
+  Lambayeque, Peru — ORCID: [0000-0002-0103-7222](https://orcid.org/0000-0002-0103-7222)
+- Diana Mercedes Castro-Cárdenas — Universidad Nacional Pedro Ruiz Gallo,
+  Lambayeque, Peru — ORCID: [0000-0001-8489-9671](https://orcid.org/0000-0001-8489-9671)
+
+---
 
 ## Overview
 
-ASPA is a framework that integrates algebraic verification with automatic synthesis of corrective patches for arithmetic circuits. Unlike existing tools that only determine whether a circuit is correct, ASPA additionally localizes the error and synthesizes a corrective Boolean function (patch) in algebraic normal form (ANF) over F_2.
+ASPA is a framework that integrates algebraic verification with automatic synthesis
+of corrective patches for arithmetic circuits. Unlike existing tools that only
+determine whether a circuit is correct, ASPA additionally localizes the error and
+synthesizes a corrective Boolean function (patch) in algebraic normal form (ANF)
+over **F₂**.
 
 The framework operates as a three-phase pipeline:
 
-1. **Algebraic modeling** -- translates the gate-level netlist into polynomial equations over F_2
-2. **Column-wise verification** -- decomposes the global verification into local subproblems per multiplier column using stratified sampling
-3. **Patch synthesis** -- interpolates corrective functions via Gaussian elimination over GF(2) or the Mobius transform
+1. **Algebraic modeling** — translates the gate-level netlist into polynomial
+   equations over F₂
+2. **Column-wise verification** — decomposes global verification into local
+   subproblems per multiplier column using stratified sampling
+3. **Patch synthesis** — interpolates corrective functions via Gaussian elimination
+   over GF(2) or the Möbius transform
 
 ### Key results
 
-- 24 circuits evaluated (integer multipliers 8x8 to 512x512, ISCAS'85/89, adders, GF(2^k) multipliers)
-- 98.3% rectification rate (708/720 runs), 100% on 23 of 24 circuits
+- 24 circuits evaluated (integer multipliers 8×8 to 512×512, ISCAS'85/89,
+  adders, GF(2^k) multipliers)
+- **98.3% rectification rate** (708/720 runs), 100% on 23 of 24 circuits
 - 30 independent runs per circuit with 95% confidence intervals
-- Fault model sensitivity: 100% success across 5 fault types on multipliers up to 128x128 (750 additional runs)
-- Linear-to-quadratic time scaling (R^2 = 0.997) up to 512x512 bits (search space 2^1024)
-- Extension to Galois fields GF(2^4) and GF(2^8) with exhaustive verification
+- **Fault model sensitivity**: 100% success across 5 fault types on multipliers
+  up to 128×128 (750 additional runs)
+- Linear-to-quadratic time scaling (R²=0.997) up to 512×512 bits (search space 2^1024)
+- Extension to Galois fields GF(2⁴) and GF(2⁸) with exhaustive verification
+
+---
 
 ## Repository structure
 
 ```
 ASPA/
-|
-|-- redaccion/                       Manuscript (LaTeX preprint)
-|   |-- main.tex                     Main compilable document
-|   |-- introduccion.tex             Section 1: Introduction
-|   |-- metodologia.tex              Section 2: Materials and Methods
-|   |-- resultados.tex               Section 3: Experimental Results
-|   |-- discusion.tex                Section 4: Discussion
-|   |-- figuras.tex                  TikZ/PGFPlots figure definitions
-|   +-- *.bib                        Bibliography databases
-|
-|-- implementacion/                  ASPA implementation and experiments
-|   |-- src/                         Core library
-|   |   |-- CircuitAlgebra.jl        Main ASPA algorithm, patch synthesis, GF(2) arithmetic
-|   |   +-- GF2kArithmetic.jl        Galois field GF(2^k) operations
-|   |
-|   |-- examples/                    Benchmarks, experiments, and demos
-|   |   |-- benchmark_*.jl           Statistical benchmarks (one per circuit category)
-|   |   |-- experiment_*.jl          Specific experiments (fault types, positions, c6288)
-|   |   +-- demo_*.jl               Introductory demos
-|   |
-|   |-- results_estadisticos/        Raw CSV data and generated LaTeX tables
-|   |-- analysis_output/             Generated figures (PDF) and summary tables
-|   |   |-- figures/                 Scalability, boxplots, regressions, etc.
-|   |   +-- tables/                  Consolidated, normality, outlier tables
-|   |
-|   |-- setup.jl                     Julia dependency installer
-|   +-- analysis_estadistico_completo.py   Statistical analysis and figure generation
-|
-|-- analisis/                        Literature review and knowledge base
-|   |-- base_conocimiento/           Structured knowledge from papers
-|   |-- analisis_articulos/          Per-article analysis notes
-|   +-- extracciones_profundas/      Deep extractions from key references
-|
-|-- LICENSE                          MIT (code) + CC-BY-4.0 (manuscript)
-+-- .gitignore
+│
+├── redaccion/                       Manuscript — IEEE TCAD format (IEEEtran)
+│   ├── main.tex                     Main compilable document (IEEEtran class)
+│   ├── referencias.bib              Bibliography (BibTeX / IEEEtran style)
+│   ├── figuras/                     Figures (PDF, generated by Python)
+│   │   ├── fig_scalability_regression.pdf
+│   │   └── ...
+│   └── autores/                     Author photos for IEEEbiography blocks
+│       ├── francisco.png
+│       └── dianaM.jpeg
+│
+├── implementacion/                  ASPA implementation and experiments
+│   ├── src/                         Core library
+│   │   ├── CircuitAlgebra.jl        Main ASPA algorithm, patch synthesis, GF(2) arithmetic
+│   │   └── GF2kArithmetic.jl        Galois field GF(2^k) operations
+│   │
+│   ├── examples/                    Benchmarks, experiments, and demos
+│   │   ├── benchmark_*.jl           Statistical benchmarks (one per circuit category)
+│   │   ├── experiment_*.jl          Specific experiments (fault types, positions, c6288)
+│   │   └── demo_*.jl               Introductory demos
+│   │
+│   ├── results_estadisticos/        Raw CSV data and generated LaTeX tables
+│   ├── analysis_output/             Generated figures (PDF) and summary tables
+│   │   ├── figures/                 Scalability, boxplots, regressions, etc.
+│   │   └── tables/                  Consolidated, normality, outlier tables
+│   │
+│   ├── setup.jl                     Julia dependency installer
+│   └── analysis_estadistico_completo.py   Statistical analysis and figure generation
+│
+├── analisis/                        Literature review and knowledge base
+│   ├── base_conocimiento/           Structured knowledge from papers
+│   ├── analisis_articulos/          Per-article analysis notes
+│   └── extracciones_profundas/      Deep extractions from key references
+│
+├── LICENSE                          MIT (code) + CC-BY-4.0 (manuscript)
+└── .gitignore
 ```
 
-## Traceability: code to paper
+> **Note on `IEEEtran.cls`:** This file is required to compile the manuscript
+> but is **not included** in the repository (it is redistributed by IEEE and
+> available in any standard TeX Live or MiKTeX installation). See
+> [CTAN: ieeetran](https://www.ctan.org/pkg/ieeetran).
 
-This section maps each result in the manuscript to the script and data that produced it, enabling full reproducibility and auditability.
+---
+
+## Compiling the manuscript
+
+### Prerequisites
+
+- A standard LaTeX distribution with the `IEEEtran` class:
+  - **TeX Live**: `IEEEtran` is included by default
+  - **MiKTeX**: install the `ieeetran` package via the MiKTeX console
+- LaTeX packages (all included in TeX Live / MiKTeX):
+  `amsmath`, `amssymb`, `amsthm`, `booktabs`, `graphicx`,
+  `tikz`, `pgfplots` (≥ 1.18), `algorithm`, `algorithmic`
+
+### Compilation
+
+```bash
+cd redaccion
+
+# Standard sequence
+pdflatex main.tex
+bibtex main
+pdflatex main.tex
+pdflatex main.tex
+```
+
+Or with `latexmk`:
+
+```bash
+latexmk -pdf main.tex
+```
+
+> **Important:** The manuscript uses `\bibliographystyle{IEEEtran}` and
+> `\bibliography{referencias}` (plain BibTeX, **not** biblatex/biber).
+> Use `bibtex`, not `biber`.
+
+---
+
+## Traceability: code to paper
 
 ### Tables
 
 | Paper table | Description | Script | Raw data |
 |---|---|---|---|
-| Table 1 (`tab:consolidated_results`) | Consolidated results, 24 circuits, n=30 runs | `examples/benchmark_estadistico.jl` | `results_estadisticos/stats_mult_*.csv` |
-| Table 2 (`tab:fault_comparison`) | Fault model sensitivity (5 types x 5 sizes) | `examples/experiment_fault_types.jl` | `results_estadisticos/experiment_fault_*.csv` |
-| Table 3 (`tab:comparison`) | Comparison with state-of-the-art tools | Manual (literature data) | -- |
+| Table 1 (`tab:consolidated_results`) | Consolidated results, 24 circuits, n=30 | `examples/benchmark_estadistico.jl` | `results_estadisticos/stats_mult_*.csv` |
+| Table 2 (`tab:fault_comparison`) | Fault sensitivity (5 types × 5 sizes) | `examples/experiment_fault_types.jl` | `results_estadisticos/experiment_fault_*.csv` |
+| Table 3 (`tab:comparison`) | Comparison with state-of-the-art tools | Manual (literature data) | — |
 
 ### Figures
 
 | Paper figure | Description | Generated by | Output |
 |---|---|---|---|
-| Figure 1 (`fig:arquitectura`) | ASPA pipeline architecture | `redaccion/figuras.tex` (TikZ) | Compiled with LaTeX |
-| Figure 2 (`fig:scalability`) | Scalability regression (8x8 to 512x512) | `analysis_estadistico_completo.py` | `analysis_output/figures/fig_scalability_regression.pdf` |
+| Figure 1 (`fig:arquitectura`) | ASPA pipeline (TikZ, inline in `main.tex`) | LaTeX | Compiled with manuscript |
+| Figure 2 (`fig:scalability`) | Scalability regression (8×8 to 512×512) | `analysis_estadistico_completo.py` | `redaccion/figuras/fig_scalability_regression.pdf` |
 
-### Experimental scripts (all in `implementacion/examples/`)
+### Experimental scripts (`implementacion/examples/`)
 
 | Script | Paper section | What it produces |
 |---|---|---|
-| `benchmark_mult.jl` | Sec. 3.3 Multiplier Results | Time, ANF terms, error rates per column for 13 multiplier sizes |
-| `benchmark_iscas89.jl` | Sec. 3.5 ISCAS Results | c6288, c499, c880, c1355, c1908 benchmarks |
-| `benchmark_iscas85.jl` | Sec. 3.5 ISCAS Results | c17, c432 benchmarks |
-| `benchmark_adder.jl` | Sec. 3.6 Adders and GF | 8-bit and 12-bit adder benchmarks |
-| `benchmark_gf.jl` | Sec. 3.6 Adders and GF | GF(2^4) and GF(2^8) multiplier benchmarks |
-| `experiment_fault_types.jl` | Sec. 3.3.5 Fault Sensitivity | SA0, SA1, OR, XOR, NAND on 5 multiplier sizes (150 runs each) |
-| `experiment_random_position.jl` | Sec. 3.3.4 Position Independence | 5 fault positions on 32x32 multiplier (150 runs total) |
-| `experiment_c6288_samples.jl` | Sec. 3.5 c6288 Analysis | Effect of sample size: 50k, 100k, 200k vectors/column |
-| `benchmark_estadistico.jl` | All of Sec. 3 | Master script: 30 runs/circuit, CI, CV, Shapiro-Wilk tests |
-| `benchmark_common.jl` | -- | Shared utilities: argument parsing, CSV export, statistics |
+| `benchmark_mult.jl` | §III-C Multiplier Results | Time, ANF terms, error rates for 13 multiplier sizes |
+| `benchmark_iscas89.jl` | §III-E ISCAS Results | c6288, c499, c880, c1355, c1908 benchmarks |
+| `benchmark_iscas85.jl` | §III-E ISCAS Results | c17, c432 benchmarks |
+| `benchmark_adder.jl` | §III-F Adders and GF | 8-bit and 12-bit adder benchmarks |
+| `benchmark_gf.jl` | §III-F Adders and GF | GF(2⁴) and GF(2⁸) multiplier benchmarks |
+| `experiment_fault_types.jl` | §III-C-5 Fault Sensitivity | SA0, SA1, OR, XOR, NAND on 5 multiplier sizes |
+| `experiment_random_position.jl` | §III-C-4 Position Independence | 5 fault positions on 32×32 (150 runs) |
+| `experiment_c6288_samples.jl` | §III-E c6288 Analysis | Sample size effect: 50k, 100k, 200k vectors/column |
+| `benchmark_estadistico.jl` | All of §III | Master script: 30 runs/circuit, CI, CV, Shapiro-Wilk |
+| `benchmark_common.jl` | — | Shared utilities: argument parsing, CSV export, statistics |
 
-### Core algorithms (in `implementacion/src/`)
+### Core algorithms (`implementacion/src/`)
 
 | Algorithm | File | Function | Paper section |
 |---|---|---|---|
-| ASPA main pipeline | `CircuitAlgebra.jl` | `ASPA()` | Sec. 2.1 Framework Architecture |
-| Gate-to-polynomial mapping | `CircuitAlgebra.jl` | `gate_polynomial()` | Sec. 2.2 Algebraic Circuit Modeling |
-| Care-set computation | `CircuitAlgebra.jl` | `compute_care_set()` | Sec. 2.4.1 Care-Set and Formulation |
-| Patch synthesis (partial care-set) | `CircuitAlgebra.jl` | `synthesize_patch_gf2()` | Sec. 2.4.2 Construction via Linear System |
-| Mobius transform (complete care-set) | `CircuitAlgebra.jl` | `synthesize_anf_moebius()` | Sec. 2.4.2 Mobius transform path |
-| GF(2) Gaussian elimination | `CircuitAlgebra.jl` | `solve_gf2_system()` | Sec. 2.4.2 BitMatrix implementation |
-| GF(2^k) field arithmetic | `GF2kArithmetic.jl` | Full module | Sec. 2.5 Extension to Galois Fields |
-| Column-wise verification | `examples/benchmark_mult.jl` | `benchmark_single_run()` | Sec. 2.3 Column-Wise Verification |
-| Columnar patch interpolation | `examples/benchmark_mult.jl` | `synthesize_patch_columnar()` | Sec. 2.4 Patch Synthesis |
+| ASPA main pipeline | `CircuitAlgebra.jl` | `ASPA()` | §II-A Framework Architecture |
+| Gate-to-polynomial mapping | `CircuitAlgebra.jl` | `gate_polynomial()` | §II-B Algebraic Circuit Modeling |
+| Care-set computation | `CircuitAlgebra.jl` | `compute_care_set()` | §II-D-1 Care-Set and Formulation |
+| Patch synthesis (partial) | `CircuitAlgebra.jl` | `synthesize_patch_gf2()` | §II-D-2 Linear System |
+| Möbius transform (complete) | `CircuitAlgebra.jl` | `synthesize_anf_moebius()` | §II-D-2 Möbius transform |
+| GF(2) Gaussian elimination | `CircuitAlgebra.jl` | `solve_gf2_system()` | §II-D-2 BitMatrix implementation |
+| GF(2^k) field arithmetic | `GF2kArithmetic.jl` | Full module | §II-E Extension to Galois Fields |
 
 ### Statistical analysis pipeline
 
 | Step | Tool | Input | Output |
 |---|---|---|---|
 | 1. Run benchmarks | Julia (`benchmark_estadistico.jl`) | Circuit definitions | `results_estadisticos/raw_*.csv`, `stats_*.csv` |
-| 2. Analyze statistics | Python (`analysis_estadistico_completo.py`) | CSV files from step 1 | `analysis_output/figures/*.pdf`, `analysis_output/tables/*.tex` |
-| 3. Integrate into paper | LaTeX (`resultados.tex`) | Generated tables and figures | Compiled manuscript |
+| 2. Analyze statistics | Python (`analysis_estadistico_completo.py`) | CSV files from step 1 | `redaccion/figuras/*.pdf`, table fragments |
+| 3. Compile manuscript | LaTeX (`main.tex`) | Figures and `referencias.bib` | `main.pdf` |
+
+---
 
 ## Reproducing the results
-
-### Prerequisites
-
-- **Julia** >= 1.6 (tested with 1.12.4)
-- Julia packages: `Combinatorics`, `DataStructures` (installed via `setup.jl`)
-- Optional: `Oscar.jl`, `Nemo.jl` (for Grobner basis post-verification)
-- Optional: `CUDA.jl` (for GPU-accelerated vector generation)
-- **Python** >= 3.10 (for statistical analysis and figure generation only)
-- Python packages: `numpy`, `scipy`, `matplotlib`, `pandas`
 
 ### Setup
 
@@ -136,7 +188,7 @@ This section maps each result in the manuscript to the script and data that prod
 cd implementacion
 julia setup.jl
 
-# Python dependencies (for statistical analysis only)
+# Python dependencies (statistical analysis and figure generation only)
 pip install numpy scipy matplotlib pandas
 ```
 
@@ -153,29 +205,15 @@ julia benchmark_estadistico.jl
 
 # Individual experiments
 julia experiment_fault_types.jl       # Table 2: Fault model sensitivity
-julia experiment_random_position.jl   # Sec. 3.3.4: Position independence
-julia experiment_c6288_samples.jl     # Sec. 3.5: c6288 sample size analysis
+julia experiment_random_position.jl   # §III-C-4: Position independence
+julia experiment_c6288_samples.jl     # §III-E: c6288 sample size analysis
 
-# Statistical analysis and figure generation (Figure 2, supplementary tables)
+# Statistical analysis and figure generation
 cd ..
 python analysis_estadistico_completo.py
 ```
 
-### Compiling the manuscript
-
-```bash
-cd redaccion
-
-# The bibliography file is referenced as 'referencias.bib' in main.tex.
-# Create a symlink or rename to match:
-ln -s AlgConreferencias.bib referencias.bib
-
-latexmk -pdf main.tex
-# or manually:
-pdflatex main.tex && biber main && pdflatex main.tex && pdflatex main.tex
-```
-
-Requires: `pdflatex`, `biber`, and LaTeX packages `tikz`, `pgfplots` (>= 1.18), `booktabs`, `biblatex` (IEEE style).
+---
 
 ## Experimental environment
 
@@ -185,47 +223,59 @@ Results reported in the manuscript were obtained on:
 - Ubuntu 22.04 (WSL2)
 - Julia 1.12.4
 - Fixed random seed (`Random.seed!(42)`) for sampling reproducibility
-- 30 independent runs per circuit with forced garbage collection (`GC.gc(true)`) and memory release between runs
+- 30 independent runs per circuit with forced garbage collection
+  (`GC.gc(true)`) and memory release between runs
 - Warm-up run discarded before each measurement series
+
+---
 
 ## Data included in this repository
 
-The `results_estadisticos/` directory contains the raw experimental data (CSV) and generated LaTeX tables used in the manuscript. These files allow:
+The `implementacion/results_estadisticos/` directory contains raw experimental
+data (CSV) and generated LaTeX table fragments. These files allow:
 
-- **Verification** of all reported numbers (means, CIs, CVs) against the raw measurements
+- **Verification** of all reported numbers (means, CIs, CVs) against raw measurements
 - **Re-generation** of all tables and figures without re-running the experiments
 - **Extension** of the analysis with additional statistical tests
 
 Key files:
-- `stats_mult_*.csv` -- per-circuit summary statistics (mean, CI, CV, median, IQR)
-- `raw_mult_*.csv` -- individual run measurements (30 rows per circuit)
-- `experiment_fault_*.csv` -- fault sensitivity raw data
-- `table_*.tex` -- generated LaTeX table fragments
+
+| File pattern | Contents |
+|---|---|
+| `stats_mult_*.csv` | Per-circuit summary statistics (mean, CI, CV, median, IQR) |
+| `raw_mult_*.csv` | Individual run measurements (30 rows per circuit) |
+| `experiment_fault_*.csv` | Fault sensitivity raw data |
+| `table_*.tex` | Generated LaTeX table fragments |
+
+---
 
 ## Citation
 
-This manuscript is a preprint. If you use ASPA or reference this work, please cite:
-
-```
-ASPA: Algebraic Patch Synthesis for Automated Rectification of Arithmetic Circuits.
-Preprint, 2026.
-```
+> Segura-Altamirano, S. F., & Castro-Cárdenas, D. M. (2026).
+> *ASPA: Algebraic Patch Synthesis for Automated Rectification of Arithmetic
+> Circuits*. Submitted to IEEE Transactions on Computer-Aided Design of
+> Integrated Circuits and Systems (TCAD).
 
 BibTeX (to be updated upon publication):
 
 ```bibtex
-@unpublished{aspa2026,
+@article{segura2026aspa,
   title   = {{ASPA}: Algebraic Patch Synthesis for Automated Rectification
              of Arithmetic Circuits},
-  author  = {},
+  author  = {Segura-Altamirano, Segundo Francisco and
+             Castro-C{\'a}rdenas, Diana Mercedes},
+  journal = {IEEE Transactions on Computer-Aided Design of Integrated
+             Circuits and Systems},
   year    = {2026},
-  note    = {Preprint}
+  note    = {Submitted}
 }
 ```
 
+---
+
 ## License
 
-- **Code** (Julia/Python implementations): MIT License
-- **Manuscript** (LaTeX source, figures, bibliography): CC-BY-4.0
+- **Code** (Julia/Python implementations): [MIT License](LICENSE)
+- **Manuscript** (LaTeX source, figures, bibliography): [CC-BY-4.0](LICENSE)
 
 See [LICENSE](LICENSE) for details.

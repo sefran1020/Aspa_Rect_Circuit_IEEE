@@ -1,98 +1,1135 @@
-\documentclass[11pt,a4paper]{article}
+% ============================================================
+% IEEE Transactions on Computer-Aided Design of Integrated
+% Circuits and Systems (TCAD) — Submission
+% IEEEtran class, two-column journal format
+% ============================================================
+\documentclass[lettersize,journal]{IEEEtran}
 
-% ============================================================
-% Basic packages
-% ============================================================
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage[english]{babel}
-\usepackage{lmodern}
-
-% ============================================================
-% Geometry and formatting
-% ============================================================
-\usepackage[margin=2.5cm]{geometry}
-\usepackage{setspace}
-\onehalfspacing
-
-% ============================================================
-% Mathematics
-% ============================================================
-\usepackage{amsmath,amssymb,amsthm}
-\newtheorem{theorem}{Theorem}[section]
-
-% ============================================================
-% Tables
-% ============================================================
-\usepackage{booktabs}
+% ---- Standard IEEE packages ----
+\usepackage{amsmath,amsfonts,amssymb}
+\usepackage{amsthm}
+\usepackage{algorithmic}
+\usepackage{algorithm}
 \usepackage{array}
-\usepackage{multirow}
-
-% ============================================================
-% Figures
-% ============================================================
+\usepackage[caption=false,font=normalsize,labelfont=sf,textfont=sf]{subfig}
+\usepackage{textcomp}
+\usepackage{stfloats}
+\usepackage{url}
+\usepackage{verbatim}
 \usepackage{graphicx}
-\usepackage{float}
-\input{figuras}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{cite}
+
+% ---- TikZ / PGFPlots for inline figures ----
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\pgfplotsset{
+    every axis/.append style={
+        font=\small,
+        tick label style={font=\footnotesize},
+        label style={font=\small},
+        legend style={font=\footnotesize}
+    }
+}
+
+% ---- Custom colors ----
+\definecolor{aspaBlue}{RGB}{31, 119, 180}
+\definecolor{aspaOrange}{RGB}{255, 127, 14}
+\definecolor{aspaGreen}{RGB}{44, 160, 44}
+\definecolor{aspaRed}{RGB}{214, 39, 40}
+
+% ---- Theorem environment ----
+\newtheorem{theorem}{Theorem}
+
+% ---- Hyphenation hints ----
+\hyphenation{op-tical net-works semi-conduc-tor IEEE-Xplore}
 
 % ============================================================
-% References
+% Inline figure commands
+% (These produce the same figures as figuras.tex but are
+%  defined here to keep the submission self-contained.)
 % ============================================================
-\usepackage[
-    backend=biber,
-    style=ieee,
-    sorting=nyt
-]{biblatex}
-\addbibresource{referencias.bib}
 
-% ============================================================
-% Hyperlinks
-% ============================================================
-\usepackage[hidelinks]{hyperref}
+\newcommand{\figArquitectura}{%
+\begin{tikzpicture}[
+    node distance=1.5cm,
+    box/.style={rectangle, draw, rounded corners,
+                minimum width=2.5cm, minimum height=0.8cm,
+                align=center, font=\small},
+    arrow/.style={->, thick, >=stealth}
+]
+    \node[box, fill=blue!10] (input)  {Buggy\\Circuit};
+    \node[box, fill=blue!10, right of=input, xshift=1.5cm] (spec)  {Specification};
+    \node[box, fill=green!10, below of=input,  yshift=-0.5cm] (ideal)   {Ideal\\Construction $I_C$};
+    \node[box, fill=green!10, below of=spec,   yshift=-0.5cm] (groebner){Specification\\Polynomial};
+    \node[box, fill=orange!10, below of=ideal,  yshift=-0.5cm] (columnar){Column-Wise\\Verification};
+    \node[box, fill=orange!10, below of=groebner, yshift=-0.5cm] (care){Care-Set\\Computation};
+    \node[box, fill=red!10, below of=columnar, xshift=1.75cm, yshift=-0.5cm] (patch){Patch\\Synthesis};
+    \node[box, fill=purple!10, below of=patch, yshift=-0.5cm] (output){Rectified\\Circuit};
+    \draw[arrow] (input)    -- (ideal);
+    \draw[arrow] (spec)     -- (groebner);
+    \draw[arrow] (ideal)    -- (columnar);
+    \draw[arrow] (groebner) -- (care);
+    \draw[arrow] (columnar) -- (patch);
+    \draw[arrow] (care)     -- (patch);
+    \draw[arrow] (patch)    -- (output);
+\end{tikzpicture}%
+}
 
-% ============================================================
-% Caption configuration
-% ============================================================
-\usepackage[font=small,labelfont=bf]{caption}
-
-% ============================================================
-% Metadata
-% ============================================================
-\title{ASPA: Algebraic Patch Synthesis for Automated Rectification of Arithmetic Circuits}
-\author{}
-\date{}
-
-% ============================================================
-% Document
 % ============================================================
 \begin{document}
+% ============================================================
+
+\title{ASPA: Algebraic Patch Synthesis for Automated Rectification of Arithmetic Circuits}
+
+\author{Segundo~Francisco~Segura-Altamirano~and~Diana~Mercedes~Castro-C\'{a}rdenas%
+\thanks{Manuscript received \today.}%
+\thanks{S.~F.~Segura-Altamirano and D.~M.~Castro-C\'{a}rdenas are
+        with the Universidad Nacional Pedro Ruiz Gallo, Lambayeque, Peru
+        (e-mail: sseguraal@unprg.edu.pe; dcastroc@unprg.edu.pe).}%
+\thanks{S.~F.~Segura-Altamirano: ORCID 0000-0002-0103-7222.
+        D.~M.~Castro-C\'{a}rdenas: ORCID 0000-0001-8489-9671.}%
+}
+
+% Running headers
+\markboth{IEEE Transactions on Computer-Aided Design of
+          Integrated Circuits and Systems}%
+{Segura-Altamirano \MakeLowercase{\textit{and}} Castro-C\'{a}rdenas:
+ASPA: Algebraic Patch Synthesis for Automated Rectification
+of Arithmetic Circuits}
+
+\IEEEpubid{0000--0000/00\$00.00~\copyright~2025 IEEE}
 
 \maketitle
 
+% ============================================================
 \begin{abstract}
-Existing tools for formal verification of arithmetic circuits determine whether a design meets its specification, but do not provide corrections when verification fails. This paper presents ASPA (\textit{Algebraic Synthesis of Patches for Arithmetic circuits}), a framework that integrates verification with automatic synthesis of corrective patches. ASPA employs column-wise verification with stratified sampling to detect and localize errors in multipliers, and algebraic interpolation over $\mathbb{F}_2$ to synthesize corrective functions in algebraic normal form (ANF). Two complementary synthesis algorithms are used: Gaussian elimination over binary matrices for partial care-sets, and the M\"{o}bius transform for complete care-sets in $O(n \cdot 2^n)$. The framework extends to Galois field multipliers GF$(2^k)$ with exhaustive verification, using the AES irreducible polynomial for GF$(2^8)$. Experimental evaluation on 24 circuits---including integer multipliers up to $512 \times 512$ bits, ISCAS'85/89 benchmarks, adders, and Galois field multipliers---with 30 independent runs per circuit yields a rectification rate of 98.3\% (708/720 runs) with a median coefficient of variation of 6.8\%. Regression analysis over 13 multiplier sizes indicates linear-to-quadratic time growth ($R^2 = 0.997$), with memory scaling linearly at 0.66 MB per input bit. A fault model sensitivity experiment across five fault types (stuck-at-0, stuck-at-1, and three gate substitutions) on multipliers up to $128 \times 128$ bits achieves 100\% success over 750 additional runs. The verification is based on sampling rather than algebraic proof, which limits formal completeness guarantees. To our knowledge, no existing tool integrates algebraic verification with automatic synthesis of corrective patches in algebraic normal form over $\mathbb{F}_2$ within a single automated pipeline, although related work by Mahzoon et al. combines SCA and SAT for verification, localization, and correction through a different formulation.
+% 100–250 words (TCAD requirement)
+Existing tools for formal verification of arithmetic circuits
+determine whether a design meets its specification, but do not
+provide corrections when verification fails. This paper presents
+ASPA (\textit{Algebraic Synthesis of Patches for Arithmetic
+circuits}), a framework that integrates verification with
+automatic synthesis of corrective patches. ASPA employs
+column-wise verification with stratified sampling to detect and
+localize errors in multipliers, and algebraic interpolation over
+$\mathbb{F}_2$ to synthesize corrective functions in algebraic
+normal form (ANF). Two complementary synthesis algorithms are
+used: Gaussian elimination over binary matrices for partial
+care-sets, and the M\"{o}bius transform for complete care-sets
+in $O(n \cdot 2^n)$. The framework extends to Galois field
+multipliers GF$(2^k)$ with exhaustive verification, using the
+AES irreducible polynomial for GF$(2^8)$. Experimental
+evaluation on 24 circuits---including integer multipliers up to
+$512 \times 512$ bits, ISCAS'85/89 benchmarks, adders, and
+Galois field multipliers---with 30 independent runs per circuit
+yields a rectification rate of 98.3\% (708/720 runs) with a
+median coefficient of variation of 6.8\%. Regression analysis
+over 13 multiplier sizes indicates linear-to-quadratic time
+growth ($R^2 = 0.997$), with memory scaling linearly at 0.66~MB
+per input bit. A fault model sensitivity experiment across five
+fault types on multipliers up to $128 \times 128$ bits achieves
+100\% success over 750 additional runs. To our knowledge, no
+existing tool integrates algebraic verification with automatic
+synthesis of corrective patches in algebraic normal form over
+$\mathbb{F}_2$ within a single automated pipeline.
 \end{abstract}
 
-Keywords: Arithmetic circuit verification, automatic rectification, algebraic interpolation, patch synthesis, algebraic normal form, Galois field arithmetic, column-wise verification
+\begin{IEEEkeywords}
+Arithmetic circuit verification, automatic rectification,
+algebraic interpolation, patch synthesis, algebraic normal form,
+Galois field arithmetic, column-wise verification, formal
+methods.
+\end{IEEEkeywords}
 
+% ============================================================
+\section{Introduction}
+\label{sec:introduccion}
+% ============================================================
 
-\input{introduccion}
-\input{metodologia}
-\input{resultados}
-\input{discusion}
+\IEEEPARstart{A}{rithmetic} circuits are fundamental components
+in modern digital systems, from general-purpose processors to
+specialized accelerators for artificial intelligence and
+cryptography \cite{kaufmann_improving_2023}. Multipliers, in
+particular, represent critical units whose functional correctness
+is essential for the computational integrity of the entire
+system. Errors in these components can propagate through the
+entire processing chain, with potentially serious consequences
+in mission-critical applications. The Intel Pentium FDIV bug
+(1994) resulted in an estimated cost of \$475 million
+\cite{khan_formal_2020}. Subsequent incidents in AMD Ryzen
+processors have confirmed that exhaustive simulation is
+insufficient to guarantee the absence of defects in arithmetic
+units.
 
-\section{Conclusions}
+The growing complexity of modern designs exacerbates this
+problem fundamentally. A $64 \times 64$-bit multiplier has
+$2^{128}$ input combinations; a $512 \times 512$-bit multiplier
+raises this to $2^{1024}$, exceeding any capacity for exhaustive
+simulation \cite{kaufmann_incremental_2020}. Kumar et al.\
+\cite{kumar_comparative_2026} provide a comparative analysis of
+the three main families of formal techniques---Boolean
+satisfiability (SAT), binary decision diagrams (BDD), and
+symbolic computer algebra (SCA)---and conclude that verification
+of complex designs with post-synthesis optimizations remains an
+open problem. Mahzoon and Drechsler \cite{mahzoon_polynomial_2024}
+have shown that formal verification with polynomial complexity is
+possible for certain families of arithmetic circuits.
 
-This paper has presented ASPA, a framework that integrates algebraic verification with automatic patch synthesis for arithmetic circuits. The approach relies on three technical elements: column-wise verification with stratified sampling, algebraic interpolation over $\mathbb{F}_2$ for patch synthesis in ANF, and extension to Galois fields via the M\"{o}bius transform.
+Algebraic verification has emerged as one of the most effective
+techniques for large-scale multipliers. The approach models the
+circuit as a system of polynomial equations over finite fields
+and employs Gr\"{o}bner bases to verify that the specification
+belongs to the ideal generated by the circuit equations
+\cite{kaufmann_incremental_2020}. AMulet2, developed by Kaufmann
+and Biere \cite{kaufmann_improving_2023}, represents the state of
+the art: it combines polynomial rewriting with SAT solvers to
+verify multipliers up to $128 \times 128$ bits in seconds with
+formal completeness. Kaufmann \cite{kaufmann_incremental_2020}
+further introduced an incremental column-wise verification
+algorithm that reduces complexity by exploiting the regularity of
+array multipliers. RevSCA \cite{mahzoon_revsca_2019} employs
+reverse engineering to verify multipliers with up to 1024 output
+bits. For Galois field circuits, Lv et al.\ \cite{lv_efficient_2012}
+developed Gr\"{o}bner reduction techniques for GF$(2^k)$
+multipliers, while Su et al.\ \cite{su_computer_2018} proposed a
+forward reduction method for simultaneous verification,
+detection, and localization.
 
-The experimental evaluation on 24 circuits with 30 independent runs per circuit indicates that the approach is viable for array multipliers up to $512 \times 512$ bits, with execution times on the order of seconds and memory usage compatible with conventional workstations. The instrumented time decomposition revealed that in multipliers, column-wise verification constitutes the bottleneck (over 97\% of execution time), whereas in Galois fields the synthesis phase dominates (94.5\% for GF$(2^8)$). This observation directs future optimizations toward the dominant phase of each circuit category.
+However, these tools share a common limitation: they determine
+whether a circuit is correct, but when verification fails the
+designer must locate and correct the error manually. This
+debugging process is a recognized bottleneck in the design flow
+\cite{aghapour_sabbagh_automatic_2024}. Dasari and Ciesielski
+\cite{dasari_combining_2024} note that existing debugging
+techniques handle only simple error types without automatically
+synthesizing corrections. Mahzoon et al.\
+\cite{mahzoon_combining_2018} proposed a complete flow of
+verification, localization, and correction based on SCA and SAT,
+although their method depends on detecting half-adders in the
+netlist and does not generate patches in directly implementable
+form.
 
-The fault model sensitivity experiment, evaluating five fault types (stuck-at-0, stuck-at-1, and three gate substitution models) on multipliers up to $128 \times 128$ bits with 100\% success across 750 runs, demonstrates that the approach generalizes beyond a single fault model. The results also expose limitations. Sampling-based verification does not provide formal completeness guarantees, which distinguishes it from Gr\"{o}bner basis methods such as AMulet2. The 83.3\% success rate on circuit c6288 indicates sensitivity to dense and irregular topologies. The restriction to array multipliers and single faults limits generalization to industrial flows where optimized architectures and complex fault scenarios are the norm.
+Recent work has explored automatic rectification as an extension
+of verification. Gupta et al.\ \cite{gupta_rectification_2019}
+proposed Craig interpolants over finite fields to synthesize
+corrective functions via elimination ideals with Gr\"{o}bner
+bases. Aghapour Sabbagh and Alizadeh
+\cite{aghapour_sabbagh_automatic_2024} developed a Gr\"{o}bner
+basis modification technique for correcting multiple errors
+simultaneously with performance improvements of 45--52$\times$
+over prior techniques. Sampathkumar et al.\
+\cite{sampathkumar_algebraic_2025} presented algebraic partial
+synthesis over $\mathbb{Q}$, demonstrating effectiveness in
+scenarios where SAT-based and interpolation techniques are
+intractable. To our knowledge, no existing tool integrates the
+three phases in a unified pipeline producing patches in algebraic
+normal form over $\mathbb{F}_2$.
 
-These limitations define the most immediate directions for future work: combining sampling with formal algebraic verification to achieve both efficiency and complete guarantees; extending to non-regular architectures (Wallace, Booth); and evaluating over a broader spectrum of fault scenarios including multiple simultaneous faults and wiring errors. Investigation of the c6288 case, where the success rate was the lowest in the set, could clarify whether this reflects an intrinsic limitation of the column-wise technique or an effect of sample size.
+This paper presents ASPA (\textit{Algebraic Synthesis of Patches
+for Arithmetic circuits}), a framework that integrates algebraic
+verification with automatic patch synthesis. The contributions
+are as follows:
+\begin{enumerate}
+\item A unified pipeline automating the complete cycle of
+      verification, error localization, and synthesis of
+      corrective patches in ANF.
+\item A column-wise verification technique decomposing the global
+      problem into local subproblems; regression analysis over 13
+      multiplier sizes places time growth between linear and
+      quadratic ($R^2 = 0.997$).
+\item Two complementary patch synthesis algorithms over
+      $\mathbb{F}_2$: Gaussian elimination over binary matrices
+      for partial care-sets, and the M\"{o}bius transform for
+      complete care-sets in $O(n \cdot 2^n)$.
+\item Extension to Galois fields GF$(2^k)$ with $k \in \{4, 8\}$,
+      enabling rectification of AES-relevant multipliers.
+\item An experimental protocol on 24 circuits with 30
+      independent runs per circuit, 95\% confidence intervals,
+      coefficients of variation, normality tests, and
+      instrumented time decomposition by phase.
+\end{enumerate}
 
-In its current state, ASPA offers a capability---automatic synthesis of corrective patches---that is not integrated in existing algebraic verification tools. The practical value of this capability lies in reducing manual intervention during arithmetic circuit debugging, both in error localization and in the generation of a candidate correction.
+ASPA's verification is based on column-wise sampling, which
+enables processing larger circuits at the cost of not providing
+formal completeness guarantees offered by Gr\"{o}bner basis
+methods. This trade-off is analyzed in the experimental results
+and discussed as a limitation of the approach.
 
-\printbibliography
+The remainder of this paper is organized as follows.
+Section~\ref{sec:metodologia} describes the algebraic
+foundations, column-wise verification, and patch synthesis
+algorithms. Section~\ref{sec:resultados} presents the
+experimental results on 24 circuits.
+Section~\ref{sec:discusion} discusses implications, limitations,
+and directions for future work. Section~\ref{sec:conclusion}
+concludes the paper.
+
+% ============================================================
+\section{Materials and Methods}
+\label{sec:metodologia}
+% ============================================================
+
+This section describes the theoretical foundations and
+architecture of ASPA. The processing pipeline is presented,
+followed by details of each phase: algebraic modeling,
+column-wise verification, patch synthesis, and extension to
+Galois fields.
+
+\subsection{Framework Architecture}
+
+ASPA operates as a three-phase pipeline that transforms a faulty
+circuit into a rectified circuit (Fig.~\ref{fig:arquitectura}).
+The input is a gate-level netlist and a functional specification
+expressed as a polynomial over the corresponding finite field.
+
+\begin{figure}[!t]
+\centering
+\figArquitectura
+\caption{Architecture of the ASPA framework. The pipeline
+processes the circuit in three phases: algebraic modeling,
+column-wise verification with error detection, and patch
+synthesis via interpolation over $\mathbb{F}_2$.}
+\label{fig:arquitectura}
+\end{figure}
+
+The first phase constructs the algebraic model of the circuit
+by translating each gate to its polynomial equivalent over
+$\mathbb{F}_2$. The second phase performs column-wise
+verification by sampling the input space and detecting
+discrepancies between circuit behavior and specification. The
+third phase synthesizes corrective patches for each affected
+column via algebraic interpolation, generating Boolean functions
+in ANF. Unlike flows that separate verification and debugging
+into independent stages \cite{farahmandi_automated_2017}, ASPA
+integrates the three phases so that care-sets generated during
+verification pass directly to synthesis without manual
+intervention.
+
+\subsection{Algebraic Circuit Modeling}
+
+The algebraic modeling translates the netlist into a system of
+polynomial equations over $\mathbb{F}_2 = \{0, 1\}$.
+Each Boolean variable $x$ satisfies $x^2 = x$, incorporated via
+the field ideal:
+\begin{equation}
+I_{\text{field}} = \langle x_1^2 - x_1, x_2^2 - x_2,
+\ldots, x_n^2 - x_n \rangle.
+\end{equation}
+
+Logic gates are translated into polynomials over $\mathbb{F}_2$
+\cite{kaufmann_incremental_2020}:
+\begin{align}
+\text{AND}(a, b)  &\rightarrow c - a \cdot b = 0 \\
+\text{XOR}(a, b)  &\rightarrow c - a - b + 2ab = 0 \\
+\text{NOT}(a)     &\rightarrow c - 1 + a = 0 \\
+\text{OR}(a, b)   &\rightarrow c - a - b + a \cdot b = 0
+\end{align}
+where $c$ is the gate output and $a, b$ its inputs. Over
+$\mathbb{F}_2$, XOR is addition modulo~2, simplifying to
+$c = a + b$.
+
+The complete circuit is represented by the ideal
+\begin{equation}
+J_C = \langle p_1, p_2, \ldots, p_m \rangle + I_{\text{field}}.
+\end{equation}
+
+The specification of an $n \times n$-bit multiplier is
+\begin{equation}
+S(\mathbf{a}, \mathbf{b}, \mathbf{s}) =
+\sum_{i=0}^{2n-1} 2^i s_i -
+\left(\sum_{j=0}^{n-1} 2^j a_j\right)
+\cdot
+\left(\sum_{k=0}^{n-1} 2^k b_k\right).
+\end{equation}
+
+The circuit is functionally correct if and only if
+$S \in \sqrt{J_C}$ \cite{kaufmann_incremental_2020}. ASPA does
+not compute the radical directly; instead it employs column-wise
+verification to detect discrepancies without computing
+Gr\"{o}bner bases over the entire circuit.
+
+\subsection{Column-Wise Verification}
+
+Column-wise verification exploits the structure of array
+multipliers to decompose the global problem into local
+subproblems. In an $n \times n$-bit multiplier, partial products
+are organized into $2n - 1$ columns, where column $k$ contains
+the products $a_i \cdot b_j$ with $i + j = k$.
+
+For each column, ASPA generates test vectors via random sampling
+over the primary input space (default: 30,000 vectors per
+column). For each vector $(\mathbf{a}, \mathbf{b})$, the circuit
+is simulated to obtain $\mathbf{s}_{\text{circ}}$, the
+specification is evaluated to obtain $\mathbf{s}_{\text{spec}}$,
+and a bit-by-bit comparison identifies discrepant columns. The
+per-column error rate $\epsilon_k$ is the fraction of vectors
+where $s_k^{\text{circ}} \neq s_k^{\text{spec}}$.
+
+An error in column $k$ manifests in multiple columns due to carry
+propagation. The error rate decreases toward higher-weight
+columns: column $k+1$ typically has
+$\epsilon_{k+1} \approx \epsilon_k / 2$ under an independence
+assumption. This attenuation allows inferring the error's source
+column as the one with the highest error rate.
+
+The complexity of column-wise verification is $O(n \cdot m)$
+where $n$ is the number of columns and $m$ the sample size. For
+fixed $m = 30{,}000$, the complexity is linear in the number of
+multiplier bits, confirmed empirically for multipliers up to
+$512 \times 512$ bits (Section~\ref{sec:escalabilidad}). This
+contrasts with the $O(n^3)$ or higher complexity of Gr\"{o}bner
+basis computation over the entire circuit, at the cost of not
+providing formal completeness guarantees.
+
+\subsection{Patch Synthesis by Interpolation}
+
+Patch synthesis transforms the correction problem into an
+algebraic interpolation problem over $\mathbb{F}_2$. Given the
+care-set of a column, a Boolean function is sought that produces
+the correct value for each vector in the care-set.
+
+\subsubsection{Care-Set and Formulation}
+
+For each column $k$ with a detected error, the care-set $C_k$
+and don't-care set $D_k$ are defined as:
+\begin{align}
+C_k &= \{(\mathbf{a}, \mathbf{b}) : s_k^{\text{circ}} \neq
+        s_k^{\text{spec}}\} \\
+D_k &= \{(\mathbf{a}, \mathbf{b}) : s_k^{\text{circ}} =
+        s_k^{\text{spec}}\}.
+\end{align}
+
+A polynomial $P_k \in \mathbb{F}_2[\mathbf{a}, \mathbf{b}]$ is
+sought such that $P_k(\mathbf{a}, \mathbf{b}) =
+s_k^{\text{spec}}(\mathbf{a}, \mathbf{b})$ for all
+$(\mathbf{a}, \mathbf{b}) \in C_k$. This is analogous to Craig
+interpolants over finite fields \cite{gupta_rectification_2019,
+gupta_exploring_2019}, although ASPA employs a direct
+formulation via linear systems rather than elimination ideals.
+
+\subsubsection{Construction via Linear System}
+
+Let $\{m_1, m_2, \ldots, m_t\}$ be candidate monomials. The
+patch is expressed as:
+\begin{equation}
+P_k = \sum_{i=1}^{t} c_i \cdot m_i, \quad c_i \in \mathbb{F}_2.
+\end{equation}
+
+Each point in $C_k$ generates one linear equation. When $C_k$ is
+a strict subset of $\{0,1\}^n$ (the typical case for multipliers
+under sampling), the system is solved by Gaussian elimination
+using binary matrices (\texttt{BitMatrix}), which reduces memory
+by a factor of 64 compared to integer representation and
+vectorizes row operations on 64-bit words.
+
+When $C_k$ coincides with the entire space (exhaustive
+verification of Galois fields), the M\"{o}bius transform
+directly computes the ANF coefficients:
+$c_S = \bigoplus_{T \subseteq S} f(\mathbf{v}_T)$ via a
+butterfly algorithm in $O(n \cdot 2^n)$ time and $O(2^n)$ space.
+
+\subsubsection{Algebraic Normal Form}
+
+The synthesized patch is expressed in algebraic normal form
+(ANF), also known as Reed-Muller form:
+\begin{equation}
+P_k = \bigoplus_{S \subseteq \{1,\ldots,n\}} c_S \cdot
+      \prod_{i \in S} x_i
+\end{equation}
+where $\oplus$ denotes XOR and $c_S \in \{0, 1\}$. This
+representation facilitates direct implementation as a network of
+XOR and AND gates and is canonical for Boolean functions over
+$\{0,1\}^n$.
+
+\subsubsection{Patch Uniqueness}
+
+\begin{theorem}[Uniqueness of the minimum patch]
+\label{thm:unicidad}
+Let $C_k \subseteq \{0,1\}^n$ be a care-set and
+$f: C_k \to \mathbb{F}_2$ the target function. Let
+$I_{dc} = \langle \prod_{i \in S}(x_i - d_i) : \mathbf{d} \in
+D_k,\; S \subseteq \{1,\ldots,n\}\rangle$ be the don't-care
+ideal. Then there exists a unique polynomial
+$P_k \in \mathbb{F}_2[x_1,\ldots,x_n] / \langle x_i^2 - x_i
+\rangle$ of minimum degree such that $P_k(\mathbf{v}) =
+f(\mathbf{v})$ for all $\mathbf{v} \in C_k$, modulo $I_{dc}$.
+\end{theorem}
+
+\begin{proof}
+The ring $R = \mathbb{F}_2[x_1,\ldots,x_n] /
+\langle x_i^2 - x_i \rangle$ is the ring of Boolean functions
+over $\{0,1\}^n$. Every polynomial in $R$ reduces to its
+multilinear form, and the ANF representation establishes an
+isomorphism $\varphi: R \to \mathbb{F}_2^{2^n}$.
+
+\textit{Case $D_k = \emptyset$}: The function $f$ determines a
+unique element of $R$ via the inverse of $\varphi$. The ANF
+coefficients are obtained by the M\"{o}bius transform:
+$c_S = \bigoplus_{T \subseteq S} f(\mathbf{v}_T)$. Invertibility
+of this transform guarantees uniqueness.
+
+\textit{Case $D_k \neq \emptyset$}: Two polynomials that agree
+on $C_k$ satisfy $P_k - P_k' \in V(C_k)$, so the class
+$[P_k]$ in $R / V(C_k)$ is unique. The quotient
+$R / V(C_k)$ has dimension $|C_k|$ as an $\mathbb{F}_2$-vector
+space, and the restriction $\varphi|_{C_k}$ induces an
+isomorphism with $\mathbb{F}_2^{|C_k|}$. Thus the polynomial
+interpolating $f$ over $C_k$ with minimum degree (canonical
+representative from Gaussian elimination with degree-based
+monomial ordering) is unique.
+\end{proof}
+
+This guarantees that the synthesized patch is canonical given
+the observed care-set. Different care-sets from different
+sampling runs may yield different patches, since the care-set
+depends on the specific vectors where errors were detected.
+
+\subsection{Extension to Galois Fields}
+
+ASPA supports verification and rectification of multipliers over
+GF$(2^k)$, relevant to cryptographic applications such as AES
+\cite{ito_algebraic_2021}. Elements of GF$(2^k)$ are
+$k$-bit vectors interpreted as polynomials over $\mathbb{F}_2$
+of degree less than $k$:
+\begin{equation}
+\alpha = (\alpha_0, \ldots, \alpha_{k-1}) \leftrightarrow
+\sum_{i=0}^{k-1} \alpha_i x^i.
+\end{equation}
+
+Arithmetic is defined modulo an irreducible polynomial $p(x)$
+of degree $k$. For GF$(2^8)$ in AES, $p(x) = x^8 + x^4 +
+x^3 + x + 1$. The specification of a GF$(2^k)$ multiplier
+translates to $k$ polynomial equations over $\mathbb{F}_2$, one
+per output bit.
+
+Column-wise verification adapts directly: each column
+corresponds to one result bit in GF$(2^k)$. For $k = 4$ and
+$k = 8$, the input space ($2^{2k}$ points) is small enough for
+exhaustive verification, guaranteeing complete correctness.
+Synthesis employs the M\"{o}bius transform in
+$O(k \cdot 2^{2k})$.
+
+\subsection{Implementation}
+
+ASPA is implemented in Julia~1.12.4. The main dependencies are
+Oscar.jl \cite{kaufmann_practical_2024} for polynomial ring
+construction and ideal membership verification during
+post-rectification validation (not for column-wise
+verification), Nemo.jl for arithmetic over finite fields
+including GF$(2^k)$, and CUDA.jl for GPU acceleration in test
+vector generation. Gaussian elimination over $\mathbb{F}_2$ uses
+Julia's native \texttt{BitMatrix}, supporting matrices up to
+$65{,}536 \times 65{,}536$ elements with $\sim$512~MB of memory.
+
+% ============================================================
+\section{Experimental Results}
+\label{sec:resultados}
+% ============================================================
+
+This section presents the results of the experimental evaluation
+on 24 circuits grouped into five categories: integer multipliers
+($8 \times 8$ to $512 \times 512$ bits), ISCAS'85 and ISCAS'89
+circuits, adders, and Galois field multipliers.
+
+\subsection{Experimental Setup}
+
+\subsubsection{Environment and Measurement Protocol}
+
+Experiments were executed on a system with an 8-core processor,
+56~GB of RAM, and an NVIDIA RTX 4050 GPU, running
+Ubuntu~22.04~(WSL2) with Julia~1.12.4. Each circuit was
+evaluated with $n = 30$ independent runs preceded by a discarded
+warm-up run to stabilize JIT compilation. Full garbage
+collection and memory release were forced between runs to ensure
+independence. A fixed seed (\texttt{Random.seed!(42)}) was used
+for reproducibility.
+
+Arithmetic mean, 95\% confidence interval (Student's
+$t$-distribution, 29~d.f.), and coefficient of variation (CV\%)
+are reported. Times are decomposed into verification phase
+($t_{\text{verif}}$) and synthesis phase ($t_{\text{synth}}$)
+via direct code instrumentation.
+
+\subsubsection{Circuit Suite and Error Injection}
+
+The 24 circuits cover different complexity levels and topologies.
+Integer multipliers (13 circuits, $8 \times 8$ to
+$512 \times 512$ bits) constitute the main evaluation axis. The
+ISCAS'85 benchmarks (c17, c432) and ISCAS'89 benchmarks (c6288,
+c499, c880, c1355, c1908) provide standard circuits with diverse
+topologies. Adders (8 and 12 bits) explore linear carry
+propagation. GF$(2^4)$ and GF$(2^8)$ multipliers evaluate the
+extension to modular arithmetic.
+
+For integer multipliers, the primary injected error forces a
+partial product to zero (\textit{stuck-at-0}) at the central
+position ($a_{n/2} \cdot b_{n/2}$). A fault model sensitivity
+experiment additionally evaluates stuck-at-1 and three gate
+substitution models (AND$\rightarrow$OR, AND$\rightarrow$XOR,
+AND$\rightarrow$NAND) on multipliers from $8 \times 8$ to
+$128 \times 128$ bits. For ISCAS circuits, gates were
+substituted within the cone of influence of the outputs. For
+Galois fields, an XOR gate was replaced by AND in the modular
+reduction stage.
+
+\subsection{Consolidated Results}
+\label{sec:consolidados}
+
+Table~\ref{tab:consolidated_results} presents the results on the
+24 circuits. The overall rectification rate was 98.3\% (708 of
+720 successful runs). The 12 failures are concentrated in
+circuit c6288 (Section~\ref{sec:limitaciones}); the remaining 23
+circuits achieved 100\% success.
+
+\begin{table*}[!t]
+\centering
+\caption{Consolidated Experimental Results ($n=30$ Runs per Circuit). Mean $\pm$ CI$_{95\%}$, Coefficient of Variation, Time Decomposition, Patch Complexity, and Memory Usage Are Reported.}
+\label{tab:consolidated_results}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{p{3cm}p{1.1cm}p{3.2cm}p{1.2cm}p{1.6cm}p{1.6cm}p{1.2cm}p{2cm}}
+\toprule
+Circuit & Space & $\bar{t}_{\text{total}} \pm \text{CI}_{95\%}$~(s)
+        & CV (\%) & Verif. (\%) & Synth. (\%) & Terms & Mem~(MB) \\
+\midrule
+\multicolumn{8}{l}{\textit{Integer Multipliers}} \\
+Mult $8 \times 8$      & $2^{16}$   & $0.280 \pm 0.005$ & 4.7  & 97.4 & 2.6  & 280  & 363  \\
+Mult $16 \times 16$    & $2^{32}$   & $0.946 \pm 0.044$ & 12.3 & 94.7 & 5.3  & 978  & 384  \\
+Mult $32 \times 32$    & $2^{64}$   & $0.835 \pm 0.012$ & 3.7  & 94.2 & 5.8  & 891  & 393  \\
+Mult $64 \times 64$    & $2^{128}$  & $1.220 \pm 0.072$ & 15.9 & 99.4 & 0.6  & 478  & 408  \\
+Mult $128 \times 128$  & $2^{256}$  & $3.435 \pm 0.085$ & 6.6  & 99.6 & 0.4  & 246  & 498  \\
+Mult $256 \times 256$  & $2^{512}$  & $9.321 \pm 0.147$ & 4.2  & 99.5 & 0.5  & 251  & 676  \\
+Mult $512 \times 512$  & $2^{1024}$ & $22.90 \pm 0.31$  & 3.6  & 100  & 0.02 & 247  & 1027 \\
+\midrule
+\multicolumn{8}{l}{\textit{ISCAS'89}} \\
+c6288$^*$  & $2^{32}$  & $1.649 \pm 0.056$ & 9.0 & 91.8 & 2.6  & 443 & 372 \\
+c1908      & $2^{33}$  & $0.079 \pm 0.001$ & 1.9 & 85.0 & 15.0 & 10  & 377 \\
+c1355      & $2^{41}$  & $0.066 \pm 0.001$ & 4.6 & 81.1 & 18.9 & 10  & 377 \\
+c499       & $2^{41}$  & $0.075 \pm 0.001$ & 2.9 & 83.2 & 16.8 & 12  & 377 \\
+c880       & $2^{60}$  & $0.024 \pm 0.0003$& 3.6 & 42.3 & 57.7 & 99  & 377 \\
+\midrule
+\multicolumn{8}{l}{\textit{ISCAS'85, Adders, and Galois Field}} \\
+c17              & $2^{5}$   & $0.001 \pm 0.0001$ & 31.6 & 2.4  & 92.3 & 11  & 393 \\
+c432             & $2^{8}$   & $0.096 \pm 0.003$  & 7.0  & 0.3  & 99.2 & 6   & 393 \\
+Adder 8-bit      & $2^{16}$  & $0.302 \pm 0.049$  & 43.4 & 98.6 & 1.4  & 10  & 364 \\
+Adder 12-bit     & $2^{24}$  & $0.206 \pm 0.004$  & 4.6  & 92.5 & 7.5  & 16  & 383 \\
+GF$(2^4)$        & $2^{8}$   & $0.004 \pm 0.0003$ & 21.2 & 11.6 & 71.2 & 4   & 401 \\
+GF$(2^8)$        & $2^{16}$  & $15.41 \pm 0.17$   & 2.9  & 1.7  & 94.5 & 151 & 416 \\
+\bottomrule
+\multicolumn{8}{l}{\footnotesize
+$^*$Success rate 83.3\% (25/30 runs); 50,000 vectors/column
+(30,000 default for all others). Six intermediate multipliers
+omitted for brevity.}
+\end{tabular}}
+\end{table*}
+
+Execution time ranges from 1~ms (c17, 5~inputs) to 22.9~s
+(Mult $512 \times 512$, space $2^{1024}$). All times correspond
+to the complete pipeline: verification, localization, and patch
+synthesis.
+
+\subsection{Multiplier Results}
+\label{sec:multiplicadores}
+
+Integer multipliers constitute the main evaluation category,
+with 13 sizes from $8 \times 8$ to $512 \times 512$ bits.
+
+\subsubsection{Error Propagation and Patch Complexity}
+
+The error injected in the central partial product produces
+characteristic propagation through the multiplier columns. For
+the $64 \times 64$ multiplier, the observed error rate in the
+directly affected column is 25.1\%, decreasing exponentially
+toward higher columns (column 65: 12.6\%; column 66: 6.3\%),
+consistent with probabilistic carry propagation. The framework
+synthesized 14 patches for this multiplier; column 64 required
+62 ANF terms, while column 77 required a single term. This
+relationship is observed qualitatively across all evaluated
+multipliers.
+
+A complementary pattern across multiplier sizes shows that total
+ANF terms peak at $16 \times 16$ (978 terms) and decrease for
+larger multipliers, stabilizing around 247 terms from
+$128 \times 128$ onward (Table~\ref{tab:consolidated_results}).
+Under fixed sampling ($m = 30{,}000$ vectors), the care-set size
+is bounded by $m \cdot \epsilon_k$; as $n$ grows the
+interpolation system becomes progressively underdetermined,
+yielding sparser solutions. In addition, the error at position
+$(n/2, n/2)$ depends functionally on a bounded subset of
+variables, so the corrective patch's intrinsic complexity does
+not necessarily grow with input dimension.
+
+\subsubsection{Time Decomposition}
+
+Phase instrumentation reveals that column-wise verification with
+sampling consumes 94--100\% of execution time in multipliers.
+For the $512 \times 512$ multiplier, patch synthesis accounts
+for less than 0.02\% of total time. This indicates that the
+bottleneck is test vector generation and evaluation, not
+algebraic synthesis.
+
+\subsubsection{Rectification Validation}
+
+Patch correctness was verified by two mechanisms. First, after
+substituting erroneous signals with synthesized patches, it was
+algebraically confirmed that the specification belongs to the
+ideal of the rectified circuit. Second, for multipliers up to
+$16 \times 16$ bits, exhaustive simulation over all $2^{32}$
+input vectors confirmed functional equivalence. For larger
+sizes, confidence rests on Theorem~\ref{thm:unicidad} and
+empirical sampling coverage.
+
+\subsubsection{Independence from Error Position}
+
+The $32 \times 32$ multiplier was evaluated with errors at five
+positions distributed across the partial product matrix. The
+success rate was 100\% across all five positions (150/150 runs),
+with comparable execution times, confirming that the framework
+does not exhibit bias associated with error position.
+
+\subsubsection{Sensitivity to Fault Type}
+
+Five fault types were evaluated on multipliers from
+$8 \times 8$ to $128 \times 128$ bits (Table~\ref{tab:fault_comparison}).
+All 25 configurations achieved 100\% success (750/750 runs).
+Execution time increases with error rate: SA0 produces 25\%
+error rate in the affected column, NAND substitution produces
+100\%. Patch complexity follows the same pattern with NAND
+requiring $\approx$1.5$\times$ the terms of SA0. Elevated
+variability for SA1 and XOR on the $8 \times 8$ multiplier
+(CV $\approx$34\%) is attributable to JIT recompilation
+coinciding with higher error rates; this decreases to consistent
+levels at larger sizes.
+
+\begin{table*}[!t]
+\centering
+\caption{Rectification Results Across Fault Models ($n=30$ Runs per Configuration). SA0: Stuck-at-0, SA1: Stuck-at-1.}
+\label{tab:fault_comparison}
+\small
+\begin{tabular}{llrrrrrr}
+\toprule
+Circuit & Fault Model & $\bar{t}_{\text{total}} \pm \text{CI}_{95\%}$~(s)
+        & CV (\%) & Error (\%) & Terms & Mem (MB) & Success \\
+\midrule
+Mult $8 \times 8$  & SA0           & $0.268 \pm 0.001$ & 1.5  & 25.0  & 278  & 390 & 30/30 \\
+                   & SA1           & $0.641 \pm 0.082$ & 34.2 & 75.0  & 418  & 404 & 30/30 \\
+                   & gate sub OR   & $0.456 \pm 0.006$ & 3.4  & 50.0  & 368  & 399 & 30/30 \\
+                   & gate sub XOR  & $0.653 \pm 0.080$ & 32.7 & 75.0  & 415  & 404 & 30/30 \\
+                   & gate sub NAND & $0.831 \pm 0.083$ & 26.6 & 100.0 & 420  & 408 & 30/30 \\
+\midrule
+Mult $32 \times 32$ & SA0           & $0.821 \pm 0.008$ & 2.8  & 25.0  & 888  & 474 & 30/30 \\
+                    & SA1           & $2.506 \pm 0.147$ & 15.8 & 75.0  & 1050 & 509 & 30/30 \\
+                    & gate sub OR   & $1.629 \pm 0.090$ & 14.7 & 50.0  & 998  & 504 & 30/30 \\
+                    & gate sub XOR  & $2.432 \pm 0.124$ & 13.7 & 75.0  & 1047 & 510 & 30/30 \\
+                    & gate sub NAND & $3.197 \pm 0.126$ & 10.5 & 100.0 & 1091 & 530 & 30/30 \\
+\midrule
+Mult $128 \times 128$ & SA0           & $3.431 \pm 0.138$ & 10.8 & 25.0  & 252 & 512 & 30/30 \\
+                      & SA1           & $6.950 \pm 0.222$ & 8.5  & 75.0  & 288 & 630 & 30/30 \\
+                      & gate sub OR   & $5.241 \pm 0.201$ & 10.3 & 50.0  & 274 & 630 & 30/30 \\
+                      & gate sub XOR  & $7.079 \pm 0.215$ & 8.1  & 75.0  & 286 & 630 & 30/30 \\
+                      & gate sub NAND & $8.765 \pm 0.239$ & 7.3  & 100.0 & 302 & 687 & 30/30 \\
+\bottomrule
+\multicolumn{8}{l}{\footnotesize Three representative sizes shown;
+$16 \times 16$ and $64 \times 64$ results are consistent
+(30/30 success for all fault types).}
+\end{tabular}
+\end{table*}
+
+\subsection{Scalability}
+\label{sec:escalabilidad}
+
+The evaluation spans from $8 \times 8$ to $512 \times 512$ bits
+(search space $2^{1024}$). Fitting three regression models over
+the 13 evaluated sizes (Fig.~\ref{fig:scalability}) indicates
+that the quadratic model provides the best fit
+($R^2 = 0.997$, AIC~$= -20.8$), followed by the linear model
+($R^2 = 0.979$). The power-law fit yields
+$\alpha = 1.00 \pm 0.23$ (95\% CI), consistent with linear
+growth in the evaluated range.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.9\columnwidth]{figuras/fig_scalability_regression.pdf}
+\caption{ASPA scalability on multipliers from $8 \times 8$ to
+$512 \times 512$ bits. Error bars represent 95\% confidence
+intervals over 30 runs. The power-law fit
+($\alpha = 1.00 \pm 0.23$) is consistent with linear growth.}
+\label{fig:scalability}
+\end{figure}
+
+The scaling factor between the smallest multiplier
+($\bar{t} = 0.28$~s) and the largest ($\bar{t} = 22.9$~s) is
+$82\times$, while the search space grows from $2^{16}$ to
+$2^{1024}$. This reduction is due to column-wise verification,
+which decomposes the global problem into local subproblems whose
+cost depends only on the number of columns and sample size, not
+the total input space.
+
+Memory usage grows linearly ($M = 0.66n + 353$~MB,
+$R^2 = 0.995$), reaching $\sim$1~GB for the $512 \times 512$
+multiplier, compatible with conventional workstations.
+
+\subsection{ISCAS Circuit Results}
+\label{sec:iscas}
+
+Circuit c6288 implements a $16 \times 16$-bit multiplier with
+2400 gates and is the most demanding ISCAS case. Its success
+rate with 50,000 vectors per column was 83.3\% (25/30 runs).
+Evaluating the effect of sample size (50,000; 100,000; and
+200,000 vectors, 30 runs each) produced 60.0\%, 60.0\%, and
+86.7\% success, respectively. The non-monotonic, non-converging
+improvement indicates an inherent structural limitation: c6288's
+irregular topology generates care-sets whose coverage by uniform
+random sampling is inherently incomplete for certain columns.
+
+The SECDED error correctors (c499, c1355, c1908) exhibit times
+below 0.08~s (CV~$< 5\%$), explained by the limited cone of
+influence of the injected error. Circuit c880 (8-bit ALU)
+shows an atypical time distribution where synthesis consumes
+57.7\% versus 42.3\% for verification, due to the error
+affecting a path with greater interconnection. The ISCAS'85
+circuits (c17, c432) served as validation cases; c17 is
+processed in $\sim$1~ms with high variability (CV~$= 31.6\%$)
+attributable to the execution time being close to the system's
+temporal resolution.
+
+\subsection{Adders and Galois Fields}
+\label{sec:sumadores_galois}
+
+\subsubsection{Adders}
+
+The 8-bit and 12-bit adders were processed in 0.302~s and
+0.206~s with compact patches (10 and 16 ANF terms). The 8-bit
+adder exhibits the highest variability (CV~$= 43.4\%$); the
+Shapiro-Wilk test rejects normality ($W = 0.25$, $p < 0.001$).
+
+\subsubsection{Galois Fields}
+
+The GF$(2^4)$ and GF$(2^8)$ multipliers were processed in
+3.8~ms and 15.4~s, respectively. The three-order-of-magnitude
+difference reflects synthesis over $2^{16}$ versus $2^{8}$
+points. Because the care-set equals the entire input space, the
+M\"{o}bius transform provides patches (4 terms for
+GF$(2^4)$, 151 for GF$(2^8)$) with exhaustive correctness
+guarantees. The irreducible polynomial
+$x^8 + x^4 + x^3 + x + 1$ was used for GF$(2^8)$, aligning
+with the AES standard.
+
+\subsection{Measurement Quality}
+\label{sec:calidad}
+
+The median coefficient of variation across the 24 circuits is
+6.8\%, and 15 of 24 exhibit CV below 10\%. Circuits with the
+highest variability correspond to very short execution times
+(c17: $\sim$1~ms, CV~$= 31.6\%$; Adder 8-bit: $\sim$300~ms,
+CV~$= 43.4\%$). The $512 \times 512$ multiplier achieves
+CV~$= 3.6\%$ with CI~$= \pm 0.31$~s on a mean of 22.9~s.
+
+The Shapiro-Wilk test ($\alpha = 0.05$) finds that only 3 of 24
+distributions of $t_\text{total}$ are compatible with normality.
+Interquartile range analysis identifies outliers in 16 of 24
+circuits. Median and IQR are reported as robust complementary
+statistics; across all circuits, the median falls within 10\%
+of the arithmetic mean. For $n = 30$, the Central Limit Theorem
+justifies using $t$-based confidence intervals as an
+approximation, although bootstrap intervals would provide more
+rigorous coverage guarantees and are noted as a refinement for
+future reporting.
+
+\subsection{Comparison with the State of the Art}
+\label{sec:comparacion}
+
+Table~\ref{tab:comparison} presents ASPA alongside
+representative state-of-the-art tools.
+
+\begin{table}[!t]
+\centering
+\caption{Comparison with State-of-the-Art Tools.}
+\label{tab:comparison}
+\begin{tabular}{lcccc}
+\toprule
+Tool & Max.\ mult. & Technique & Patches & GF$(2^k)$ \\
+\midrule
+AMulet2    & $128 \times 128$       & Gr\"{o}bner+SAT & No  & No  \\
+ABC        & Industrial             & BDD/AIG         & No  & No  \\
+RevSCA-2.0 & 1024-bit output$^\dagger$ & Rev.~eng.  & No  & No  \\
+\textbf{ASPA} & $\mathbf{512 \times 512}$ & Columnar & \textbf{Yes} & \textbf{Yes} \\
+\bottomrule
+\multicolumn{5}{l}{\footnotesize $^\dagger$Output bit width;
+RevSCA performs verification only.}
+\end{tabular}
+\end{table}
+
+For $128 \times 128$ bits, ASPA requires $3.43 \pm 0.09$~s
+compared to the 28.0~s reported by AMulet2. These times are
+\emph{not directly comparable}: AMulet2 performs complete
+algebraic verification with formal guarantees, while ASPA
+employs sampling and additionally includes localization and
+patch synthesis. The implications are discussed in
+Section~\ref{sec:discusion}.
+
+\subsection{Observed Limitations}
+\label{sec:limitaciones}
+
+Sampling-based verification does not provide formal completeness
+guarantees. Results correspond to array multipliers with regular
+structure; Wallace and Booth architectures were not evaluated.
+The fault model sensitivity experiment demonstrates
+generalization across five fault types, but does not cover
+multiple simultaneous faults or wiring errors. Circuit c6288
+behavior indicates that irregular topologies may require more
+sophisticated sampling strategies. Synthesized patches
+prioritize correctness over minimality.
+
+% ============================================================
+\section{Discussion}
+\label{sec:discusion}
+% ============================================================
+
+\subsection{Interpretation of Results}
+
+The 98.3\% rectification rate on 24 circuits indicates that the
+combination of column-wise verification and algebraic
+interpolation is a viable strategy for arithmetic circuits with
+localized errors. However, this result must be qualified in two
+respects. First, failures are concentrated in a single circuit
+(c6288), suggesting robustness depends on circuit structure.
+Second, sampling-based verification does not detect errors
+affecting very small fractions of the input space, so a high
+success rate does not imply completeness guarantees.
+
+The time growth in multipliers (Section~\ref{sec:escalabilidad})
+is consistent with the theoretical complexity
+$O(n \cdot m)$ for fixed $m$, differing from the $O(n^3)$ or
+higher complexity of Gr\"{o}bner basis methods
+\cite{kaufmann_incremental_2020}. ASPA avoids Gr\"{o}bner
+computation over the entire circuit, reducing computational
+cost at the expense of formal guarantees.
+
+The instrumented time decomposition reveals that synthesis is
+marginal in multipliers but dominates in Galois fields.
+Performance optimizations should target the dominant phase
+of each circuit category, not the pipeline uniformly.
+
+\subsection{Relationship to the Literature}
+
+ASPA sits at the intersection of algebraic verification and
+automatic synthesis of corrections, two lines that have evolved
+relatively independently.
+
+In algebraic verification, AMulet2 \cite{kaufmann_improving_2023}
+establishes the state of the art via polynomial rewriting with
+SAT preprocessing. ASPA's shorter times at most sizes do not
+indicate superiority: they reflect fundamentally different
+approaches. AMulet2 provides formal correctness guarantees;
+ASPA does not.
+
+In automatic rectification, the work of Gupta et al.\
+\cite{gupta_rectification_2019, gupta_exploring_2019} on Craig
+interpolants is the most direct algebraic antecedent. ASPA
+employs direct interpolation via linear systems over
+$\mathbb{F}_2$, avoiding Gr\"{o}bner computation but sacrificing
+minimality guarantees. Aghapour Sabbagh and Alizadeh
+\cite{aghapour_sabbagh_automatic_2024} achieved substantial
+performance improvements by directly modifying the
+Gr\"{o}bner basis; their approach maintains formal guarantees
+but requires the basis to be computable, limiting scalability.
+
+Sampathkumar et al.\ \cite{sampathkumar_algebraic_2025,
+sampathkumar_logic_2023} operate over $\mathbb{Q}$, broadening
+expressiveness; ASPA operates directly over $\mathbb{F}_2$,
+simplifying hardware translation.
+
+Non-algebraic approaches---CEGAR-based ECO synthesis
+\cite{riener_cegar_2017}, SAT-sweeping \cite{huang_match_2013},
+and iterative Transformer-based repair \cite{cosler_iterative_2023}---operate
+on different circuit classes and formalisms, suggesting that
+combining algebraic techniques with learning-based or SAT-based
+methods could broaden the spectrum of tractable circuits.
+
+\subsection{Threats to Validity}
+
+\textit{Internal validity}: The 30-run protocol provides
+reasonable statistical characterization, but non-normality in
+most distributions limits interpretability of parametric
+$t$-based intervals. The Central Limit Theorem justifies their
+use as an approximation for $n = 30$, and close agreement
+between median and mean across all circuits supports this.
+Bootstrap intervals would provide more rigorous coverage and
+represent a methodological refinement for future reporting.
+Outliers in two-thirds of circuits point to uncontrolled
+factors---garbage collection, cache state, OS scheduling---but
+their effect on general trends is limited.
+
+\textit{External validity}: The 24 circuits span five categories
+but represent a limited fraction of industrial designs.
+Concentration on array multipliers leaves unexplored Wallace
+trees, high-radix Booth multipliers \cite{temel_formal_2024},
+and post-synthesis optimized designs. Drechsler and Mahzoon
+\cite{mahzoon_polynomial_2024} showed that formally verifying
+structurally complex multipliers may require exponential
+complexity; ASPA's column-wise technique, which assumes regular
+organization of partial products, may require substantial
+adaptation for these architectures.
+
+\textit{Fault model}: The evaluation with five positions on the
+$32 \times 32$ multiplier confirms independence from error
+location. The fault model sensitivity experiment demonstrates
+100\% success across five fault types up to $128 \times 128$
+bits, but does not cover multiple simultaneous faults, wiring
+errors, or faults in non-regular architectures.
+
+The absence of formal completeness guarantees constitutes the
+most fundamental limitation. For contexts requiring formal
+certification, ASPA does not replace tools such as AMulet2;
+its value lies in the synthesis capability these tools do not
+offer.
+
+\subsection{Future Work}
+
+The most immediate priority is combining column-wise sampling
+with formal algebraic verification. A hybrid scheme where
+sampling provides rapid localization and Gr\"{o}bner bases
+confirm rectified circuit correctness could offer both
+efficiency and formal guarantees. Solving the Gr\"{o}bner
+scalability problem only on the rectified circuit---not the
+original---may be more tractable if patches simplify the
+algebraic structure.
+
+Extension to non-regular architectures (Booth multipliers
+\cite{temel_formal_2024}, Wallace trees) constitutes another
+necessary direction. Adaptation may require automatic
+identification of the circuit's internal organization, similar
+to RevSCA's reverse engineering approach
+\cite{mahzoon_revsca_2019}.
+
+Extension to larger Galois fields (GF$(2^{16})$ and above)
+is impeded by the $2^{32}$-point exhaustive verification.
+Sampling techniques adapted to the algebraic structure of these
+fields could enable extension without entirely sacrificing
+correctness guarantees.
+
+The c6288 case, with 86.7\% success at 200,000 vectors per
+column, suggests that directed sampling---guided by
+cone-of-influence structure---could improve care-set coverage
+without proportionally increasing computational cost.
+
+Finally, evaluation over a broader fault spectrum---multiple
+simultaneous faults, wiring errors, optimized post-synthesis
+netlists---is necessary to establish generality for industrial
+fault scenarios.
+
+% ============================================================
+\section{Conclusion}
+\label{sec:conclusion}
+% ============================================================
+
+This paper has presented ASPA, a framework that integrates
+algebraic verification with automatic patch synthesis for
+arithmetic circuits. The approach relies on three technical
+elements: column-wise verification with stratified sampling,
+algebraic interpolation over $\mathbb{F}_2$ for patch synthesis
+in ANF, and extension to Galois fields via the M\"{o}bius
+transform.
+
+Experimental evaluation on 24 circuits with 30 independent runs
+per circuit demonstrates viability for array multipliers up to
+$512 \times 512$ bits, with execution times on the order of
+seconds and memory usage compatible with conventional
+workstations. Instrumented time decomposition reveals that
+column-wise verification constitutes the bottleneck in
+multipliers ($>97\%$ of time), while synthesis dominates in
+Galois fields (94.5\% for GF$(2^8)$). This directs future
+optimizations toward the dominant phase of each circuit
+category.
+
+The fault model sensitivity experiment---evaluating five fault
+types on multipliers up to $128 \times 128$ bits with 100\%
+success across 750 runs---demonstrates generalization beyond a
+single fault model. The 83.3\% success rate on circuit c6288
+indicates sensitivity to dense and irregular topologies.
+The restriction to array multipliers and single faults limits
+generalization to industrial flows.
+
+Sampling-based verification does not provide formal completeness
+guarantees, distinguishing ASPA from Gr\"{o}bner basis methods
+such as AMulet2. In its current state, ASPA offers a
+capability---automatic synthesis of corrective patches---that is
+not integrated in existing algebraic verification tools, reducing
+manual intervention during arithmetic circuit debugging.
+
+% ============================================================
+\section*{Acknowledgments}
+% ============================================================
+
+% [TCAD REQUIREMENT] Disclose any use of generative AI tools.
+% If AI tools were used to assist in writing, figures, or code,
+% describe the tool and the specific content generated.
+% Omitting this disclosure will result in desk rejection.
+
+The authors declare that generative AI tools were used during
+the preparation of this manuscript. Specifically, a large
+language model was used to assist in improving the clarity and
+readability of portions of the English text. The tool was not
+used to generate scientific ideas, mathematical derivations, or
+experimental results. All content and conclusions are the sole
+responsibility of the authors.
+
+% [Add any additional acknowledgments: funding agencies,
+%  computing resources, colleagues, etc.]
+
+% ============================================================
+% BIBLIOGRAPHY
+% Using \cite with IEEEtran bibliography style.
+% Replace with your actual .bbl or use BibTeX.
+% ============================================================
+\bibliographystyle{IEEEtran}
+\bibliography{referencias}
+
+% ============================================================
+% AUTHOR BIOGRAPHIES (required for journal submissions)
+% ============================================================
+
+\vspace{11pt}
+
+\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{autores/francisco.png}}]{S. Francisco Segura-Altamirano}
+received a B.S. degree in Electronic Engineering from the National
+University of San Marcos, Lima, Peru, in 1996. He completed his
+M.S. studies in Telecommunications and Networking at the
+Technological University of Peru, Lima, in 2021, and obtained an
+additional M.S. degree in Applied Mathematics from the National
+University Pedro Ruiz Gallo, Lambayeque, Peru.
+
+From 1996 to 2003, he worked as a Technical Manager for
+telecommunications operators in the operation and maintenance of
+broadband optical networks. In 2004, he joined the Department of
+Electronic Engineering at the National University Pedro Ruiz Gallo
+as an Assistant Professor, and is currently an Associate Professor
+in the areas of telecommunications, broadband networks, image
+processing, and machine learning. He is the author of articles on
+image processing, broadband networks, and machine learning.
+(ORCID: 0000-0002-0103-7222)
+\end{IEEEbiography}
+
+\vspace{11pt}
+
+\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{autores/dianaM.jpeg}}]{Diana M. Castro-C\'{a}rdenas}
+Ph.D., is a Principal Lecturer in the Department of Mathematics at
+the Faculty of Physical Sciences and Mathematics, National University
+Pedro Ruiz Gallo, Lambayeque, Peru. She earned her B.S. degree in
+Mathematics from the National University San Luis Gonzaga de Ica in
+1993, a M.S. degree in Applied Mathematics from the National
+University Pedro Ruiz Gallo in 2016, and a Ph.D. degree in
+Education from the University Cesar Vallejo in 2020. Her research
+interests encompass flipped classrooms, neural networks, finite
+elements, numerical methods, and optimization.
+(ORCID: 0000-0001-8489-9671)
+\end{IEEEbiography}
+
+\vfill
 
 \end{document}
